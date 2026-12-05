@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4f46e5">
+  <title>Staffing CRM</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css?v=2.0.0">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.css?v=2.0.0">
+  <link rel="stylesheet" href="/css/app.css?v=2.0.1">
+</head>
+<body ng-app="crmApp" ng-controller="AppController" ng-class="{'modal-open-body': modal.state.open}" ng-cloak>
+
+  <div ng-if="auth.isAuthenticated()" class="app-shell" ng-class="{'sidebar-collapsed': shell.collapsed, 'sidebar-open': shell.mobileOpen, compact: auth.user.settings.dashboardDensity === 'compact'}">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <span class="brand-mark"><i class="bi bi-briefcase-fill"></i></span>
+        <span class="brand-text">
+          <strong>Staffing CRM</strong>
+          <small>Talent &amp; productivity</small>
+        </span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group" ng-repeat="group in nav.groups">
+          <p class="nav-group-label" ng-if="group.items.length">{{ group.label }}</p>
+          <a class="nav-link" ng-repeat="item in group.items"
+             ng-href="#!{{ item.path }}"
+             ng-class="{'active': isActive(item.path)}"
+             ng-click="shell.mobileOpen = false"
+             title="{{ item.label }}">
+            <i class="bi" ng-class="item.icon"></i>
+            <span class="nav-text">{{ item.label }}</span>
+            <span class="nav-badge" ng-if="item.badge && item.badge()">{{ item.badge() }}</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="role-pill">
+          <i class="bi bi-shield-check"></i>
+          <span>{{ auth.user.role | roleLabel }}</span>
+        </div>
+        <button class="btn btn-sm btn-collapse" ng-click="toggleCollapse()" title="Toggle sidebar">
+          <i class="bi" ng-class="shell.collapsed ? 'bi-chevron-double-right' : 'bi-chevron-double-left'"></i>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" ng-click="shell.mobileOpen = false"></div>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn d-lg-none" ng-click="shell.mobileOpen = true" aria-label="Open navigation">
+            <i class="bi bi-list"></i>
+          </button>
+          <div>
+            <p class="page-eyebrow" ng-if="page.eyebrow">{{ page.eyebrow }}</p>
+            <h1 class="page-title">{{ page.title || 'Dashboard' }}</h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="quick-search d-none d-md-flex" ng-if="hasAny('search')">
+            <i class="bi bi-search"></i>
+            <input class="form-control" type="search" placeholder="Search candidates, jobs, employees…" ng-model="shell.quickSearch" ng-keyup="quickNav($event)">
+          </div>
+
+          <button class="icon-btn" ng-click="toggleTheme()" title="Toggle light / dark theme">
+            <i class="bi" ng-class="theme === 'dark' ? 'bi-sun' : 'bi-moon-stars'"></i>
+          </button>
+
+          <div class="dropdown-wrap">
+            <button class="icon-btn" ng-click="toggleNotifications()" title="Notifications">
+              <i class="bi bi-bell"></i>
+              <span class="notif-dot" ng-if="shell.unread > 0">{{ shell.unread > 9 ? '9+' : shell.unread }}</span>
+            </button>
+            <div class="dropdown-panel" ng-if="shell.notifOpen">
+              <div class="dropdown-head">
+                <strong>Notifications</strong>
+                <button class="btn btn-link btn-sm" ng-click="markAllRead()" ng-if="shell.unread > 0">Mark all read</button>
+              </div>
+              <div class="dropdown-scroll">
+                <button class="notif-item" ng-repeat="n in shell.notifications" ng-click="openNotification(n)" ng-class="{'unread': !n.readAt}">
+                  <span class="notif-icon" ng-class="'tone-' + n.type"><i class="bi" ng-class="n.type === 'success' ? 'bi-check-circle' : n.type === 'warning' ? 'bi-exclamation-triangle' : n.type === 'error' ? 'bi-x-octagon' : 'bi-info-circle'"></i></span>
+                  <span class="notif-body">
+                    <strong>{{ n.title }}</strong>
+                    <small>{{ n.message }}</small>
+                    <em>{{ n.createdAt | timeAgo }}</em>
+                  </span>
+                </button>
+                <div class="dropdown-empty" ng-if="!shell.notifications.length">
+                  <i class="bi bi-bell-slash"></i>
+                  <p>No notifications yet</p>
+                </div>
+              </div>
+              <a class="dropdown-foot" href="#!/notifications" ng-click="shell.notifOpen = false">View all notifications</a>
+            </div>
+          </div>
+
+          <div class="dropdown-wrap">
+            <button class="user-chip" ng-click="shell.userMenu = !shell.userMenu">
+              <span class="avatar">{{ initials(auth.user.name) }}</span>
+              <span class="user-meta d-none d-sm-flex">
+                <strong>{{ auth.user.name }}</strong>
+                <small>{{ auth.user.role | roleLabel }}</small>
+              </span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="dropdown-panel user-panel" ng-if="shell.userMenu">
+              <div class="user-panel-head">
+                <span class="avatar lg">{{ initials(auth.user.name) }}</span>
+                <div>
+                  <strong>{{ auth.user.name }}</strong>
+                  <small>{{ auth.user.email }}</small>
+                  <span class="badge" ng-class="'badge-role-' + auth.user.role">{{ auth.user.role | roleLabel }}</span>
+                </div>
+              </div>
+              <a href="#!/profile" ng-click="shell.userMenu = false"><i class="bi bi-person"></i> My profile</a>
+              <a href="#!/settings" ng-if="can('settings','view')" ng-click="shell.userMenu = false"><i class="bi bi-sliders"></i> Settings</a>
+              <button ng-click="logout()"><i class="bi bi-box-arrow-right"></i> Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-container">
+        <div class="global-loader" ng-if="loading.active"><span></span></div>
+        <div ng-view></div>
+      </main>
+    </div>
+  </div>
+
+  <div ng-if="!auth.isAuthenticated()" class="auth-view" ng-view></div>
+
+  <div class="toast-stack">
+    <div class="app-toast" ng-repeat="toast in toasts track by toast.id" ng-class="'toast-' + toast.type">
+      <i class="bi" ng-class="toast.type === 'success' ? 'bi-check-circle-fill' : toast.type === 'error' ? 'bi-x-circle-fill' : toast.type === 'warning' ? 'bi-exclamation-triangle-fill' : 'bi-info-circle-fill'"></i>
+      <div class="toast-content">
+        <strong ng-if="toast.title">{{ toast.title }}</strong>
+        <span>{{ toast.message }}</span>
+      </div>
+      <button class="btn-close btn-close-white" ng-click="dismissToast(toast)"></button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop app-backdrop" ng-if="modal.state.open" ng-click="modal.cancel()"></div>
+  <div class="app-dialog" ng-if="modal.state.open" role="dialog" aria-modal="true">
+    <div class="app-dialog-card" ng-class="modal.state.options.wide ? 'wide' : ''">
+      <div class="app-dialog-head">
+        <div>
+          <h3>{{ modal.state.options.title || 'Confirm action' }}</h3>
+          <p ng-if="modal.state.options.subtitle">{{ modal.state.options.subtitle }}</p>
+        </div>
+        <button class="icon-btn" ng-click="modal.cancel()"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="app-dialog-body">
+        <p class="mb-3" ng-if="modal.state.options.message">{{ modal.state.options.message }}</p>
+        <label class="form-label" ng-if="modal.state.options.kind === 'text' || modal.state.options.kind === 'textarea' || modal.state.options.kind === 'select'">
+          {{ modal.state.options.label || 'Notes' }}
+        </label>
+        <input class="form-control" ng-if="modal.state.options.kind === 'text'" ng-model="modal.state.value" placeholder="{{ modal.state.options.placeholder }}">
+        <textarea class="form-control" rows="3" ng-if="modal.state.options.kind === 'textarea'" ng-model="modal.state.value" placeholder="{{ modal.state.options.placeholder }}"></textarea>
+        <select class="form-select" ng-if="modal.state.options.kind === 'select'" ng-model="modal.state.selectedId"
+                ng-options="opt._id as opt.label for opt in modal.state.options.options">
+          <option value="">Select…</option>
+        </select>
+        <p class="field-hint" ng-if="modal.state.options.hint">{{ modal.state.options.hint }}</p>
+      </div>
+      <div class="app-dialog-foot">
+        <button class="btn btn-light" ng-click="modal.cancel()">{{ modal.state.options.cancelText || 'Cancel' }}</button>
+        <button class="btn" ng-class="modal.state.options.danger ? 'btn-danger' : 'btn-primary'" ng-click="modal.confirmAction()">
+          {{ modal.state.options.confirmText || 'Confirm' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/vendor/angular/angular.min.js?v=2.0.0"></script>
+  <script src="/vendor/angular/angular-route.min.js?v=2.0.0"></script>
+  <script src="/vendor/angular/angular-sanitize.min.js?v=2.0.0"></script>
+  <script src="/vendor/chart/chart.umd.js?v=2.0.0"></script>
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js?v=2.0.0"></script>
+
+  <script src="/js/app.js?v=2.0.0"></script>
+  <script src="/js/services/api.service.js?v=2.0.0"></script>
+  <script src="/js/services/auth.service.js?v=2.0.0"></script>
+  <script src="/js/services/toast.service.js?v=2.0.0"></script>
+  <script src="/js/services/modal.service.js?v=2.0.0"></script>
+  <script src="/js/services/lookup.service.js?v=2.0.0"></script>
+  <script src="/js/services/module-config.service.js?v=2.0.0"></script>
+  <script src="/js/services/nav.service.js?v=2.0.0"></script>
+  <script src="/js/directives/chart.directive.js?v=2.0.0"></script>
+  <script src="/js/directives/perm.directive.js?v=2.0.0"></script>
+  <script src="/js/controllers/app.controller.js?v=2.0.0"></script>
+  <script src="/js/controllers/login.controller.js?v=2.0.0"></script>
+  <script src="/js/controllers/dashboard.controller.js?v=2.0.0"></script>
+  <script src="/js/controllers/crud.controller.js?v=2.0.0"></script>
+  <script src="/js/controllers/candidate-detail.controller.js?v=2.0.0"></script>
+  <script src="/js/controllers/attendance.controller.js?v=2.0.0"></script>
+  <script src="/js/controllers/daily-work.controller.js?v=2.0.0"></script>
+  <script src="/js/controllers/targets.controller.js?v=2.0.0"></script>
+  <script src="/js/controllers/reviews.controller.js?v=2.0.0"></script>
+  <script src="/js/controllers/productivity.controller.js?v=2.0.0"></script>
+  <script src="/js/controllers/reports.controller.js?v=2.0.0"></script>
+  <script src="/js/controllers/permissions.controller.js?v=2.0.0"></script>
+  <script src="/js/controllers/import-export.controller.js?v=2.0.0"></script>
+  <script src="/js/controllers/calendar.controller.js?v=2.0.0"></script>
+  <script src="/js/controllers/notifications.controller.js?v=2.0.0"></script>
+  <script src="/js/controllers/audit.controller.js?v=2.0.0"></script>
+  <script src="/js/controllers/profile.controller.js?v=2.0.0"></script>
+  <script src="/js/controllers/settings.controller.js?v=2.0.0"></script>
+</body>
+</html>

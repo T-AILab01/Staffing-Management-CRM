@@ -1,0 +1,193 @@
+<div class="page-head">
+  <div>
+    <h2>{{ vm.config.title }}</h2>
+    <p>{{ vm.config.description }}</p>
+  </div>
+  <div class="page-actions d-flex gap-2">
+    <a class="btn btn-light btn-sm" href="#!/import-export" ng-if="hasAny('export')">
+      <i class="bi bi-file-earmark-excel"></i> Import / export
+    </a>
+    <button class="btn btn-primary btn-sm" ng-if="vm.canCreate" ng-click="vm.openCreate()">
+      <i class="bi bi-plus-lg"></i> New {{ vm.singular }}
+    </button>
+  </div>
+</div>
+
+<div class="card-surface pad" ng-if="vm.formOpen">
+  <div class="card-heading">
+    <div>
+      <h3>{{ vm.editing ? 'Edit ' + vm.singular : 'New ' + vm.singular }}</h3>
+      <p>Fields you do not have permission to manage are hidden automatically.</p>
+    </div>
+    <button class="icon-btn" ng-click="vm.closeForm()" title="Close form"><i class="bi bi-x-lg"></i></button>
+  </div>
+
+  <div class="alert alert-danger" ng-if="vm.formError">
+    <i class="bi bi-exclamation-octagon"></i> {{ vm.formError }}
+  </div>
+
+  <form ng-submit="vm.save()" novalidate>
+    <div class="row g-2">
+      <div ng-repeat="field in vm.visibleFields()" ng-class="'col-md-' + (field.col || 6)">
+        <label class="form-label">
+          {{ field.label }}
+          <span class="text-danger" ng-if="field.required || (!vm.editing && field.requiredOnCreate)">*</span>
+        </label>
+
+        <input ng-if="['text','email','password','number','date','datetime'].indexOf(field.type) !== -1"
+               class="form-control"
+               type="{{ field.type === 'password' ? 'password' : field.type === 'date' ? 'date' : field.type === 'datetime' ? 'datetime-local' : field.type === 'number' ? 'number' : field.type === 'email' ? 'email' : 'text' }}"
+               ng-model="vm.form[field.key]"
+               ng-attr-min="{{ field.min }}"
+               ng-attr-placeholder="{{ field.placeholder || '' }}">
+
+        <select ng-if="field.type === 'select'" class="form-select" ng-model="vm.form[field.key]">
+          <option value="">Select…</option>
+          <option ng-repeat="option in field.options" value="{{ option.value }}">{{ option.label }}</option>
+        </select>
+
+        <select ng-if="field.type === 'multiselect'" class="form-select" multiple size="5"
+                ng-model="vm.form[field.key]"
+                ng-options="option.value as option.label for option in field.options">
+        </select>
+
+        <textarea ng-if="field.type === 'textarea'" class="form-control" rows="3"
+                  ng-model="vm.form[field.key]" ng-attr-placeholder="{{ field.placeholder || '' }}"></textarea>
+
+        <input ng-if="field.type === 'tags'" class="form-control" type="text"
+               ng-model="vm.form[field.key]" ng-attr-placeholder="{{ field.placeholder || 'Comma separated' }}">
+
+        <div class="form-check mt-1" ng-if="field.type === 'checkbox'">
+          <input class="form-check-input" type="checkbox" ng-model="vm.form[field.key]" id="field-{{ field.key }}">
+          <label class="form-check-label" for="field-{{ field.key }}">{{ field.label }}</label>
+        </div>
+
+        <p class="field-hint" ng-if="field.hint">{{ field.hint }}</p>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-end gap-2 mt-3">
+      <button type="button" class="btn btn-light btn-sm" ng-click="vm.closeForm()">Cancel</button>
+      <button type="submit" class="btn btn-primary btn-sm" ng-disabled="vm.saving">
+        <i class="bi bi-check2"></i> {{ vm.saving ? 'Saving…' : (vm.editing ? 'Save changes' : 'Create') }}
+      </button>
+    </div>
+  </form>
+</div>
+
+<div class="filters-row">
+  <div class="search-box">
+    <i class="bi bi-search"></i>
+    <input class="form-control" type="search" ng-model="vm.q" ng-change="vm.onSearchChange()"
+           placeholder="{{ vm.config.searchPlaceholder || 'Search…' }}">
+  </div>
+
+  <select class="form-select" ng-repeat="filter in vm.config.filters" ng-model="vm.filters[filter.key]"
+          ng-change="vm.applyFilters()">
+    <option value="">{{ filter.label }}: all</option>
+    <option ng-repeat="option in filter.options" value="{{ option.value }}">{{ option.label }}</option>
+  </select>
+
+  <button class="btn btn-light btn-sm" ng-click="vm.applyFilters()"><i class="bi bi-funnel"></i> Apply</button>
+  <button class="btn btn-light btn-sm" ng-click="vm.clearFilters()" title="Clear filters"><i class="bi bi-x-circle"></i></button>
+  <span class="spacer"></span>
+  <span class="text-muted small">{{ vm.pagination.total | number }} record{{ vm.pagination.total === 1 ? '' : 's' }}</span>
+</div>
+
+<div class="card-surface">
+  <div class="table-wrap">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th ng-repeat="column in vm.config.columns" ng-class="{'sortable': column.sort}" ng-click="vm.sortBy(column)">
+            {{ column.label }}
+            <i class="bi" ng-class="vm.sortIcon(column)" ng-if="column.sort"></i>
+          </th>
+          <th class="text-end" ng-if="vm.canEdit || vm.canDelete || vm.config.actions.length">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="item in vm.items">
+          <td ng-repeat="column in vm.config.columns">
+            <div ng-if="column.type === 'person'" class="d-flex align-items-center gap-2">
+              <span class="avatar">{{ initials(vm.cellValue(column, item)) }}</span>
+              <div class="min-w-0">
+                <a ng-if="column.href" ng-href="{{ vm.cellHref(column, item) }}" class="link-strong">{{ vm.cellValue(column, item) }}</a>
+                <strong ng-if="!column.href">{{ vm.cellValue(column, item) }}</strong>
+                <small class="d-block text-muted truncate" ng-if="vm.cellSub(column, item)">{{ vm.cellSub(column, item) }}</small>
+              </div>
+            </div>
+
+            <span ng-if="column.type === 'badge'" class="badge" ng-class="vm.cellBadge(column, item)">
+              {{ vm.formatCell(column, item) }}
+            </span>
+
+            <strong ng-if="column.type === 'strong'">{{ vm.formatCell(column, item) }}</strong>
+
+            <span ng-if="!column.type">{{ vm.formatCell(column, item) }}</span>
+
+            <span ng-if="['date','datetime','number'].indexOf(column.type) !== -1">{{ vm.formatCell(column, item) }}</span>
+          </td>
+          <td ng-if="vm.canEdit || vm.canDelete || vm.config.actions.length">
+            <div class="table-actions">
+              <span ng-repeat="action in vm.config.actions">
+                <button class="btn btn-light btn-sm" type="button" title="{{ action.label }}"
+                        ng-if="vm.actionVisible(action, item)"
+                        ng-click="vm.runAction(action, item)">
+                  <i class="bi" ng-class="action.icon"></i>
+                </button>
+              </span>
+              <button class="btn btn-light btn-sm" type="button" title="Edit" ng-if="vm.canEdit" ng-click="vm.openEdit(item)">
+                <i class="bi bi-pencil"></i>
+              </button>
+              <button class="btn btn-light btn-sm danger-text" type="button" title="Delete" ng-if="vm.canDelete" ng-click="vm.remove(item)">
+                <i class="bi bi-trash3"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-empty" ng-if="vm.loading && !vm.items.length">
+    <div class="skeleton skeleton-row" ng-repeat="i in [1,2,3,4,5]"></div>
+  </div>
+
+  <div class="table-empty" ng-if="!vm.loading && vm.error">
+    <i class="bi bi-cloud-slash"></i>
+    {{ vm.error }}
+    <div class="mt-2">
+      <button class="btn btn-light btn-sm" ng-click="vm.load()"><i class="bi bi-arrow-clockwise"></i> Retry</button>
+    </div>
+  </div>
+
+  <div class="empty-state" ng-if="!vm.loading && !vm.error && !vm.items.length">
+    <div class="empty-icon"><i class="bi" ng-class="vm.config.emptyIcon || 'bi-inbox'"></i></div>
+    <h3>No {{ vm.config.title | lowercase }} found</h3>
+    <p>Adjust your filters or create the first record.</p>
+    <button class="btn btn-primary btn-sm" ng-if="vm.canCreate" ng-click="vm.openCreate()">
+      <i class="bi bi-plus-lg"></i> Create
+    </button>
+  </div>
+
+  <div class="table-foot" ng-if="vm.pagination.total > 0">
+    <span>
+      Showing {{ (vm.pagination.page - 1) * vm.pagination.limit + 1 | number }}–{{ ((vm.pagination.page - 1) * vm.pagination.limit + vm.items.length) | number }}
+      of {{ vm.pagination.total | number }}
+    </span>
+    <nav>
+      <ul class="pagination pagination-sm">
+        <li class="page-item" ng-class="{ disabled: vm.pagination.page <= 1 }">
+          <a class="page-link" href="" ng-click="vm.goPage(vm.pagination.page - 1)"><i class="bi bi-chevron-left"></i></a>
+        </li>
+        <li class="page-item" ng-repeat="page in vm.pageList" ng-class="{ active: page === vm.pagination.page }">
+          <a class="page-link" href="" ng-click="vm.goPage(page)">{{ page }}</a>
+        </li>
+        <li class="page-item" ng-class="{ disabled: vm.pagination.page >= vm.pagination.pages }">
+          <a class="page-link" href="" ng-click="vm.goPage(vm.pagination.page + 1)"><i class="bi bi-chevron-right"></i></a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>

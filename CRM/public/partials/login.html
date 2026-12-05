@@ -1,0 +1,83 @@
+<div class="login-page">
+  <section class="login-hero">
+    <div class="theme-toggle-fixed">
+      <button class="icon-btn" ng-click="toggleTheme()" title="Toggle light / dark theme">
+        <i class="bi" ng-class="theme === 'dark' ? 'bi-sun' : 'bi-moon-stars'"></i>
+      </button>
+    </div>
+
+    <div>
+      <div class="login-brand">
+        <span class="brand-mark"><i class="bi bi-briefcase-fill"></i></span>
+        <span>
+          <strong>Staffing CRM</strong>
+          <small>Talent &amp; productivity</small>
+        </span>
+      </div>
+
+      <h1>Recruitment, delivery and <span>daily performance</span> in one workspace.</h1>
+      <p>
+        Run your staffing desk end to end: clients and jobs, candidate pipelines, interviews,
+        attendance, leave approvals and a permissioned daily-work review workflow.
+      </p>
+
+      <div class="login-features">
+        <div class="login-feature"><i class="bi bi-shield-lock"></i><span>Role and record-level access with audit trails</span></div>
+        <div class="login-feature"><i class="bi bi-clipboard-data"></i><span>Daily work counts, targets and approvals</span></div>
+        <div class="login-feature"><i class="bi bi-graph-up-arrow"></i><span>Productivity trends and Excel reporting</span></div>
+        <div class="login-feature"><i class="bi bi-paperclip"></i><span>Secure evidence uploads with protected downloads</span></div>
+      </div>
+    </div>
+
+    <p class="login-copy">© {{ auth.user ? '' : '' }}Staffing Management CRM · Built for staffing teams</p>
+  </section>
+
+  <section class="login-panel">
+    <div class="login-card">
+      <h2>Sign in</h2>
+      <p>Use your staff account to continue.</p>
+
+      <div class="login-error" ng-if="vm.error">
+        <i class="bi bi-exclamation-octagon"></i> {{ vm.error }}
+      </div>
+
+      <form ng-submit="vm.submit()" novalidate>
+        <div class="login-field">
+          <i class="bi bi-envelope"></i>
+          <input class="form-control" type="email" autocomplete="username" placeholder="you@company.com"
+                 ng-model="vm.email" required>
+        </div>
+        <div class="login-field">
+          <i class="bi bi-lock"></i>
+          <input class="form-control" ng-attr-type="{{ vm.showPassword ? 'text' : 'password' }}"
+                 autocomplete="current-password" placeholder="Password" ng-model="vm.password" required
+                 style="padding-right: 3rem;">
+          <button type="button" class="icon-btn" ng-click="vm.showPassword = !vm.showPassword"
+                  style="position:absolute; right:.4rem; top:50%; transform:translateY(-50%); left:auto;"
+                  title="Show or hide password">
+            <i class="bi" ng-class="vm.showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+          </button>
+        </div>
+
+        <button class="btn btn-primary login-submit" type="submit" ng-disabled="vm.submitting">
+          <span ng-if="!vm.submitting">Sign in <i class="bi bi-arrow-right"></i></span>
+          <span ng-if="vm.submitting"><i class="bi bi-arrow-repeat"></i> Signing in…</span>
+        </button>
+      </form>
+
+      <div class="demo-accounts">
+        <p>Demo accounts</p>
+        <div class="demo-buttons">
+          <button class="demo-btn" type="button" ng-repeat="demo in vm.demos" ng-click="vm.useDemo(demo)">
+            <strong>{{ demo.label }}</strong>
+            <span>{{ demo.email }}</span>
+          </button>
+        </div>
+        <p class="mt-2 mb-0" style="text-transform:none; letter-spacing:0; font-weight:500;">
+          Staffing and team-leader accounts use <code class="code-inline">Admin@12345</code>; employees use
+          <code class="code-inline">Employee@12345</code>.
+        </p>
+      </div>
+    </div>
+  </section>
+</div>

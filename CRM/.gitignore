@@ -1,0 +1,14 @@
+.env
+node_modules/
+uploads/*
+!uploads/.gitkeep
+!uploads/evidence/
+!uploads/resumes/
+uploads/evidence/*
+uploads/resumes/*
+!uploads/evidence/.gitkeep
+!uploads/resumes/.gitkeep
+data/*
+*.log
+coverage/
+.DS_Store

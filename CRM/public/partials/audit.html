@@ -1,0 +1,118 @@
+<div class="page-head">
+  <div>
+    <h2>Audit logs</h2>
+    <p>Security trail for logins, record changes, approvals, uploads, exports and permission updates.</p>
+  </div>
+  <div class="page-actions">
+    <button class="btn btn-light btn-sm" ng-click="vm.load()" title="Refresh"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+  </div>
+</div>
+
+<div class="filters-row">
+  <div class="search-box">
+    <i class="bi bi-search"></i>
+    <input class="form-control" type="search" placeholder="Search description, actor or path…" ng-model="vm.filters.q" ng-keyup="$event.keyCode === 13 && vm.applyFilters()">
+  </div>
+  <select class="form-select" ng-model="vm.filters.module" ng-change="vm.applyFilters()">
+    <option value="">Module: all</option>
+    <option ng-repeat="module in vm.moduleOptions" value="{{ module.value }}">{{ module.label }}</option>
+  </select>
+  <select class="form-select" ng-model="vm.filters.action" ng-change="vm.applyFilters()">
+    <option value="">Action: all</option>
+    <option ng-repeat="action in vm.actions" value="{{ action }}">{{ action | humanize }}</option>
+  </select>
+  <select class="form-select" ng-model="vm.filters.actor" ng-change="vm.applyFilters()">
+    <option value="">Actor: all</option>
+    <option ng-repeat="user in vm.users" value="{{ user.value }}">{{ user.label }}</option>
+  </select>
+  <div class="search-box" style="flex:0 1 150px; min-width:130px;">
+    <i class="bi bi-calendar3"></i>
+    <input class="form-control" type="date" ng-model="vm.filters.from" aria-label="From date">
+  </div>
+  <div class="search-box" style="flex:0 1 150px; min-width:130px;">
+    <i class="bi bi-calendar3"></i>
+    <input class="form-control" type="date" ng-model="vm.filters.to" aria-label="To date">
+  </div>
+  <button class="btn btn-light btn-sm" ng-click="vm.applyFilters()"><i class="bi bi-funnel"></i> Apply</button>
+  <button class="btn btn-light btn-sm" ng-click="vm.clearFilters()" title="Clear filters"><i class="bi bi-x-circle"></i></button>
+  <span class="spacer"></span>
+  <span class="text-muted small">{{ vm.pagination.total | number }} log{{ vm.pagination.total === 1 ? '' : 's' }}</span>
+</div>
+
+<div class="card-surface">
+  <div class="table-wrap">
+    <table class="table table-dense table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th>When</th>
+          <th>Actor</th>
+          <th>Action</th>
+          <th>Module</th>
+          <th>Description</th>
+          <th class="text-end"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat-start="item in vm.items">
+          <td class="text-nowrap">{{ vm.dateTimeLabel(item.createdAt) }}</td>
+          <td>
+            <strong>{{ item.actorName || 'System' }}</strong>
+            <small class="d-block text-muted">{{ item.actorRole ? (item.actorRole | roleLabel) : '—' }}</small>
+          </td>
+          <td><span class="badge" ng-class="vm.actionTone(item.action)">{{ vm.actionLabel(item.action) }}</span></td>
+          <td>{{ item.module | humanize }}</td>
+          <td class="truncate" style="max-width:420px;">{{ item.description || '—' }}</td>
+          <td class="text-end">
+            <button class="btn btn-light btn-sm" ng-click="vm.toggle(item)" title="Details">
+              <i class="bi" ng-class="vm.expanded[item._id] ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
+            </button>
+          </td>
+        </tr>
+        <tr ng-repeat-end ng-show="vm.expanded[item._id]">
+          <td colspan="6" style="background:var(--surface-2);">
+            <div class="row g-2 small">
+              <div class="col-md-3"><span class="text-muted">Method</span><div>{{ item.method || '—' }}</div></div>
+              <div class="col-md-3"><span class="text-muted">Path</span><div class="truncate">{{ item.path || '—' }}</div></div>
+              <div class="col-md-3"><span class="text-muted">IP address</span><div>{{ item.ip || '—' }}</div></div>
+              <div class="col-md-3"><span class="text-muted">Entity</span><div class="truncate">{{ item.entityId || '—' }}</div></div>
+              <div class="col-12" ng-if="item.meta">
+                <span class="text-muted">Metadata</span>
+                <pre class="code-inline d-block mt-1 mb-0" style="white-space:pre-wrap;">{{ item.meta | json }}</pre>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-empty" ng-if="vm.loading && !vm.items.length">
+    <div class="skeleton skeleton-row" ng-repeat="i in [1,2,3,4,5]"></div>
+  </div>
+
+  <div class="table-empty" ng-if="!vm.loading && vm.error">{{ vm.error }}</div>
+
+  <div class="empty-state" ng-if="!vm.loading && !vm.error && !vm.items.length">
+    <div class="empty-icon"><i class="bi bi-journal-x"></i></div>
+    <h3>No audit entries</h3>
+    <p>Adjust the filters or wait for users to start working in the CRM.</p>
+    <button class="btn btn-light btn-sm" ng-click="vm.clearFilters()">Clear filters</button>
+  </div>
+
+  <div class="table-foot" ng-if="vm.pagination.total > 0">
+    <span>Page {{ vm.pagination.page }} of {{ vm.pagination.pages }} · {{ vm.pagination.total | number }} logs</span>
+    <nav>
+      <ul class="pagination pagination-sm">
+        <li class="page-item" ng-class="{ disabled: vm.pagination.page <= 1 }">
+          <a class="page-link" href="" ng-click="vm.goPage(vm.pagination.page - 1)"><i class="bi bi-chevron-left"></i></a>
+        </li>
+        <li class="page-item" ng-repeat="page in vm.pages" ng-class="{ active: page === vm.pagination.page }">
+          <a class="page-link" href="" ng-click="vm.goPage(page)">{{ page }}</a>
+        </li>
+        <li class="page-item" ng-class="{ disabled: vm.pagination.page >= vm.pagination.pages }">
+          <a class="page-link" href="" ng-click="vm.goPage(vm.pagination.page + 1)"><i class="bi bi-chevron-right"></i></a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>

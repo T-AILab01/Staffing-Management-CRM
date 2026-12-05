@@ -1,0 +1,308 @@
+<div class="page-head">
+  <div class="d-flex align-items-center gap-2">
+    <button class="btn btn-light btn-sm" ng-click="vm.back()"><i class="bi bi-arrow-left"></i></button>
+    <div ng-if="vm.candidate">
+      <h2>{{ vm.candidate.firstName }} {{ vm.candidate.lastName }}</h2>
+      <p>{{ vm.candidate.email }} · {{ vm.candidate.location || 'Location not set' }}</p>
+    </div>
+    <div ng-if="!vm.candidate && !vm.loading"><h2>Candidate details</h2></div>
+  </div>
+  <div class="page-actions d-flex flex-wrap gap-2" ng-if="vm.candidate">
+    <button class="btn btn-light btn-sm" ng-if="vm.canEdit" ng-click="vm.openEdit()">
+      <i class="bi bi-pencil"></i> Edit
+    </button>
+    <button class="btn btn-light btn-sm" ng-if="vm.canApply" ng-click="vm.openApplication()">
+      <i class="bi bi-file-earmark-plus"></i> Add application
+    </button>
+    <button class="btn btn-primary btn-sm" ng-if="vm.canInterview" ng-click="vm.openInterview()">
+      <i class="bi bi-camera-video"></i> Schedule interview
+    </button>
+  </div>
+</div>
+
+<div ng-if="vm.loading">
+  <div class="row g-3">
+    <div class="col-lg-8"><div class="skeleton" style="height:360px;"></div></div>
+    <div class="col-lg-4"><div class="skeleton" style="height:360px;"></div></div>
+  </div>
+</div>
+
+<div class="empty-state" ng-if="!vm.loading && vm.error">
+  <div class="empty-icon"><i class="bi bi-cloud-slash"></i></div>
+  <h3>Candidate unavailable</h3>
+  <p>{{ vm.error }}</p>
+  <button class="btn btn-light btn-sm" ng-click="vm.load()"><i class="bi bi-arrow-clockwise"></i> Retry</button>
+</div>
+
+<div ng-if="!vm.loading && !vm.error && vm.candidate">
+  <div class="card-surface pad" ng-if="vm.editOpen">
+    <div class="card-heading">
+      <div><h3>Edit candidate</h3><p>Update the talent-pool record.</p></div>
+      <button class="icon-btn" ng-click="vm.editOpen = false"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="alert alert-danger" ng-if="vm.formError"><i class="bi bi-exclamation-octagon"></i> {{ vm.formError }}</div>
+    <form ng-submit="vm.saveCandidate()" novalidate>
+      <div class="row g-2">
+        <div class="col-md-3"><label class="form-label">First name *</label><input class="form-control" ng-model="vm.form.firstName" required></div>
+        <div class="col-md-3"><label class="form-label">Last name *</label><input class="form-control" ng-model="vm.form.lastName" required></div>
+        <div class="col-md-3"><label class="form-label">Email *</label><input class="form-control" type="email" ng-model="vm.form.email" required></div>
+        <div class="col-md-3"><label class="form-label">Phone</label><input class="form-control" ng-model="vm.form.phone"></div>
+        <div class="col-md-3"><label class="form-label">Location</label><input class="form-control" ng-model="vm.form.location"></div>
+        <div class="col-md-3"><label class="form-label">Current company</label><input class="form-control" ng-model="vm.form.currentCompany"></div>
+        <div class="col-md-2"><label class="form-label">Experience</label><input class="form-control" type="number" min="0" ng-model="vm.form.experienceYears"></div>
+        <div class="col-md-2"><label class="form-label">Source</label>
+          <select class="form-select" ng-model="vm.form.source">
+            <option value="referral">Referral</option>
+            <option value="linkedin">LinkedIn</option>
+            <option value="job_board">Job board</option>
+            <option value="company_website">Company website</option>
+            <option value="agency">Agency</option>
+            <option value="walk_in">Walk-in</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="col-md-2"><label class="form-label">Status</label>
+          <select class="form-select" ng-model="vm.form.status">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+            <option value="placed">Placed</option>
+            <option value="blacklisted">Blacklisted</option>
+          </select>
+        </div>
+        <div class="col-md-12"><label class="form-label">Skills</label><input class="form-control" ng-model="vm.form.skills" placeholder="Comma separated skills"></div>
+        <div class="col-md-12"><label class="form-label">Notes</label><textarea class="form-control" rows="3" ng-model="vm.form.notes"></textarea></div>
+      </div>
+      <div class="d-flex justify-content-end gap-2 mt-3">
+        <button type="button" class="btn btn-light btn-sm" ng-click="vm.editOpen = false">Cancel</button>
+        <button type="submit" class="btn btn-primary btn-sm" ng-disabled="vm.saving">
+          <i class="bi bi-check2"></i> {{ vm.saving ? 'Saving…' : 'Save changes' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card-surface pad mb-3" ng-if="vm.appOpen">
+    <div class="card-heading">
+      <div><h3>Add application</h3><p>Attach this candidate to an open job.</p></div>
+      <button class="icon-btn" ng-click="vm.appOpen = false"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="row g-2">
+      <div class="col-md-5"><label class="form-label">Job *</label>
+        <select class="form-select" ng-model="vm.app.job">
+          <option value="">Select a job…</option>
+          <option ng-repeat="job in vm.jobs" value="{{ job.value }}">{{ job.label }}</option>
+        </select>
+      </div>
+      <div class="col-md-2"><label class="form-label">Stage</label>
+        <select class="form-select" ng-model="vm.app.stage">
+          <option value="applied">Applied</option>
+          <option value="screening">Screening</option>
+          <option value="interview">Interview</option>
+          <option value="offer">Offer</option>
+          <option value="hired">Hired</option>
+        </select>
+      </div>
+      <div class="col-md-2"><label class="form-label">Source</label>
+        <select class="form-select" ng-model="vm.app.source">
+          <option value="company">Company</option>
+          <option value="easy_apply">Easy apply</option>
+          <option value="referral">Referral</option>
+          <option value="agency">Agency</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="col-md-3"><label class="form-label">Applied at</label><input class="form-control" type="datetime-local" ng-model="vm.app.appliedAt"></div>
+      <div class="col-md-4"><label class="form-label">Assigned recruiter</label>
+        <select class="form-select" ng-model="vm.app.assignedTo">
+          <option value="">Unassigned</option>
+          <option ng-repeat="user in vm.users" value="{{ user.value }}">{{ user.label }}</option>
+        </select>
+      </div>
+      <div class="col-md-3"><label class="form-label">Expected salary</label><input class="form-control" type="number" min="0" ng-model="vm.app.expectedSalary"></div>
+      <div class="col-md-5"><label class="form-label">Notes</label><input class="form-control" ng-model="vm.app.notes"></div>
+    </div>
+    <div class="d-flex justify-content-end gap-2 mt-3">
+      <button class="btn btn-light btn-sm" ng-click="vm.appOpen = false">Cancel</button>
+      <button class="btn btn-primary btn-sm" ng-click="vm.saveApplication()" ng-disabled="vm.appSaving">
+        <i class="bi bi-file-earmark-plus"></i> {{ vm.appSaving ? 'Creating…' : 'Create application' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="card-surface pad mb-3" ng-if="vm.interviewOpen">
+    <div class="card-heading">
+      <div><h3>Schedule interview</h3><p>Add a round to the candidate's interview history.</p></div>
+      <button class="icon-btn" ng-click="vm.interviewOpen = false"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="row g-2">
+      <div class="col-md-4"><label class="form-label">Job</label>
+        <select class="form-select" ng-model="vm.interview.job">
+          <option value="">No specific job</option>
+          <option ng-repeat="job in vm.jobs" value="{{ job.value }}">{{ job.label }}</option>
+        </select>
+      </div>
+      <div class="col-md-2"><label class="form-label">Round</label><input class="form-control" ng-model="vm.interview.round"></div>
+      <div class="col-md-3"><label class="form-label">Scheduled at *</label><input class="form-control" type="datetime-local" ng-model="vm.interview.scheduledAt" required></div>
+      <div class="col-md-1"><label class="form-label">Minutes</label><input class="form-control" type="number" min="5" ng-model="vm.interview.durationMinutes"></div>
+      <div class="col-md-2"><label class="form-label">Mode</label>
+        <select class="form-select" ng-model="vm.interview.mode">
+          <option value="video">Video</option>
+          <option value="phone">Phone</option>
+          <option value="onsite">Onsite</option>
+        </select>
+      </div>
+      <div class="col-md-5"><label class="form-label">Location / meeting link</label><input class="form-control" ng-model="vm.interview.location"></div>
+      <div class="col-md-7"><label class="form-label">Interview panel</label>
+        <select class="form-select" multiple size="4" ng-model="vm.interview.interviewers"
+                ng-options="user.value as user.label for user in vm.users"></select>
+      </div>
+      <div class="col-md-12"><label class="form-label">Notes</label><textarea class="form-control" rows="2" ng-model="vm.interview.notes"></textarea></div>
+    </div>
+    <div class="d-flex justify-content-end gap-2 mt-3">
+      <button class="btn btn-light btn-sm" ng-click="vm.interviewOpen = false">Cancel</button>
+      <button class="btn btn-primary btn-sm" ng-click="vm.saveInterview()" ng-disabled="vm.interviewSaving">
+        <i class="bi bi-camera-video"></i> {{ vm.interviewSaving ? 'Scheduling…' : 'Schedule interview' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-8">
+      <div class="card-surface pad mb-3">
+        <div class="card-heading">
+          <div><h3>Profile</h3><p>Talent-pool record and contact details.</p></div>
+          <span class="badge" ng-class="'badge-' + (vm.candidate.status === 'placed' ? 'hired' : vm.candidate.status)">
+            {{ vm.humanize(vm.candidate.status) }}
+          </span>
+        </div>
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <p class="stat-label mb-1">Contact</p>
+            <div class="work-metric"><span>Email</span><strong class="truncate">{{ vm.candidate.email }}</strong></div>
+            <div class="work-metric"><span>Phone</span><strong>{{ vm.candidate.phone || '—' }}</strong></div>
+            <div class="work-metric"><span>Location</span><strong>{{ vm.candidate.location || '—' }}</strong></div>
+          </div>
+          <div class="col-sm-6">
+            <p class="stat-label mb-1">Background</p>
+            <div class="work-metric"><span>Current company</span><strong>{{ vm.candidate.currentCompany || '—' }}</strong></div>
+            <div class="work-metric"><span>Experience</span><strong>{{ vm.candidate.experienceYears || 0 }} years</strong></div>
+            <div class="work-metric"><span>Source</span><strong>{{ vm.humanize(vm.candidate.source) }}</strong></div>
+          </div>
+          <div class="col-12">
+            <p class="stat-label mb-1">Skills</p>
+            <div class="tag-list">
+              <span class="chip" ng-repeat="skill in vm.candidate.skills">{{ skill }}</span>
+              <span class="text-muted small" ng-if="!vm.candidate.skills.length">No skills recorded.</span>
+            </div>
+          </div>
+          <div class="col-12" ng-if="vm.candidate.notes">
+            <p class="stat-label mb-1">Notes</p>
+            <p class="text-soft small mb-0">{{ vm.candidate.notes }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-surface pad mb-3">
+        <div class="card-heading">
+          <div><h3>Applications</h3><p>Every job this candidate has applied to.</p></div>
+          <a class="link-btn" href="#!/applications" ng-if="can('applications','view')">Open applications</a>
+        </div>
+        <div class="table-wrap" ng-if="vm.applications.length">
+          <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Job</th><th>Stage</th><th>Source</th><th>Applied</th><th>Recruiter</th></tr></thead>
+            <tbody>
+              <tr ng-repeat="application in vm.applications">
+                <td>
+                  <strong>{{ application.job ? application.job.title : '—' }}</strong>
+                  <small class="d-block text-muted">{{ application.job && application.job.client ? application.job.client.name : '' }}</small>
+                </td>
+                <td><span class="badge" ng-class="'badge-' + application.stage">{{ vm.humanize(application.stage) }}</span></td>
+                <td>{{ vm.humanize(application.source) }}</td>
+                <td>{{ vm.displayDate(application.appliedAt) }}</td>
+                <td>{{ application.assignedTo ? application.assignedTo.name : 'Unassigned' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-muted small mb-0" ng-if="!vm.applications.length">No applications yet.</p>
+      </div>
+
+      <div class="card-surface pad mb-3">
+        <div class="card-heading">
+          <div><h3>Interviews</h3><p>Scheduled and completed interview rounds.</p></div>
+          <a class="link-btn" href="#!/interviews" ng-if="can('interviews','view')">Open interviews</a>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item" ng-repeat="interview in vm.interviews">
+            <strong>{{ interview.round || 'Interview' }} · {{ vm.displayDateTime(interview.scheduledAt) }}</strong>
+            <small>
+              {{ interview.mode | humanize }} · {{ interview.durationMinutes || 45 }} min
+              <span ng-if="interview.interviewers && interview.interviewers.length"> · Panel: {{ interview.interviewers.length }}</span>
+            </small>
+            <p class="mb-1">{{ interview.location || 'Location to be confirmed' }}</p>
+            <span class="badge" ng-class="'badge-' + interview.status">{{ vm.humanize(interview.status) }}</span>
+          </div>
+        </div>
+        <p class="text-muted small mb-0" ng-if="!vm.interviews.length">No interviews scheduled.</p>
+      </div>
+
+      <div class="card-surface pad">
+        <div class="card-heading">
+          <div><h3>Interview feedback</h3><p>Structured scorecards captured by interviewers.</p></div>
+          <a class="link-btn" href="#!/feedback" ng-if="can('feedback','view')">Open feedback</a>
+        </div>
+        <div class="evidence-item" ng-repeat="feedback in vm.feedback">
+          <span class="evidence-icon"><i class="bi bi-clipboard-check"></i></span>
+          <div class="evidence-body">
+            <strong>{{ feedback.interviewer ? feedback.interviewer.name : 'Interviewer' }} · {{ feedback.rating }}/5</strong>
+            <small>{{ vm.displayDate(feedback.createdAt) }} · {{ vm.humanize(feedback.recommendation) }}</small>
+            <p class="text-soft small mb-0" ng-if="feedback.comments">{{ feedback.comments }}</p>
+          </div>
+          <span class="badge" ng-class="feedback.recommendation === 'hold' ? 'badge-warning' : (feedback.recommendation === 'reject' || feedback.recommendation === 'strong_reject') ? 'badge-danger' : 'badge-success'">
+            {{ vm.humanize(feedback.recommendation) }}
+          </span>
+        </div>
+        <p class="text-muted small mb-0" ng-if="!vm.feedback.length">No feedback submitted yet.</p>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card-surface pad mb-3">
+        <div class="card-heading"><div><h3>Resume</h3><p>Stored securely and served through a protected endpoint.</p></div></div>
+        <div class="evidence-item" ng-if="vm.candidate.resume">
+          <span class="evidence-icon"><i class="bi bi-file-earmark-pdf"></i></span>
+          <div class="evidence-body">
+            <strong class="truncate">{{ vm.candidate.resume.originalName }}</strong>
+            <small>{{ vm.candidate.resume.size | fileSize }} · uploaded {{ vm.displayDate(vm.candidate.resume.uploadedAt) }}</small>
+          </div>
+        </div>
+        <p class="text-muted small" ng-if="!vm.candidate.resume">No resume uploaded.</p>
+
+        <div class="d-flex flex-wrap gap-2 mt-2">
+          <button class="btn btn-light btn-sm" ng-if="vm.canDownload && vm.candidate.resume" ng-click="vm.downloadResume()">
+            <i class="bi bi-download"></i> Download
+          </button>
+          <button class="btn btn-light btn-sm danger-text" ng-if="vm.canUpload && vm.candidate.resume" ng-click="vm.removeResume()">
+            <i class="bi bi-trash3"></i> Remove
+          </button>
+        </div>
+
+        <div ng-if="vm.canUpload" class="mt-3">
+          <label class="form-label">Upload a new resume (PDF or Word)</label>
+          <input class="form-control" type="file" accept=".pdf,.doc,.docx" file-model="vm.resumeFile">
+          <button class="btn btn-primary btn-sm mt-2" ng-click="vm.uploadResume()" ng-disabled="vm.uploading">
+            <i class="bi bi-cloud-upload"></i> {{ vm.uploading ? 'Uploading…' : 'Upload resume' }}
+          </button>
+        </div>
+      </div>
+
+      <div class="card-surface pad">
+        <div class="card-heading"><div><h3>Record</h3><p>Ownership and timestamps.</p></div></div>
+        <div class="work-metric"><span>Owner</span><strong>{{ vm.candidate.owner ? vm.candidate.owner.name : '—' }}</strong></div>
+        <div class="work-metric"><span>Team</span><strong>{{ vm.candidate.team ? vm.candidate.team.name : 'Unassigned' }}</strong></div>
+        <div class="work-metric"><span>Created</span><strong>{{ vm.displayDate(vm.candidate.createdAt) }}</strong></div>
+        <div class="work-metric"><span>Last updated</span><strong>{{ vm.displayDate(vm.candidate.updatedAt) }}</strong></div>
+      </div>
+    </div>
+  </div>
+</div>

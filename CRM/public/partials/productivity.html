@@ -1,0 +1,291 @@
+<div class="page-head">
+  <div>
+    <h2>Productivity</h2>
+    <p>Company and easy-apply output, review pipeline and target attainment.</p>
+  </div>
+  <div class="page-actions">
+    <div class="pill-toggle">
+      <button ng-class="{ active: vm.filters.groupBy === 'daily' }" ng-click="vm.setGroupBy('daily')">Daily</button>
+      <button ng-class="{ active: vm.filters.groupBy === 'weekly' }" ng-click="vm.setGroupBy('weekly')">Weekly</button>
+      <button ng-class="{ active: vm.filters.groupBy === 'monthly' }" ng-click="vm.setGroupBy('monthly')">Monthly</button>
+    </div>
+  </div>
+</div>
+
+<div class="alert alert-info" ng-if="vm.isOwnScope">
+  <i class="bi bi-person-check"></i> Showing your personal productivity. Team comparisons are hidden for your scope.
+</div>
+
+<div class="filters-row">
+  <div class="search-box" style="flex:0 1 150px; min-width:130px;">
+    <i class="bi bi-calendar3"></i>
+    <input class="form-control" type="date" ng-model="vm.filters.from" aria-label="From date">
+  </div>
+  <div class="search-box" style="flex:0 1 150px; min-width:130px;">
+    <i class="bi bi-calendar3"></i>
+    <input class="form-control" type="date" ng-model="vm.filters.to" aria-label="To date">
+  </div>
+  <select class="form-select" ng-model="vm.filters.period" ng-change="vm.applyFilters()">
+    <option value="monthly">Target period: monthly</option>
+    <option value="weekly">Target period: weekly</option>
+    <option value="daily">Target period: daily</option>
+  </select>
+  <select class="form-select" ng-if="vm.showEmployeeFilter" ng-model="vm.filters.employeeId" ng-change="vm.applyFilters()">
+    <option value="">Employee: all</option>
+    <option ng-repeat="user in vm.users" value="{{ user.value }}">{{ user.label }}</option>
+  </select>
+  <select class="form-select" ng-if="vm.showTeamFilter" ng-model="vm.filters.teamId" ng-change="vm.applyFilters()">
+    <option value="">Team: all</option>
+    <option ng-repeat="team in vm.teams" value="{{ team.value }}">{{ team.label }}</option>
+  </select>
+  <button class="btn btn-light btn-sm" ng-click="vm.applyFilters()"><i class="bi bi-funnel"></i> Apply</button>
+  <button class="btn btn-light btn-sm" ng-click="vm.clearFilters()" title="Clear filters"><i class="bi bi-x-circle"></i></button>
+  <span class="spacer"></span>
+  <span class="text-muted small" ng-if="vm.overview">{{ vm.rangeLabel() }}</span>
+</div>
+
+<div ng-if="vm.loading">
+  <div class="stat-grid mb-3">
+    <div class="skeleton skeleton-row" ng-repeat="i in [1,2,3,4,5]"></div>
+  </div>
+  <div class="row g-3">
+    <div class="col-lg-8"><div class="skeleton" style="height:320px;"></div></div>
+    <div class="col-lg-4"><div class="skeleton" style="height:320px;"></div></div>
+  </div>
+</div>
+
+<div class="empty-state" ng-if="!vm.loading && vm.error">
+  <div class="empty-icon"><i class="bi bi-cloud-slash"></i></div>
+  <h3>Productivity unavailable</h3>
+  <p>{{ vm.error }}</p>
+  <button class="btn btn-primary btn-sm" ng-click="vm.load()"><i class="bi bi-arrow-clockwise"></i> Try again</button>
+</div>
+
+<div ng-if="!vm.loading && !vm.error && vm.overview">
+  <div class="stat-grid mb-3">
+    <div class="stat-card">
+      <span class="stat-icon"><i class="bi bi-collection"></i></span>
+      <div class="stat-body"><span class="stat-label">Applications logged</span><strong class="stat-value">{{ vm.overview.totals.total | number }}</strong></div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon teal"><i class="bi bi-buildings"></i></span>
+      <div class="stat-body"><span class="stat-label">Company applications</span><strong class="stat-value">{{ vm.overview.totals.company | number }}</strong></div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon blue"><i class="bi bi-lightning-charge"></i></span>
+      <div class="stat-body"><span class="stat-label">Easy apply</span><strong class="stat-value">{{ vm.overview.totals.easyApply | number }}</strong></div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon green"><i class="bi bi-check2-circle"></i></span>
+      <div class="stat-body"><span class="stat-label">Approved</span><strong class="stat-value">{{ vm.overview.totals.approvedTotal | number }}</strong></div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon amber"><i class="bi bi-hourglass-split"></i></span>
+      <div class="stat-body"><span class="stat-label">Awaiting review</span><strong class="stat-value">{{ vm.overview.totals.submittedTotal | number }}</strong></div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon red"><i class="bi bi-people"></i></span>
+      <div class="stat-body"><span class="stat-label">Active contributors</span><strong class="stat-value">{{ vm.overview.activeEmployees | number }}</strong></div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-8">
+      <div class="card-surface pad h-100">
+        <div class="card-heading">
+          <div><h3>Output trend</h3><p>Company, easy apply and approved totals per {{ vm.filters.groupBy === 'daily' ? 'day' : vm.filters.groupBy === 'weekly' ? 'week' : 'month' }}.</p></div>
+        </div>
+        <div class="chart-box" ng-if="vm.trendConfig"><canvas crm-chart="vm.trendConfig"></canvas></div>
+        <div class="empty-state" ng-if="!vm.trendConfig">
+          <div class="empty-icon"><i class="bi bi-graph-up"></i></div>
+          <h3>No output in this range</h3>
+          <p>Adjust the date range or wait for daily work entries.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card-surface pad h-100">
+        <div class="card-heading">
+          <div><h3>Status mix</h3><p>Entries by review status.</p></div>
+        </div>
+        <div class="chart-box sm" ng-if="vm.statusConfig"><canvas crm-chart="vm.statusConfig"></canvas></div>
+        <div class="pipeline-legend mt-2" ng-if="vm.statusRows.length">
+          <span class="legend-item" ng-repeat="row in vm.statusRows">
+            <span class="status-dot" ng-class="{ 'dot-green': row.status === 'approved', 'dot-amber': row.status === 'submitted' || row.status === 'under_review', 'dot-red': row.status === 'rejected', 'dot-gray': row.status === 'draft' || row.status === 'correction_requested' }"></span>
+            {{ row.label }} · {{ row.count }}
+          </span>
+        </div>
+        <div class="empty-state" ng-if="!vm.statusConfig">
+          <div class="empty-icon"><i class="bi bi-pie-chart"></i></div>
+          <h3>No status data</h3>
+          <p>Daily work entries will populate this chart.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mt-1">
+    <div class="col-lg-7">
+      <div class="card-surface pad h-100">
+        <div class="card-heading">
+          <div><h3>Employee comparison</h3><p>Approved output and work waiting for review.</p></div>
+        </div>
+        <div class="chart-box sm" ng-if="vm.employeeConfig"><canvas crm-chart="vm.employeeConfig"></canvas></div>
+        <div class="empty-state" ng-if="!vm.employeeConfig">
+          <div class="empty-icon"><i class="bi bi-people"></i></div>
+          <h3>No employee output</h3>
+          <p>No daily work was logged by the selected employees.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="card-surface pad h-100">
+        <div class="card-heading">
+          <div><h3>Team comparison</h3><p>Approved totals by team.</p></div>
+        </div>
+        <div class="chart-box sm" ng-if="vm.teamConfig"><canvas crm-chart="vm.teamConfig"></canvas></div>
+        <div class="table-wrap" ng-if="vm.overview.teams.length">
+          <table class="table table-dense align-middle mb-0">
+            <thead><tr><th>Team</th><th class="text-end">Members</th><th class="text-end">Approved</th><th class="text-end">Pending</th></tr></thead>
+            <tbody>
+              <tr ng-repeat="row in vm.overview.teams">
+                <td>{{ row.team.name }}</td>
+                <td class="text-end">{{ row.members }}</td>
+                <td class="text-end"><strong>{{ row.approvedTotal | number }}</strong></td>
+                <td class="text-end">{{ row.pendingReview | number }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="empty-state" ng-if="!vm.overview.teams.length">
+          <div class="empty-icon"><i class="bi bi-diagram-3"></i></div>
+          <h3>No team data</h3>
+          <p>Team comparisons appear when employees are assigned to teams.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-surface pad mt-3">
+    <div class="card-heading">
+      <div>
+        <h3>Target attainment</h3>
+        <p>{{ vm.filters.period | humanize }} targets compared with approved work.</p>
+      </div>
+      <a class="link-btn" href="#!/targets" ng-if="can('targets','view')">Manage targets <i class="bi bi-arrow-up-right"></i></a>
+    </div>
+    <div class="table-wrap" ng-if="vm.overview.targetAttainment.length">
+      <table class="table table-dense align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Employee</th>
+            <th class="text-end">Target</th>
+            <th class="text-end">Approved</th>
+            <th class="text-end">Remaining</th>
+            <th style="min-width:160px;">Attainment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="row in vm.overview.targetAttainment">
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <span class="avatar">{{ initials(row.employee.name) }}</span>
+                <div>
+                  <strong>{{ row.employee.name }}</strong>
+                  <small class="d-block text-muted">{{ row.target ? 'Target set' : 'No target' }}</small>
+                </div>
+              </div>
+            </td>
+            <td class="text-end">{{ (row.target ? row.target.totalTarget : 0) | number }}</td>
+            <td class="text-end"><strong>{{ row.actual.total | number }}</strong></td>
+            <td class="text-end">{{ row.remaining.total | number }}</td>
+            <td>
+              <div class="progress-meta"><span>{{ row.percent.total }}%</span><span ng-class="vm.percent(row.percent.total)">{{ vm.percent(row.percent.total) | humanize }}</span></div>
+              <div class="progress progress-thin">
+                <div class="progress-bar" ng-class="vm.percent(row.percent.total)"
+                     ng-style="{ width: (row.percent.total > 100 ? 100 : row.percent.total) + '%' }"></div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="empty-state" ng-if="!vm.overview.targetAttainment.length">
+      <div class="empty-icon"><i class="bi bi-bullseye"></i></div>
+      <h3>No attainment data</h3>
+      <p>Create targets to compare approved output against goals.</p>
+    </div>
+  </div>
+
+  <div class="row g-3 mt-1">
+    <div class="col-lg-7">
+      <div class="card-surface pad h-100">
+        <div class="card-heading">
+          <div><h3>Employee breakdown</h3><p>Totals for the selected range.</p></div>
+        </div>
+        <div class="table-wrap" ng-if="vm.overview.employees.length">
+          <table class="table table-dense align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Employee</th>
+                <th class="text-end">Entries</th>
+                <th class="text-end">Company</th>
+                <th class="text-end">Easy apply</th>
+                <th class="text-end">Approved</th>
+                <th class="text-end">Pending</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="row in vm.overview.employees">
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="avatar">{{ initials(row.employee.name) }}</span>
+                    <div>
+                      <strong>{{ row.employee.name }}</strong>
+                      <small class="d-block text-muted">Last work {{ row.lastWorkDate || '—' }}</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="text-end">{{ row.entries }}</td>
+                <td class="text-end">{{ row.company | number }}</td>
+                <td class="text-end">{{ row.easyApply | number }}</td>
+                <td class="text-end"><strong>{{ row.approvedTotal | number }}</strong></td>
+                <td class="text-end">{{ row.pendingReview | number }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="empty-state" ng-if="!vm.overview.employees.length">
+          <div class="empty-icon"><i class="bi bi-person-lines-fill"></i></div>
+          <h3>No employee rows</h3>
+          <p>Adjust the filters to include employees with daily work.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card-surface pad h-100">
+        <div class="card-heading">
+          <div>
+            <h3>Pending review</h3>
+            <p>{{ vm.overview.pending.count }} entr{{ vm.overview.pending.count === 1 ? 'y' : 'ies' }} · {{ vm.overview.pending.applications | number }} applications</p>
+          </div>
+          <a class="link-btn" href="#!/reviews" ng-if="can('reviews','view')">Open queue <i class="bi bi-arrow-up-right"></i></a>
+        </div>
+        <div class="list-row" ng-repeat="item in vm.overview.pending.items">
+          <span class="list-icon"><i class="bi bi-hourglass-split"></i></span>
+          <div class="list-main">
+            <strong>{{ item.employee && item.employee.name ? item.employee.name : 'Employee' }}</strong>
+            <small>{{ item.totalApplications | number }} applications · {{ item.workDate | date:'MMM d' }}</small>
+          </div>
+          <div class="list-meta">
+            <span class="badge" ng-class="'badge-' + item.status">{{ item.status | humanize }}</span>
+          </div>
+        </div>
+        <p class="text-muted small mb-0" ng-if="!vm.overview.pending.items.length">
+          <i class="bi bi-check2-all"></i> Nothing waiting for review.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

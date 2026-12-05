@@ -1,0 +1,74 @@
+<div class="page-head">
+  <div>
+    <h2>Excel import / export</h2>
+    <p>Download templates, import workbooks and export existing records.</p>
+  </div>
+</div>
+
+<div class="alert alert-info">
+  <i class="bi bi-shield-exclamation"></i>
+  Importing writes directly to the database. Export a backup of the same entity before a large import, and review skipped rows afterwards.
+</div>
+
+<div class="alert alert-warning" ng-if="!vm.canImport && !vm.canExport">
+  <i class="bi bi-lock"></i> Your role does not have import or export permission for data tools.
+</div>
+
+<div class="split-grid">
+  <div class="card-surface pad" ng-repeat="entity in vm.entities">
+    <div class="card-heading">
+      <div class="d-flex align-items-center gap-2">
+        <span class="stat-icon"><i class="bi" ng-class="entity.icon"></i></span>
+        <div>
+          <h3>{{ entity.label }}</h3>
+          <p>{{ entity.hint }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 mb-2">
+      <button class="btn btn-light btn-sm" ng-if="vm.canImport" ng-click="vm.downloadTemplate(entity.key)" ng-disabled="vm.downloading[entity.key]">
+        <i class="bi bi-file-earmark-arrow-down"></i> Template
+      </button>
+      <button class="btn btn-light btn-sm" ng-if="vm.canExport" ng-click="vm.exportEntity(entity.key)" ng-disabled="vm.downloading[entity.key]">
+        <i class="bi bi-file-earmark-excel"></i> {{ vm.downloading[entity.key] ? 'Preparing…' : 'Export' }}
+      </button>
+    </div>
+
+    <div ng-if="vm.canImport">
+      <label class="form-label">Import workbook (.xlsx)</label>
+      <input class="form-control form-control-sm" type="file" accept=".xlsx"
+             file-model="vm.files[entity.key]" ng-if="!vm.results[entity.key]">
+      <div class="d-flex gap-2 mt-2" ng-if="!vm.results[entity.key]">
+        <button class="btn btn-primary btn-sm" ng-click="vm.importEntity(entity.key)" ng-disabled="vm.busy[entity.key]">
+          <i class="bi bi-upload"></i> {{ vm.busy[entity.key] ? 'Importing…' : 'Import' }}
+        </button>
+        <span class="text-muted small align-self-center" ng-if="vm.files[entity.key]">
+          {{ vm.files[entity.key].name }} · {{ vm.files[entity.key].size | fileSize }}
+        </span>
+      </div>
+    </div>
+
+    <div class="alert alert-success mt-2 mb-0" ng-if="vm.results[entity.key]">
+      <div class="d-flex justify-content-between align-items-start gap-2">
+        <div>
+          <strong>Import finished</strong>
+          <div class="small">
+            {{ vm.results[entity.key].imported }} imported ·
+            {{ vm.results[entity.key].skipped }} skipped ·
+            {{ vm.results[entity.key].total }} rows read
+          </div>
+        </div>
+        <button class="icon-btn" ng-click="vm.clearResult(entity.key)" title="Dismiss"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <ul class="small mt-2 mb-0" ng-if="vm.results[entity.key].errors.length">
+        <li ng-repeat="error in vm.results[entity.key].errors track by $index">
+          Row {{ error.row }}: {{ error.message }}
+        </li>
+      </ul>
+      <ul class="small mt-2 mb-0" ng-if="vm.results[entity.key].warnings.length">
+        <li ng-repeat="warning in vm.results[entity.key].warnings track by $index">{{ warning }}</li>
+      </ul>
+    </div>
+  </div>
+</div>

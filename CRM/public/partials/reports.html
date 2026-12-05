@@ -1,0 +1,201 @@
+<div class="page-head">
+  <div>
+    <h2>Reports</h2>
+    <p>Daily, weekly, monthly or custom-range productivity reports with Excel export.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-light btn-sm" href="#!/import-export" ng-if="vm.canImport">
+      <i class="bi bi-upload"></i> Import data
+    </a>
+    <button class="btn btn-primary btn-sm" ng-if="vm.canExport" ng-click="vm.exportReport()" ng-disabled="vm.exporting">
+      <i class="bi bi-file-earmark-excel"></i> {{ vm.exporting ? 'Exporting…' : 'Export Excel' }}
+    </button>
+  </div>
+</div>
+
+<div class="alert alert-info" ng-if="!vm.canExport">
+  <i class="bi bi-lock"></i> Your role can view reports but cannot export them. Ask an Admin for the reports export permission if needed.
+</div>
+
+<div class="filters-row">
+  <div class="search-box" style="flex:0 1 150px; min-width:130px;">
+    <i class="bi bi-calendar3"></i>
+    <input class="form-control" type="date" ng-model="vm.filters.from" aria-label="From date">
+  </div>
+  <div class="search-box" style="flex:0 1 150px; min-width:130px;">
+    <i class="bi bi-calendar3"></i>
+    <input class="form-control" type="date" ng-model="vm.filters.to" aria-label="To date">
+  </div>
+  <div class="pill-toggle">
+    <button ng-class="{ active: vm.filters.groupBy === 'daily' }" ng-click="vm.setGroupBy('daily')">Daily</button>
+    <button ng-class="{ active: vm.filters.groupBy === 'weekly' }" ng-click="vm.setGroupBy('weekly')">Weekly</button>
+    <button ng-class="{ active: vm.filters.groupBy === 'monthly' }" ng-click="vm.setGroupBy('monthly')">Monthly</button>
+  </div>
+  <select class="form-select" ng-model="vm.filters.status" ng-change="vm.applyFilters()">
+    <option value="">Status: all</option>
+    <option ng-repeat="status in vm.statuses" value="{{ status.value }}">{{ status.label }}</option>
+  </select>
+  <select class="form-select" ng-if="vm.showEmployeeFilter" ng-model="vm.filters.employeeId" ng-change="vm.applyFilters()">
+    <option value="">Employee: all</option>
+    <option ng-repeat="user in vm.users" value="{{ user.value }}">{{ user.label }}</option>
+  </select>
+  <select class="form-select" ng-if="vm.showTeamFilter" ng-model="vm.filters.teamId" ng-change="vm.applyFilters()">
+    <option value="">Team: all</option>
+    <option ng-repeat="team in vm.teams" value="{{ team.value }}">{{ team.label }}</option>
+  </select>
+  <button class="btn btn-light btn-sm" ng-click="vm.applyFilters()"><i class="bi bi-funnel"></i> Apply</button>
+  <button class="btn btn-light btn-sm" ng-click="vm.clearFilters()" title="Clear filters"><i class="bi bi-x-circle"></i></button>
+</div>
+
+<div ng-if="vm.loading">
+  <div class="stat-grid mb-3">
+    <div class="skeleton skeleton-row" ng-repeat="i in [1,2,3,4,5]"></div>
+  </div>
+  <div class="skeleton" style="height:320px;"></div>
+</div>
+
+<div class="empty-state" ng-if="!vm.loading && vm.error">
+  <div class="empty-icon"><i class="bi bi-cloud-slash"></i></div>
+  <h3>Report unavailable</h3>
+  <p>{{ vm.error }}</p>
+  <button class="btn btn-primary btn-sm" ng-click="vm.load()"><i class="bi bi-arrow-clockwise"></i> Try again</button>
+</div>
+
+<div ng-if="!vm.loading && !vm.error && vm.overview">
+  <div class="report-kpis">
+    <div class="report-kpi"><span>Applications</span><strong>{{ vm.overview.totals.total | number }}</strong></div>
+    <div class="report-kpi"><span>Company</span><strong>{{ vm.overview.totals.company | number }}</strong></div>
+    <div class="report-kpi"><span>Easy apply</span><strong>{{ vm.overview.totals.easyApply | number }}</strong></div>
+    <div class="report-kpi"><span>Approved</span><strong>{{ vm.overview.totals.approvedTotal | number }}</strong></div>
+    <div class="report-kpi"><span>Awaiting review</span><strong>{{ vm.overview.totals.submittedTotal | number }}</strong></div>
+    <div class="report-kpi"><span>Entries</span><strong>{{ vm.overview.totals.entries | number }}</strong></div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-8">
+      <div class="card-surface pad h-100">
+        <div class="card-heading">
+          <div>
+            <h3>Trend</h3>
+            <p ng-if="vm.overview.filters">{{ vm.overview.filters.from }} → {{ vm.overview.filters.to }} · {{ vm.overview.filters.groupBy | humanize }} grouping</p>
+          </div>
+        </div>
+        <div class="chart-box" ng-if="vm.trendConfig"><canvas crm-chart="vm.trendConfig"></canvas></div>
+        <div class="empty-state" ng-if="!vm.trendConfig">
+          <div class="empty-icon"><i class="bi bi-graph-up"></i></div>
+          <h3>No data in range</h3>
+          <p>Widen the date range or remove the status filter.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card-surface pad h-100">
+        <div class="card-heading">
+          <div><h3>Status counts</h3><p>Entries grouped by review status.</p></div>
+        </div>
+        <div class="list-row" ng-repeat="row in vm.statusRows">
+          <span class="list-icon"><i class="bi bi-dot"></i></span>
+          <div class="list-main"><strong>{{ row.label }}</strong></div>
+          <div class="list-meta"><strong>{{ row.count | number }}</strong></div>
+        </div>
+        <p class="text-muted small mb-0" ng-if="!vm.statusRows.length">No status counts for this selection.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-surface pad mt-3">
+    <div class="card-heading">
+      <div><h3>Employee comparison</h3><p>Totals and approved output by employee.</p></div>
+      <span class="badge badge-soft" ng-if="vm.overview.filters.status !== 'all'">Status: {{ vm.overview.filters.status | humanize }}</span>
+    </div>
+    <div class="chart-box sm" ng-if="vm.employeeConfig"><canvas crm-chart="vm.employeeConfig"></canvas></div>
+    <div class="table-wrap" ng-if="vm.overview.employees.length">
+      <table class="table table-dense align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Employee</th>
+            <th class="text-end">Company</th>
+            <th class="text-end">Easy apply</th>
+            <th class="text-end">Total</th>
+            <th class="text-end">Approved</th>
+            <th class="text-end">Pending</th>
+            <th class="text-end">Attainment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="row in vm.overview.employees">
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <span class="avatar">{{ initials(row.employee.name) }}</span>
+                <div>
+                  <strong>{{ row.employee.name }}</strong>
+                  <small class="d-block text-muted">{{ row.employee.team && row.employee.team.name ? row.employee.team.name : 'Unassigned' }}</small>
+                </div>
+              </div>
+            </td>
+            <td class="text-end">{{ row.company | number }}</td>
+            <td class="text-end">{{ row.easyApply | number }}</td>
+            <td class="text-end">{{ row.total | number }}</td>
+            <td class="text-end"><strong>{{ row.approvedTotal | number }}</strong></td>
+            <td class="text-end">{{ row.pendingReview | number }}</td>
+            <td class="text-end">
+              <span ng-repeat="target in vm.overview.targetAttainment | filter:{ employee: { _id: row.employee._id } }">
+                <strong ng-class="vm.percent(target.percent.total)">{{ target.percent.total }}%</strong>
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="empty-state" ng-if="!vm.overview.employees.length">
+      <div class="empty-icon"><i class="bi bi-people"></i></div>
+      <h3>No employee data</h3>
+      <p>No daily work matched this report selection.</p>
+    </div>
+  </div>
+
+  <div class="card-surface pad mt-3">
+    <div class="card-heading">
+      <div><h3>Target vs actual</h3><p>Attainment for the selected target period.</p></div>
+      <a class="link-btn" href="#!/targets" ng-if="can('targets','view')">Manage targets <i class="bi bi-arrow-up-right"></i></a>
+    </div>
+    <div class="table-wrap" ng-if="vm.overview.targetAttainment.length">
+      <table class="table table-dense align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Employee</th>
+            <th>Period</th>
+            <th class="text-end">Company target</th>
+            <th class="text-end">Company actual</th>
+            <th class="text-end">Easy target</th>
+            <th class="text-end">Easy actual</th>
+            <th class="text-end">Remaining</th>
+            <th class="text-end">Total %</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="row in vm.overview.targetAttainment">
+            <td>{{ row.employee.name }}</td>
+            <td>{{ row.period | humanize }}</td>
+            <td class="text-end">{{ (row.target ? row.target.companyTarget : 0) | number }}</td>
+            <td class="text-end">{{ row.actual.company | number }}</td>
+            <td class="text-end">{{ (row.target ? row.target.easyApplyTarget : 0) | number }}</td>
+            <td class="text-end">{{ row.actual.easyApply | number }}</td>
+            <td class="text-end">{{ row.remaining.total | number }}</td>
+            <td class="text-end"><strong ng-class="vm.percent(row.percent.total)">{{ row.percent.total }}%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="empty-state" ng-if="!vm.overview.targetAttainment.length">
+      <div class="empty-icon"><i class="bi bi-bullseye"></i></div>
+      <h3>No target data</h3>
+      <p>Targets are required to calculate attainment.</p>
+    </div>
+  </div>
+
+  <p class="text-muted small mt-3">
+    <i class="bi bi-info-circle"></i>
+    Excel exports include employee comparison, detailed entries, trend, targets and status counts, and respect your report scope and export permission.
+  </p>
+</div>

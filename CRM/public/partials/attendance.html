@@ -1,0 +1,191 @@
+<div class="page-head">
+  <div>
+    <h2>Attendance</h2>
+    <p>Daily attendance, check-ins and worked hours.</p>
+  </div>
+  <div class="page-actions">
+    <button class="btn btn-primary btn-sm" ng-if="vm.canCreate" ng-click="vm.openCreate()">
+      <i class="bi bi-calendar-plus"></i> Record attendance
+    </button>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-5">
+    <div class="card-surface pad h-100">
+      <div class="card-heading">
+        <div><h3>Today</h3><p>Your attendance record for {{ vm.formatDate(vm.today ? vm.today.workDate : null) }}</p></div>
+        <span class="badge" ng-if="vm.today" ng-class="'badge-' + vm.today.status">{{ vm.statusLabel(vm.today.status) }}</span>
+      </div>
+      <div class="attendance-card">
+        <div>
+          <span class="attendance-label">Check in</span>
+          <div class="attendance-time">{{ vm.today && vm.today.checkIn ? (vm.today.checkIn | date:'h:mm a') : '—' }}</div>
+          <span class="attendance-label mt-2 d-block">Check out</span>
+          <div class="attendance-time">{{ vm.today && vm.today.checkOut ? (vm.today.checkOut | date:'h:mm a') : '—' }}</div>
+        </div>
+        <div class="text-end">
+          <span class="attendance-label">Worked</span>
+          <div class="attendance-time">{{ vm.workedLabel(vm.today && vm.today.workedMinutes) }}</div>
+          <div class="d-flex flex-column gap-2 mt-3">
+            <button class="btn btn-primary btn-sm" ng-if="vm.canCheckIn && (!vm.today || !vm.today.checkIn)" ng-click="vm.checkIn()">
+              <i class="bi bi-box-arrow-in-right"></i> Check in
+            </button>
+            <button class="btn btn-light btn-sm" ng-if="vm.canCheckOut && vm.today && vm.today.checkIn && !vm.today.checkOut" ng-click="vm.checkOut()">
+              <i class="bi bi-box-arrow-right"></i> Check out
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card-surface pad h-100">
+      <div class="card-heading">
+        <div><h3>Working pattern</h3><p>How attendance statuses are counted.</p></div>
+      </div>
+      <div class="row g-2">
+        <div class="col-6 col-md-4"><div class="target-number"><span>Present</span><strong>Full day</strong></div></div>
+        <div class="col-6 col-md-4"><div class="target-number"><span>Half day</span><strong>Partial</strong></div></div>
+        <div class="col-6 col-md-4"><div class="target-number"><span>WFH</span><strong>Remote</strong></div></div>
+        <div class="col-6 col-md-4"><div class="target-number"><span>Late</span><strong>Late in</strong></div></div>
+        <div class="col-6 col-md-4"><div class="target-number"><span>Leave</span><strong>Approved</strong></div></div>
+        <div class="col-6 col-md-4"><div class="target-number"><span>Absent</span><strong>No show</strong></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card-surface pad mb-3" ng-if="vm.formOpen">
+  <div class="card-heading">
+    <div><h3>{{ vm.editing ? 'Edit attendance' : 'Record attendance' }}</h3><p>Times are combined with the work date.</p></div>
+    <button class="icon-btn" ng-click="vm.closeForm()"><i class="bi bi-x-lg"></i></button>
+  </div>
+  <div class="alert alert-danger" ng-if="vm.formError"><i class="bi bi-exclamation-octagon"></i> {{ vm.formError }}</div>
+  <div class="row g-2">
+    <div class="col-md-4" ng-if="vm.showEmployeeField">
+      <label class="form-label">Employee *</label>
+      <select class="form-select" ng-model="vm.form.employee" ng-disabled="!!vm.editing">
+        <option value="">Select an employee…</option>
+        <option ng-repeat="user in vm.users" value="{{ user.value }}">{{ user.label }}</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Work date *</label>
+      <input class="form-control" type="date" ng-model="vm.form.workDate" ng-disabled="!!vm.editing">
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Status</label>
+      <select class="form-select" ng-model="vm.form.status" ng-options="status.value as status.label for status in vm.statuses"></select>
+    </div>
+    <div class="col-md-2"><label class="form-label">Check in</label><input class="form-control" type="time" ng-model="vm.form.checkInTime"></div>
+    <div class="col-md-2"><label class="form-label">Check out</label><input class="form-control" type="time" ng-model="vm.form.checkOutTime"></div>
+    <div class="col-md-12"><label class="form-label">Notes</label><input class="form-control" ng-model="vm.form.notes" maxlength="1000"></div>
+  </div>
+  <div class="d-flex justify-content-end gap-2 mt-3">
+    <button class="btn btn-light btn-sm" ng-click="vm.closeForm()">Cancel</button>
+    <button class="btn btn-primary btn-sm" ng-click="vm.save()" ng-disabled="vm.saving">
+      <i class="bi bi-check2"></i> {{ vm.saving ? 'Saving…' : (vm.editing ? 'Save changes' : 'Record attendance') }}
+    </button>
+  </div>
+</div>
+
+<div class="filters-row">
+  <div class="search-box" style="flex:0 1 150px; min-width:130px;">
+    <i class="bi bi-calendar3"></i>
+    <input class="form-control" type="date" ng-model="vm.filters.from" aria-label="From date">
+  </div>
+  <div class="search-box" style="flex:0 1 150px; min-width:130px;">
+    <i class="bi bi-calendar3"></i>
+    <input class="form-control" type="date" ng-model="vm.filters.to" aria-label="To date">
+  </div>
+  <select class="form-select" ng-model="vm.filters.status" ng-change="vm.applyFilters()">
+    <option value="">Status: all</option>
+    <option ng-repeat="status in vm.statuses" value="{{ status.value }}">{{ status.label }}</option>
+  </select>
+  <select class="form-select" ng-if="vm.showEmployeeFilter" ng-model="vm.filters.employee" ng-change="vm.applyFilters()">
+    <option value="">Employee: all</option>
+    <option ng-repeat="user in vm.users" value="{{ user.value }}">{{ user.label }}</option>
+  </select>
+  <select class="form-select" ng-if="vm.showTeamFilter" ng-model="vm.filters.team" ng-change="vm.applyFilters()">
+    <option value="">Team: all</option>
+    <option ng-repeat="team in vm.teams" value="{{ team.value }}">{{ team.label }}</option>
+  </select>
+  <button class="btn btn-light btn-sm" ng-click="vm.applyFilters()"><i class="bi bi-funnel"></i> Apply</button>
+  <button class="btn btn-light btn-sm" ng-click="vm.clearFilters()" title="Clear filters"><i class="bi bi-x-circle"></i></button>
+  <span class="spacer"></span>
+  <span class="text-muted small">{{ vm.pagination.total | number }} record{{ vm.pagination.total === 1 ? '' : 's' }}</span>
+</div>
+
+<div class="card-surface">
+  <div class="table-wrap">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Check in</th>
+          <th>Check out</th>
+          <th>Worked</th>
+          <th>Notes</th>
+          <th class="text-end" ng-if="vm.canEdit || vm.canDelete">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="item in vm.items">
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              <span class="avatar">{{ initials(item.employee ? item.employee.name : '') }}</span>
+              <div>
+                <strong>{{ item.employee ? item.employee.name : '—' }}</strong>
+                <small class="d-block text-muted">{{ item.employee ? item.employee.email : '' }}</small>
+              </div>
+            </div>
+          </td>
+          <td>{{ vm.formatDate(item.workDate) }}</td>
+          <td><span class="badge" ng-class="'badge-' + item.status">{{ vm.statusLabel(item.status) }}</span></td>
+          <td>{{ vm.formatTime(item.checkIn) }}</td>
+          <td>{{ vm.formatTime(item.checkOut) }}</td>
+          <td>{{ vm.workedLabel(item.workedMinutes) }}</td>
+          <td class="truncate" style="max-width:180px;">{{ item.notes || '—' }}</td>
+          <td ng-if="vm.canEdit || vm.canDelete">
+            <div class="table-actions">
+              <button class="btn btn-light btn-sm" ng-if="vm.canEdit" ng-click="vm.openEdit(item)" title="Edit"><i class="bi bi-pencil"></i></button>
+              <button class="btn btn-light btn-sm danger-text" ng-if="vm.canDelete" ng-click="vm.remove(item)" title="Delete"><i class="bi bi-trash3"></i></button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-empty" ng-if="vm.loading && !vm.items.length">
+    <div class="skeleton skeleton-row" ng-repeat="i in [1,2,3,4,5]"></div>
+  </div>
+
+  <div class="table-empty" ng-if="!vm.loading && vm.error">{{ vm.error }}</div>
+
+  <div class="empty-state" ng-if="!vm.loading && !vm.error && !vm.items.length">
+    <div class="empty-icon"><i class="bi bi-calendar2-x"></i></div>
+    <h3>No attendance records</h3>
+    <p>Adjust the date range or record attendance for a team member.</p>
+  </div>
+
+  <div class="table-foot" ng-if="vm.pagination.total > 0">
+    <span>Page {{ vm.pagination.page }} of {{ vm.pagination.pages }} · {{ vm.pagination.total | number }} records</span>
+    <nav>
+      <ul class="pagination pagination-sm">
+        <li class="page-item" ng-class="{ disabled: vm.pagination.page <= 1 }">
+          <a class="page-link" href="" ng-click="vm.goPage(vm.pagination.page - 1)"><i class="bi bi-chevron-left"></i></a>
+        </li>
+        <li class="page-item" ng-repeat="page in vm.pages" ng-class="{ active: page === vm.pagination.page }">
+          <a class="page-link" href="" ng-click="vm.goPage(page)">{{ page }}</a>
+        </li>
+        <li class="page-item" ng-class="{ disabled: vm.pagination.page >= vm.pagination.pages }">
+          <a class="page-link" href="" ng-click="vm.goPage(vm.pagination.page + 1)"><i class="bi bi-chevron-right"></i></a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>

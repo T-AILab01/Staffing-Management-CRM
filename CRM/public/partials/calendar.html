@@ -1,0 +1,107 @@
+<div class="page-head">
+  <div>
+    <h2>Calendar</h2>
+    <p>Interviews, approved leaves, follow-ups and job closing dates.</p>
+  </div>
+  <div class="page-actions">
+    <button class="btn btn-light btn-sm" ng-click="vm.goToday()"><i class="bi bi-calendar-check"></i> Today</button>
+  </div>
+</div>
+
+<div class="calendar-toolbar">
+  <div class="d-flex align-items-center gap-2">
+    <button class="icon-btn" ng-click="vm.prevMonth()" title="Previous month"><i class="bi bi-chevron-left"></i></button>
+    <button class="icon-btn" ng-click="vm.nextMonth()" title="Next month"><i class="bi bi-chevron-right"></i></button>
+    <h3 class="calendar-title">{{ vm.monthLabel() }}</h3>
+  </div>
+  <div class="d-flex flex-wrap align-items-center gap-2">
+    <button class="perm-tab" ng-repeat="type in vm.types"
+            ng-class="{ active: type.enabled }"
+            ng-click="vm.toggleType(type)">
+      <i class="bi" ng-class="type.key === 'interview' ? 'bi-camera-video' : type.key === 'leave' ? 'bi-airplane' : type.key === 'followup' ? 'bi-telephone' : 'bi-briefcase'"></i>
+      {{ type.label }}
+    </button>
+    <button class="icon-btn" ng-click="vm.load()" title="Refresh calendar"><i class="bi bi-arrow-clockwise"></i></button>
+  </div>
+</div>
+
+<div class="empty-state" ng-if="vm.loading">
+  <div class="skeleton" style="height:520px;"></div>
+</div>
+
+<div class="empty-state" ng-if="!vm.loading && vm.error">
+  <div class="empty-icon"><i class="bi bi-calendar-x"></i></div>
+  <h3>Calendar unavailable</h3>
+  <p>{{ vm.error }}</p>
+  <button class="btn btn-primary btn-sm" ng-click="vm.load()"><i class="bi bi-arrow-clockwise"></i> Try again</button>
+</div>
+
+<div class="row g-3" ng-if="!vm.loading && !vm.error">
+  <div ng-class="vm.selectedKey ? 'col-12 col-xl-9' : 'col-12'">
+    <div class="calendar-grid">
+      <div class="calendar-dow" ng-repeat="day in vm.dow track by $index">{{ day }}</div>
+      <div class="calendar-cell"
+           ng-repeat="cell in vm.cells track by cell.key"
+           ng-class="{ outside: !cell.inMonth, today: cell.isToday }"
+           ng-click="vm.selectDay(cell)"
+           style="cursor:pointer;"
+           ng-attr-title="{{ vm.dayLabel(cell.key) }} · {{ cell.events.length }} event(s)">
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="calendar-date">{{ cell.day }}</span>
+          <span class="calendar-more" ng-if="cell.events.length">{{ cell.events.length }}</span>
+        </div>
+        <button class="calendar-event" ng-repeat="event in cell.visible track by event.id"
+                ng-class="event.type"
+                ng-click="$event.stopPropagation(); vm.selectDay(cell)"
+                title="{{ event.title }}">
+          <span ng-if="!event.allDay">{{ event.start | date:'h:mm a' }} · </span>{{ event.title }}
+        </button>
+        <button class="calendar-more link-btn" ng-if="cell.more"
+                ng-click="$event.stopPropagation(); vm.selectDay(cell)">
+          +{{ cell.more }} more
+        </button>
+      </div>
+    </div>
+
+    <div class="perm-legend mt-2">
+      <span><span class="legend-dot" style="background:#6366f1;"></span> Interviews</span>
+      <span><span class="legend-dot" style="background:#f59e0b;"></span> Leaves</span>
+      <span><span class="legend-dot" style="background:#0d9488;"></span> Follow-ups</span>
+      <span><span class="legend-dot" style="background:#0284c7;"></span> Job closings</span>
+      <span class="text-muted">Click a day to see every event.</span>
+    </div>
+  </div>
+
+  <div class="col-12 col-xl-3" ng-if="vm.selectedKey">
+    <div class="card-surface pad h-100">
+      <div class="card-heading">
+        <div>
+          <h3>{{ vm.dayLabel(vm.selectedKey) }}</h3>
+          <p>{{ vm.selectedEvents.length }} event{{ vm.selectedEvents.length === 1 ? '' : 's' }}</p>
+        </div>
+        <button class="icon-btn" ng-click="vm.closeDay()" title="Close"><i class="bi bi-x-lg"></i></button>
+      </div>
+
+      <div class="list-row" ng-repeat="event in vm.selectedEvents track by event.id">
+        <span class="list-icon" ng-class="event.type">
+          <i class="bi" ng-class="event.type === 'interview' ? 'bi-camera-video' : event.type === 'leave' ? 'bi-airplane' : event.type === 'followup' ? 'bi-telephone' : 'bi-briefcase'"></i>
+        </span>
+        <div class="list-main">
+          <strong>{{ event.title }}</strong>
+          <small>{{ event.subtitle }}</small>
+          <small class="d-block text-muted">
+            {{ vm.timeLabel(event) }}
+            <span ng-if="event.status"> · {{ vm.statusLabel(event.status) }}</span>
+          </small>
+          <a class="link-btn mt-1 d-inline-block" ng-href="{{ vm.eventLink(event.link) }}">Open records <i class="bi bi-arrow-up-right"></i></a>
+        </div>
+      </div>
+
+      <div class="empty-state py-3" ng-if="!vm.selectedEvents.length">
+        <div class="empty-icon"><i class="bi bi-calendar2"></i></div>
+        <h3>Nothing scheduled</h3>
+        <p>No events for this day in the selected categories.</p>
+      </div>
+    </div>
+  </div>
+</div>

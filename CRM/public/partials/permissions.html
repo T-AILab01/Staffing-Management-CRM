@@ -1,0 +1,216 @@
+<div class="page-head">
+  <div>
+    <h2>Permissions</h2>
+    <p>Role defaults, individual overrides and the immutable Admin seat.</p>
+  </div>
+  <div class="page-actions">
+    <span class="badge badge-role-admin"><i class="bi bi-shield-lock"></i> Admin always has full access</span>
+  </div>
+</div>
+
+<div class="alert alert-warning" ng-if="!vm.canConfigure">
+  <i class="bi bi-eye"></i> You can inspect the permission matrix, but only users with <strong>permissions.configure</strong> can change it.
+</div>
+
+<div ng-if="vm.loading">
+  <div class="skeleton skeleton-row mb-3" ng-repeat="i in [1,2,3,4,5]"></div>
+</div>
+
+<div class="empty-state" ng-if="!vm.loading && vm.error">
+  <div class="empty-icon"><i class="bi bi-shield-x"></i></div>
+  <h3>Permissions unavailable</h3>
+  <p>{{ vm.error }}</p>
+  <button class="btn btn-primary btn-sm" ng-click="vm.loadMatrix()"><i class="bi bi-arrow-clockwise"></i> Try again</button>
+</div>
+
+<div ng-if="!vm.loading && !vm.error && vm.matrix">
+  <div class="card-surface pad mb-3">
+    <div class="card-heading">
+      <div>
+        <h3>Role permissions</h3>
+        <p>Scope per module and action. New sensitive actions default to denied. Changes apply within seconds.</p>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge badge-soft" ng-if="vm.changeCount()">{{ vm.changeCount() }} unsaved</span>
+        <button class="btn btn-light btn-sm" ng-click="vm.resetRole()" ng-disabled="!vm.changeCount()">Reset</button>
+        <button class="btn btn-primary btn-sm" ng-click="vm.saveRole()"
+                ng-disabled="!vm.canConfigure || vm.isLocked(vm.activeRole) || vm.savingRole">
+          <i class="bi bi-save"></i> {{ vm.savingRole ? 'Saving…' : 'Save role' }}
+        </button>
+      </div>
+    </div>
+
+    <div class="perm-tabs">
+      <button class="perm-tab" ng-repeat="role in vm.roles"
+              ng-class="{ active: vm.activeRole === role }"
+              ng-click="vm.selectRole(role)">
+        <i class="bi bi-lock-fill me-1" ng-if="vm.isLocked(role)"></i>{{ vm.roleLabel(role) }}
+      </button>
+    </div>
+
+    <div class="perm-locked mb-2" ng-if="vm.isLocked(vm.activeRole)">
+      <i class="bi bi-shield-lock"></i> The Admin role cannot be restricted. This matrix is shown for reference only.
+    </div>
+
+    <div class="filters-row">
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input class="form-control" type="search" placeholder="Filter modules…" ng-model="vm.moduleFilter">
+      </div>
+      <span class="spacer"></span>
+      <span class="text-muted small">{{ vm.moduleList.length }} modules · {{ vm.matrix.actions.length }} actions</span>
+    </div>
+
+    <div class="perm-matrix-wrap">
+      <table class="perm-table">
+        <thead>
+          <tr>
+            <th class="module-col">Module</th>
+            <th ng-repeat="action in vm.matrix.actions">{{ action | humanize }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="module in vm.moduleList | filter:{ label: vm.moduleFilter }">
+            <td class="module-col">{{ module.label }}</td>
+            <td ng-repeat="action in vm.matrix.actions">
+              <select ng-model="vm.drafts[vm.activeRole][module.key][action]"
+                      ng-options="scope as (scope | humanize) for scope in vm.scopeOptions()"
+                      ng-class="vm.scopeClass(vm.drafts[vm.activeRole][module.key][action])"
+                      ng-disabled="vm.isLocked(vm.activeRole) || !vm.canConfigure"
+                      title="{{ module.label }} · {{ action | humanize }}"></select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="perm-legend">
+      <span class="chip"><i class="bi bi-x-circle"></i> none = denied</span>
+      <span class="chip"><i class="bi bi-person"></i> own = own records only</span>
+      <span class="chip"><i class="bi bi-people"></i> team = team records</span>
+      <span class="chip"><i class="bi bi-globe2"></i> all = organisation-wide</span>
+    </div>
+  </div>
+
+  <div class="card-surface pad mb-3">
+    <div class="card-heading">
+      <div>
+        <h3>Individual overrides</h3>
+        <p>Overrides take priority over role defaults. Leave a cell on “Inherit” to use the role value.</p>
+      </div>
+    </div>
+
+    <div class="override-user-card">
+      <div style="flex:1 1 320px;">
+        <label class="form-label">Employee</label>
+        <select class="form-select" ng-model="vm.selectedUserId" ng-change="vm.loadOverrideUser()">
+          <option value="">Select an employee…</option>
+          <option ng-repeat="user in vm.overrideUsers" value="{{ user.value }}">{{ user.label }}</option>
+        </select>
+      </div>
+      <div ng-if="vm.overrideUser" class="d-flex align-items-center gap-2">
+        <span class="avatar">{{ initials(vm.overrideUser.name) }}</span>
+        <div>
+          <strong>{{ vm.overrideUser.name }}</strong>
+          <small class="d-block text-muted">{{ vm.overrideUser.email }} · {{ vm.overrideUser.role | roleLabel }}</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="skeleton skeleton-row" ng-if="vm.overrideLoading"></div>
+    <div class="perm-locked" ng-if="vm.overrideUser && vm.locked">
+      <i class="bi bi-shield-lock"></i> Admin overrides are locked. Admin accounts always keep full access.
+    </div>
+
+    <div ng-if="vm.overrideUser && !vm.overrideLoading">
+      <div class="perm-matrix-wrap">
+        <table class="perm-table">
+          <thead>
+            <tr>
+              <th class="module-col">Module</th>
+              <th ng-repeat="action in vm.matrix.actions">{{ action | humanize }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="module in vm.moduleList | filter:{ label: vm.moduleFilter }">
+              <td class="module-col">{{ module.label }}</td>
+              <td ng-repeat="action in vm.matrix.actions">
+                <select ng-model="vm.overrideDraft[module.key][action]"
+                        ng-class="vm.scopeClass(vm.overrideDraft[module.key][action])"
+                        ng-disabled="vm.locked || !vm.canConfigure"
+                        title="Role: {{ vm.roleScope(module.key, action) | humanize }} · Effective: {{ vm.effectiveScope(module.key, action) | humanize }}">
+                  <option value="">Inherit</option>
+                  <option ng-repeat="scope in vm.scopeOptions()" value="{{ scope }}">{{ scope | humanize }}</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="row g-2 mt-2 align-items-end">
+        <div class="col-md-6">
+          <label class="form-label">Note for the permission audit</label>
+          <input class="form-control" maxlength="500" ng-model="vm.overrideNote" placeholder="Why is this override needed?">
+        </div>
+        <div class="col-md-6 d-flex justify-content-md-end gap-2">
+          <button class="btn btn-light btn-sm" ng-click="vm.resetOverrides()" ng-disabled="vm.locked || vm.overrideSaving">
+            <i class="bi bi-arrow-counterclockwise"></i> Reset to role
+          </button>
+          <button class="btn btn-primary btn-sm" ng-click="vm.saveOverrides()"
+                  ng-disabled="vm.locked || !vm.canConfigure || vm.overrideSaving">
+            <i class="bi bi-save"></i> {{ vm.overrideSaving ? 'Saving…' : 'Save overrides (' + vm.overrideChangeCount() + ')' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-state" ng-if="!vm.overrideUser && !vm.overrideLoading">
+      <div class="empty-icon"><i class="bi bi-person-gear"></i></div>
+      <h3>No employee selected</h3>
+      <p>Pick an employee to review or override their effective permissions.</p>
+    </div>
+  </div>
+
+  <div class="card-surface pad">
+    <div class="card-heading">
+      <div>
+        <h3>Permission audit</h3>
+        <p>Recent role and individual permission changes.</p>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <select class="form-select form-select-sm" ng-model="vm.auditFilter" ng-change="vm.loadAudit()">
+          <option value="">All targets</option>
+          <option value="role">Role changes</option>
+          <option value="user">Individual overrides</option>
+        </select>
+        <button class="btn btn-light btn-sm" ng-click="vm.loadAudit()" title="Refresh"><i class="bi bi-arrow-clockwise"></i></button>
+      </div>
+    </div>
+
+    <div ng-if="vm.auditLoading">
+      <div class="skeleton skeleton-row" ng-repeat="i in [1,2,3]"></div>
+    </div>
+    <div class="list-row" ng-repeat="item in vm.audit">
+      <span class="list-icon"><i class="bi" ng-class="item.targetType === 'role' ? 'bi-shield-check' : 'bi-person-gear'"></i></span>
+      <div class="list-main">
+        <strong>{{ item.targetLabel || item.targetId }}</strong>
+        <small>
+          {{ item.actorName || 'System' }} · {{ vm.dateTimeLabel(item.createdAt) }} ·
+          {{ item.changes.length }} change{{ item.changes.length === 1 ? '' : 's' }}
+        </small>
+        <small class="d-block text-soft" ng-if="item.note">“{{ item.note }}”</small>
+        <details class="mt-1" ng-if="item.changes.length">
+          <summary class="small link-btn">View changes</summary>
+          <div class="small text-soft" ng-repeat="change in item.changes">
+            {{ change.module | humanize }} · {{ change.action | humanize }}:
+            {{ change.from | humanize }} → <strong>{{ change.to | humanize }}</strong>
+          </div>
+        </details>
+      </div>
+      <div class="list-meta">
+        <span class="badge badge-soft">{{ item.targetType | humanize }}</span>
+      </div>
+    </div>
+    <p class="text-muted small mb-0" ng-if="!vm.auditLoading && !vm.audit.length">No permission changes recorded yet.</p>
+  </div>
+</div>

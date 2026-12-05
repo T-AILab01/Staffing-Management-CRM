@@ -1,0 +1,210 @@
+<div ng-if="vm.loading">
+  <div class="skeleton skeleton-row" style="height:86px; margin-bottom:1rem;"></div>
+  <div class="stat-grid">
+    <div class="skeleton skeleton-row" ng-repeat="i in [1,2,3,4,5,6]"></div>
+  </div>
+  <div class="row g-3 mt-1">
+    <div class="col-lg-8"><div class="skeleton" style="height:340px;"></div></div>
+    <div class="col-lg-4"><div class="skeleton" style="height:340px;"></div></div>
+  </div>
+</div>
+
+<div ng-if="!vm.loading && vm.error" class="empty-state">
+  <div class="empty-icon"><i class="bi bi-cloud-slash"></i></div>
+  <h3>Dashboard unavailable</h3>
+  <p>{{ vm.error }}</p>
+  <button class="btn btn-primary btn-sm" ng-click="vm.load()"><i class="bi bi-arrow-clockwise"></i> Try again</button>
+</div>
+
+<div ng-if="!vm.loading && !vm.error && vm.data">
+  <div class="welcome-banner">
+    <div>
+      <h2>{{ vm.greeting() }}, {{ auth.user.name.split(' ')[0] }}</h2>
+      <p>{{ vm.today }} · Signed in as {{ vm.roleLabel }}</p>
+      <div class="welcome-meta mt-2">
+        <span><i class="bi bi-shield-check"></i> {{ auth.user.email }}</span>
+        <span ng-if="vm.data.productivity">
+          <i class="bi bi-activity"></i>
+          {{ vm.data.productivity.totals.approvedTotal | number }} approved applications in 30 days
+        </span>
+        <span ng-if="vm.data.productivity">
+          <i class="bi bi-people"></i>
+          {{ vm.data.productivity.activeEmployees }} active contributors
+        </span>
+      </div>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-primary btn-sm" href="#!/daily-work" ng-if="can('dailyWork','view')">
+        <i class="bi bi-clipboard-plus"></i> Log daily work
+      </a>
+      <a class="btn btn-light btn-sm" href="#!/reviews" ng-if="can('reviews','view')">
+        <i class="bi bi-check2-square"></i> Review queue
+        <span class="badge badge-warning ms-1" ng-if="vm.data.cards.pendingReviews">{{ vm.data.cards.pendingReviews }}</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <a class="stat-card" ng-repeat="card in vm.cards" ng-href="#!{{ card.link }}">
+      <span class="stat-icon" ng-class="card.tone"><i class="bi" ng-class="card.icon"></i></span>
+      <div>
+        <span class="stat-label">{{ card.label }}</span>
+        <strong class="stat-value">{{ card.value | number }}</strong>
+        <small ng-if="card.suffix">{{ card.suffix }}</small>
+      </div>
+    </a>
+  </div>
+
+  <div class="row g-3 mt-1">
+    <div class="col-lg-8">
+      <div class="card-surface pad h-100">
+        <div class="card-heading">
+          <div>
+            <h3>Application productivity — last 30 days</h3>
+            <p>Company and easy-apply counts captured through daily work.</p>
+          </div>
+          <a class="link-btn" href="#!/productivity" ng-if="can('productivity','view')">Open analytics <i class="bi bi-arrow-up-right"></i></a>
+        </div>
+        <div class="chart-box" ng-if="vm.charts.productivity">
+          <canvas crm-chart="vm.charts.productivity"></canvas>
+        </div>
+        <div class="empty-state" ng-if="!vm.charts.productivity">
+          <div class="empty-icon"><i class="bi bi-graph-up"></i></div>
+          <h3>No productivity data yet</h3>
+          <p>Daily work entries will appear here once your team starts logging them.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card-surface pad h-100">
+        <div class="card-heading">
+          <div>
+            <h3>Today at a glance</h3>
+            <p>Attendance and your daily counts.</p>
+          </div>
+        </div>
+
+        <div class="attendance-card">
+          <div>
+            <span class="attendance-label">Attendance</span>
+            <div class="attendance-time" ng-if="vm.data.attendanceToday && vm.data.attendanceToday.checkIn">
+              {{ vm.data.attendanceToday.checkIn | date:'h:mm a' }}
+              <small class="text-muted">→</small>
+              {{ vm.data.attendanceToday.checkOut ? (vm.data.attendanceToday.checkOut | date:'h:mm a') : '—' }}
+            </div>
+            <div class="attendance-time text-muted" ng-if="!vm.data.attendanceToday || !vm.data.attendanceToday.checkIn">Not checked in</div>
+            <span class="badge mt-1" ng-if="vm.data.attendanceToday"
+                  ng-class="'badge-' + vm.statusClass(vm.data.attendanceToday.status)">
+              {{ vm.data.attendanceToday.status | humanize }}
+            </span>
+          </div>
+          <div class="d-flex flex-column gap-2">
+            <button class="btn btn-primary btn-sm" ng-if="vm.canCheckIn && (!vm.data.attendanceToday || !vm.data.attendanceToday.checkIn)"
+                    ng-click="vm.checkIn()">
+              <i class="bi bi-box-arrow-in-right"></i> Check in
+            </button>
+            <button class="btn btn-light btn-sm" ng-if="vm.canCheckOut && vm.data.attendanceToday && vm.data.attendanceToday.checkIn && !vm.data.attendanceToday.checkOut"
+                    ng-click="vm.checkOut()">
+              <i class="bi bi-box-arrow-right"></i> Check out
+            </button>
+            <a class="btn btn-light btn-sm" href="#!/attendance" ng-if="can('attendance','view')">Attendance</a>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="work-metric">
+          <span>Company applications</span>
+          <strong>{{ (vm.data.dailyWorkToday && vm.data.dailyWorkToday.companyApplications) || 0 }}</strong>
+        </div>
+        <div class="work-metric">
+          <span>Easy apply</span>
+          <strong>{{ (vm.data.dailyWorkToday && vm.data.dailyWorkToday.easyApplyApplications) || 0 }}</strong>
+        </div>
+        <div class="work-metric">
+          <span>Total logged today</span>
+          <strong>{{ (vm.data.dailyWorkToday && vm.data.dailyWorkToday.totalApplications) || 0 }}</strong>
+        </div>
+        <div class="work-metric" ng-if="vm.data.dailyWorkToday">
+          <span>Entry status</span>
+          <span class="badge" ng-class="'badge-' + vm.statusClass(vm.data.dailyWorkToday.status)">
+            {{ vm.data.dailyWorkToday.status | humanize }}
+          </span>
+        </div>
+        <a class="btn btn-light btn-sm w-100 mt-2" href="#!/daily-work" ng-if="can('dailyWork','view')">
+          <i class="bi bi-pencil-square"></i> Open daily work
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mt-1">
+    <div class="col-lg-5">
+      <div class="card-surface pad h-100">
+        <div class="card-heading">
+          <div>
+            <h3>Hiring pipeline</h3>
+            <p>Applications by current stage.</p>
+          </div>
+          <a class="link-btn" href="#!/applications" ng-if="can('applications','view')">View all</a>
+        </div>
+        <div class="chart-box sm" ng-if="vm.charts.pipeline">
+          <canvas crm-chart="vm.charts.pipeline"></canvas>
+        </div>
+        <div class="pipeline-legend" ng-if="vm.pipeline.length">
+          <span class="legend-item" ng-repeat="stage in vm.pipeline">
+            <span class="legend-dot" ng-style="{ background: stage.color }"></span>
+            {{ stage.label }} · {{ stage.count }}
+          </span>
+        </div>
+        <div class="empty-state" ng-if="!vm.charts.pipeline">
+          <div class="empty-icon"><i class="bi bi-funnel"></i></div>
+          <h3>Pipeline is empty</h3>
+          <p>Applications will be grouped here as soon as candidates apply.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="card-surface pad h-100">
+        <div class="card-heading">
+          <div>
+            <h3>Recent activity</h3>
+            <p>Latest applications and upcoming interviews.</p>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <p class="stat-label mb-1">Recent applications</p>
+            <div class="list-row" ng-repeat="app in vm.data.recentApplications">
+              <span class="list-icon"><i class="bi bi-file-earmark-person"></i></span>
+              <div class="list-main">
+                <strong>{{ app.candidate ? (app.candidate.firstName + ' ' + app.candidate.lastName) : 'Candidate' }}</strong>
+                <small>{{ app.job ? app.job.title : 'Job' }}</small>
+              </div>
+              <div class="list-meta">
+                <span class="badge" ng-class="'badge-' + app.stage">{{ app.stage | humanize }}</span>
+              </div>
+            </div>
+            <p class="text-muted small mb-0" ng-if="!vm.data.recentApplications.length">No applications yet.</p>
+          </div>
+
+          <div class="col-md-6">
+            <p class="stat-label mb-1">Upcoming interviews</p>
+            <div class="list-row" ng-repeat="interview in vm.data.upcomingInterviews">
+              <span class="list-icon"><i class="bi bi-camera-video"></i></span>
+              <div class="list-main">
+                <strong>{{ interview.candidate ? (interview.candidate.firstName + ' ' + interview.candidate.lastName) : 'Candidate' }}</strong>
+                <small>{{ interview.job ? interview.job.title : interview.round }}</small>
+              </div>
+              <div class="list-meta">{{ interview.scheduledAt | date:'MMM d, h:mm a' }}</div>
+            </div>
+            <p class="text-muted small mb-0" ng-if="!vm.data.upcomingInterviews.length">No scheduled interviews.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

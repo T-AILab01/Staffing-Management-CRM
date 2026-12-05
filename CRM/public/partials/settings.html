@@ -1,0 +1,117 @@
+<div class="page-head">
+  <div>
+    <h2>Settings</h2>
+    <p>Organisation defaults used across reports, reviews and evidence.</p>
+  </div>
+  <div class="page-actions">
+    <span class="badge badge-soft" ng-if="!vm.canConfigure"><i class="bi bi-eye"></i> Read-only</span>
+  </div>
+</div>
+
+<div class="alert alert-warning" ng-if="!vm.canConfigure">
+  <i class="bi bi-lock"></i> Your role can view these settings, but only users with <strong>settings.configure</strong> can change them.
+</div>
+
+<div class="skeleton skeleton-row" ng-if="vm.loading" style="height:320px;"></div>
+
+<div class="empty-state" ng-if="!vm.loading && vm.error">
+  <div class="empty-icon"><i class="bi bi-gear-x"></i></div>
+  <h3>Settings unavailable</h3>
+  <p>{{ vm.error }}</p>
+  <button class="btn btn-primary btn-sm" ng-click="vm.load()"><i class="bi bi-arrow-clockwise"></i> Try again</button>
+</div>
+
+<div class="row g-3" ng-if="!vm.loading && !vm.error">
+  <div class="col-lg-7">
+    <div class="card-surface pad h-100">
+      <div class="card-heading">
+        <div><h3>Organisation</h3><p>Applies to all roles and reports.</p></div>
+      </div>
+      <div class="row g-2">
+        <div class="col-md-8">
+          <label class="form-label">Company name *</label>
+          <input class="form-control" maxlength="120" ng-model="vm.form.companyName" ng-disabled="!vm.canConfigure">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Default currency</label>
+          <input class="form-control" maxlength="8" ng-model="vm.form.defaultCurrency" ng-disabled="!vm.canConfigure" placeholder="USD">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Work week</label>
+          <select class="form-select" ng-model="vm.form.workWeek" ng-disabled="!vm.canConfigure"
+                  ng-options="week.value as week.label for week in vm.workWeeks"></select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Timezone</label>
+          <input class="form-control" maxlength="60" ng-model="vm.form.timezone" ng-disabled="!vm.canConfigure" placeholder="UTC">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Review SLA (hours)</label>
+          <input class="form-control" type="number" min="1" max="720" ng-model="vm.form.reviewSlaHours" ng-disabled="!vm.canConfigure">
+          <p class="field-hint">Used to flag daily work that has waited too long for review.</p>
+        </div>
+        <div class="col-md-6 d-flex align-items-center">
+          <label class="form-check mt-3">
+            <input class="form-check-input" type="checkbox" ng-model="vm.form.notificationsEnabled" ng-disabled="!vm.canConfigure">
+            <span class="form-check-label">Enable in-app notifications</span>
+          </label>
+        </div>
+        <div class="col-12">
+          <label class="form-label">Evidence disclaimer</label>
+          <textarea class="form-control" rows="3" maxlength="500" ng-model="vm.form.evidenceDisclaimer" ng-disabled="!vm.canConfigure"></textarea>
+          <p class="field-hint">Shown to reviewers when they inspect attached evidence.</p>
+        </div>
+      </div>
+      <div class="d-flex justify-content-end gap-2 mt-3" ng-if="vm.canConfigure">
+        <button class="btn btn-light btn-sm" ng-click="vm.reset()">Reset</button>
+        <button class="btn btn-primary btn-sm" ng-click="vm.save()" ng-disabled="vm.saving">
+          <i class="bi bi-check2"></i> {{ vm.saving ? 'Saving…' : 'Save settings' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="stack">
+      <div class="card-surface pad">
+        <div class="card-heading">
+          <div><h3>Access control</h3><p>Review role defaults, overrides and permission history.</p></div>
+        </div>
+        <a class="btn btn-light btn-sm w-100 mb-2" href="#!/permissions" ng-if="can('permissions','view')">
+          <i class="bi bi-shield-lock"></i> Open permissions
+        </a>
+        <a class="btn btn-light btn-sm w-100" href="#!/audit-logs" ng-if="can('auditLogs','view')">
+          <i class="bi bi-journal-text"></i> Open audit logs
+        </a>
+        <p class="text-muted small mb-0" ng-if="!can('permissions','view') && !can('auditLogs','view')">
+          Your role does not include access-control or audit pages.
+        </p>
+      </div>
+
+      <div class="card-surface pad">
+        <div class="card-heading">
+          <div><h3>Data tools</h3><p>Import or export Excel workbooks.</p></div>
+        </div>
+        <a class="btn btn-light btn-sm w-100" href="#!/import-export" ng-if="can('importExport','import') || can('importExport','export')">
+          <i class="bi bi-file-earmark-excel"></i> Excel import / export
+        </a>
+        <p class="text-muted small mb-0" ng-if="!can('importExport','import') && !can('importExport','export')">
+          Your role does not include Excel import or export.
+        </p>
+      </div>
+
+      <div class="card-surface pad">
+        <div class="card-heading">
+          <div><h3>Demo environment</h3><p>Seeded accounts for testing each role.</p></div>
+        </div>
+        <div class="small text-soft">
+          <div><strong>Admin</strong> · admin@staffingcrm.local</div>
+          <div><strong>HR</strong> · hr@staffingcrm.local</div>
+          <div><strong>Team leader</strong> · lead@staffingcrm.local</div>
+          <div><strong>Employee</strong> · employee@staffingcrm.local</div>
+        </div>
+        <p class="field-hint mb-0 mt-2">Passwords are defined by the seed script. Change them after first sign-in.</p>
+      </div>
+    </div>
+  </div>
+</div>

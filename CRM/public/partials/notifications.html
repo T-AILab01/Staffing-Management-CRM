@@ -1,0 +1,73 @@
+<div class="page-head">
+  <div>
+    <h2>Notifications</h2>
+    <p>Review approvals, submissions and system updates.</p>
+  </div>
+  <div class="page-actions">
+    <span class="badge badge-warning" ng-if="vm.unread">{{ vm.unread }} unread</span>
+    <button class="btn btn-light btn-sm" ng-if="vm.canEdit && vm.unread" ng-click="vm.markAllRead()">
+      <i class="bi bi-check2-all"></i> Mark all read
+    </button>
+    <button class="btn btn-light btn-sm" ng-click="vm.load()" title="Refresh"><i class="bi bi-arrow-clockwise"></i></button>
+  </div>
+</div>
+
+<div class="perm-tabs">
+  <button class="perm-tab" ng-class="{ active: vm.filter === 'all' }" ng-click="vm.setFilter('all')">All notifications</button>
+  <button class="perm-tab" ng-class="{ active: vm.filter === 'unread' }" ng-click="vm.setFilter('unread')">
+    Unread <span class="badge badge-soft ms-1" ng-if="vm.unread">{{ vm.unread }}</span>
+  </button>
+</div>
+
+<div class="card-surface">
+  <div ng-if="vm.loading">
+    <div class="skeleton skeleton-row" ng-repeat="i in [1,2,3,4,5]"></div>
+  </div>
+
+  <div class="table-empty" ng-if="!vm.loading && vm.error">{{ vm.error }}</div>
+
+  <div ng-if="!vm.loading && !vm.error">
+    <div class="list-row" ng-repeat="n in vm.items track by n._id" ng-class="{ 'hover-row': !n.readAt }" ng-click="vm.open(n)">
+      <span class="list-icon" ng-class="'tone-' + n.type"><i class="bi" ng-class="vm.icon(n.type)"></i></span>
+      <div class="list-main">
+        <strong>
+          {{ n.title }}
+          <span class="status-dot dot-green ms-1" ng-if="!n.readAt" title="Unread"></span>
+        </strong>
+        <small>{{ n.message }}</small>
+        <small class="d-block text-muted">{{ n.createdAt | timeAgo }} · {{ n.type | humanize }}</small>
+      </div>
+      <div class="list-meta d-flex align-items-center gap-2">
+        <span class="badge badge-soft" ng-if="n.readAt">Read</span>
+        <button class="btn btn-light btn-sm" ng-if="!n.readAt && vm.canEdit"
+                ng-click="$event.stopPropagation(); vm.markRead(n)" title="Mark read"><i class="bi bi-check2"></i></button>
+        <button class="btn btn-light btn-sm danger-text" ng-if="vm.canEdit"
+                ng-click="$event.stopPropagation(); vm.remove(n)" title="Delete"><i class="bi bi-trash3"></i></button>
+      </div>
+    </div>
+
+    <div class="empty-state" ng-if="!vm.items.length">
+      <div class="empty-icon"><i class="bi bi-bell-slash"></i></div>
+      <h3>You're all caught up</h3>
+      <p>{{ vm.filter === 'unread' ? 'No unread notifications right now.' : 'Notifications about submissions, approvals and system changes will appear here.' }}</p>
+      <button class="btn btn-light btn-sm" ng-if="vm.filter === 'unread'" ng-click="vm.setFilter('all')">Show all notifications</button>
+    </div>
+  </div>
+
+  <div class="table-foot" ng-if="vm.pagination.total > 0">
+    <span>Page {{ vm.pagination.page }} of {{ vm.pagination.pages }} · {{ vm.pagination.total | number }} notifications</span>
+    <nav>
+      <ul class="pagination pagination-sm">
+        <li class="page-item" ng-class="{ disabled: vm.pagination.page <= 1 }">
+          <a class="page-link" href="" ng-click="vm.goPage(vm.pagination.page - 1)"><i class="bi bi-chevron-left"></i></a>
+        </li>
+        <li class="page-item" ng-repeat="page in vm.pages" ng-class="{ active: page === vm.pagination.page }">
+          <a class="page-link" href="" ng-click="vm.goPage(page)">{{ page }}</a>
+        </li>
+        <li class="page-item" ng-class="{ disabled: vm.pagination.page >= vm.pagination.pages }">
+          <a class="page-link" href="" ng-click="vm.goPage(vm.pagination.page + 1)"><i class="bi bi-chevron-right"></i></a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>

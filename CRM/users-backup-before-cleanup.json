@@ -1,0 +1,573 @@
+[
+  {
+    "_id": "6af06e94107b4057552b1ee3",
+    "name": "System Admin",
+    "email": "admin@crm.com",
+    "password": "$2b$10$7/Nw9s2mW8RjoiZVY8SaSevn5.0Gx3FmEVwhSt/7KekZl8zdClnAu",
+    "role": "Admin",
+    "designation": "Administrator",
+    "department": "Management",
+    "status": "Active",
+    "createdAt": "2026-11-08T12:44:04.455Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af0756870c46c7dfc56c018",
+    "name": "HR User",
+    "email": "hr1794143592213@crm.com",
+    "password": "$2b$10$s1DjF7z5OMg5CfWB1T1KV.04UouOYwG11fWIjEPTQwXONTPUfJ2QG",
+    "role": "HR",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:13:12.281Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af0756970c46c7dfc56c01b",
+    "name": "Team Lead",
+    "email": "tl1794143592213@crm.com",
+    "password": "$2b$10$xJ5lMe0Owu.EHf2yUZuK7upp2vWvb/.4icHbnISwB/Aio04CHepaq",
+    "role": "Team Leader",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:13:13.153Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af0756970c46c7dfc56c01e",
+    "name": "Employee One",
+    "email": "emp1794143592213@crm.com",
+    "password": "$2b$10$WxNs4TXrBFwksbY/6g9qk.4ptp.xwuwGNDPRZztJFqWEKH714VqHu",
+    "role": "Employee",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:13:13.947Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af0756b70c46c7dfc56c024",
+    "name": "Managed User",
+    "email": "mu1794143592213@crm.com",
+    "password": "$2b$10$yzwBd/Eaw0bWT9bVA.GedeF5F5V5yHPuFyEXxPPAm2KB0JDcMSn22",
+    "role": "Employee",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:13:15.192Z",
+    "__v": 0,
+    "designation": "Recruiter"
+  },
+  {
+    "_id": "6af075a79b957757c97b6880",
+    "name": "HR User",
+    "email": "hr1794143655342@crm.com",
+    "password": "$2b$10$cwfBYdaN60DVUnnwcqkp7u1IiTPQlVjPYexQQ6ZYvzv4nuOrPHHoi",
+    "role": "HR",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:14:15.362Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af075a79b957757c97b6883",
+    "name": "Team Lead",
+    "email": "tl1794143655342@crm.com",
+    "password": "$2b$10$803II3rCYky.tXWJryXOPOsIgaHsSn5kLpr2gUpyTMUQtJZExAmpW",
+    "role": "Team Leader",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:14:15.856Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af075a89b957757c97b6886",
+    "name": "Employee One",
+    "email": "emp1794143655342@crm.com",
+    "password": "$2b$10$8axp.HcJ1arwxecOKE9KIOJ7HLKscd5WONoi6tIkc8Vo4Kv.at4Kq",
+    "role": "Employee",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:14:16.328Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af075a99b957757c97b688c",
+    "name": "Managed User",
+    "email": "mu1794143655342@crm.com",
+    "password": "$2b$10$Flvhugzerjyb1lgFogHdDOZhlxenW3prJtN.RxJdAQDtzCw5W45wO",
+    "role": "Employee",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:14:17.170Z",
+    "__v": 0,
+    "designation": "Recruiter"
+  },
+  {
+    "_id": "6af075ee9b957757c97b69ba",
+    "name": "HR User",
+    "email": "hr1794143726378@crm.com",
+    "password": "$2b$10$w6zHJFYAFRenvMaHj7xHfON78EB8sxjQZJYkAoPLMvSaIktZJZ2v2",
+    "role": "HR",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:15:26.384Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af075ee9b957757c97b69bd",
+    "name": "Team Lead",
+    "email": "tl1794143726378@crm.com",
+    "password": "$2b$10$B2rE3HL2oC2DLJaMqylHzuorAzIm0BgYKsevm2nsC0FPcJ3xdbhkW",
+    "role": "Team Leader",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:15:26.821Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af075ef9b957757c97b69c0",
+    "name": "Employee One",
+    "email": "emp1794143726378@crm.com",
+    "password": "$2b$10$ZBAIVmLtvrWzyTOr0/us/uwrhQwF/TGvT8q3HsOSlYyFqQcmJfZXm",
+    "role": "Employee",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:15:27.239Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af075ef9b957757c97b69c6",
+    "name": "Managed User",
+    "email": "mu1794143726378@crm.com",
+    "password": "$2b$10$F/bFQP3ZBggml/QGvU3T/ead/SQPzAKv2CcqewEpteMZMsQ6a2wc.",
+    "role": "Employee",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:15:27.901Z",
+    "__v": 0,
+    "designation": "Recruiter"
+  },
+  {
+    "_id": "6af0761c9b957757c97b6b0d",
+    "name": "HR User",
+    "email": "hr1794143772401@crm.com",
+    "password": "$2b$10$hNDUqtmdcvGbeSCLCvcc1ej/EecmjrafTFa0VZc3quM55JZQAotNy",
+    "role": "HR",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:16:12.406Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af0761d9b957757c97b6b10",
+    "name": "Team Lead",
+    "email": "tl1794143772401@crm.com",
+    "password": "$2b$10$9wS7twTjpwmY83XKW..X6OYGT9hIBBlJakiOmdEWzhoUXT1J.Fswe",
+    "role": "Team Leader",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:16:13.510Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af0761e9b957757c97b6b13",
+    "name": "Employee One",
+    "email": "emp1794143772401@crm.com",
+    "password": "$2b$10$m/mH/U8tGHNgpw.YQNXycuwlNDwK57AeH7BkFkS4fCrQWLYgOztdi",
+    "role": "Employee",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:16:14.008Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af0761f9b957757c97b6b19",
+    "name": "Managed User",
+    "email": "mu1794143772401@crm.com",
+    "password": "$2b$10$jDtfrQeWeaoEfqs3x.gqdeJCGHTSZayNZv/VFgDH.dc1imtpF67MW",
+    "role": "Employee",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:16:15.227Z",
+    "__v": 0,
+    "designation": "Recruiter"
+  },
+  {
+    "_id": "6af076d0afe6fda8e5169f87",
+    "name": "HR User",
+    "email": "hr1794143952893@crm.com",
+    "password": "$2b$10$/qJtsnZh9S/tFUgdGJBnDOdyA4kiH7vZhcA06IbvjniUU/A1K7Yp6",
+    "role": "HR",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:19:12.911Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af076d1afe6fda8e5169f8b",
+    "name": "Team Lead",
+    "email": "tl1794143952893@crm.com",
+    "password": "$2b$10$jN8rA7QNDR8ePbcvy0X6k.4j8kZriXXHim6l932yHWzby94DNZn6G",
+    "role": "Team Leader",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:19:13.588Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af076d2afe6fda8e5169f8e",
+    "name": "Employee One",
+    "email": "emp1794143952893@crm.com",
+    "password": "$2b$10$1LQIYZHrHZp1tA2yi5jNH.IaI6d6NmUwzSWm89lE/lcpxc23nuQiW",
+    "role": "Employee",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:19:14.195Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af076d3afe6fda8e5169f94",
+    "name": "Managed User",
+    "email": "mu1794143952893@crm.com",
+    "password": "$2b$10$9DNoUW2FlEEJTlkHG707XuzI1u026aSYoDAHmahdxNpSZYAmM/Txy",
+    "role": "Employee",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:19:15.004Z",
+    "__v": 0,
+    "designation": "Recruiter"
+  },
+  {
+    "_id": "6af0772f33a11be47a278bfb",
+    "name": "HR User",
+    "email": "hr1794144046997@crm.com",
+    "password": "$2b$10$pXAGJNdDFsXtjnjksadm/.TKZjXtMDrjPz2EOfLjkP3AGg57yWNX2",
+    "role": "HR",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:20:47.017Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af0772f33a11be47a278bfe",
+    "name": "Team Lead",
+    "email": "tl1794144046997@crm.com",
+    "password": "$2b$10$o8dGRxO9ILzClM3wgJLxd./E34F6Fjww5OrKgyGwDvhm802lvavo2",
+    "role": "Team Leader",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:20:47.445Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af0773033a11be47a278c01",
+    "name": "Employee One",
+    "email": "emp1794144046997@crm.com",
+    "password": "$2b$10$V8SRaudJT5HD3okqODDEB.3zJaXKIkR0UxwM0QMdg68wq5xajM5Zm",
+    "role": "Employee",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:20:48.048Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af0773133a11be47a278c07",
+    "name": "Managed User",
+    "email": "mu1794144046997@crm.com",
+    "password": "$2b$10$rRPK.9ppCbc/xPIT93PFse2lXTbEgAWMvcdFmHqMVs4x2/XC3dP1q",
+    "role": "Employee",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:20:49.529Z",
+    "__v": 0,
+    "designation": "Recruiter"
+  },
+  {
+    "_id": "6af07bab33a11be47a278db7",
+    "name": "HR User",
+    "email": "hr1794145195759@crm.com",
+    "password": "$2b$10$x34av2PJGaKita6kGdLeFOHEaJDD.s6vD6ViiUfBj5pHtwTfjD21y",
+    "role": "HR",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:39:55.774Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af07bac33a11be47a278dba",
+    "name": "Team Lead",
+    "email": "tl1794145195759@crm.com",
+    "password": "$2b$10$tDh3w/PdkGnkx2z2aF5Fg.2I1cTYRMgaU3OcLhn.dXIlexKJnw3Dm",
+    "role": "Team Leader",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:39:56.239Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af07bac33a11be47a278dbd",
+    "name": "Employee One",
+    "email": "emp1794145195759@crm.com",
+    "password": "$2b$10$Am4P/naB16z.L2Vus3ZX6.ueAvlm5oV5da0CmsJyG2pXoVTmcPyyK",
+    "role": "Employee",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:39:56.641Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af07bad33a11be47a278dc3",
+    "name": "Managed User",
+    "email": "mu1794145195759@crm.com",
+    "password": "$2b$10$I2dsaZcbZt2CFhMwDAnxm.WXgZxfQxvaubRqe8DHnyH65H1o6/JEm",
+    "role": "Employee",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:39:57.286Z",
+    "__v": 0,
+    "designation": "Recruiter"
+  },
+  {
+    "_id": "6af07c3f49563b5d6870e928",
+    "name": "HR User",
+    "email": "hr1794145342976@crm.com",
+    "password": "$2b$10$yrAXW2/mGzrawKJiW6b0mOxJIV97srZEwwUHpXw97mISh0Bl4KoXO",
+    "role": "HR",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:42:23.017Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af07c4049563b5d6870e92b",
+    "name": "Team Lead",
+    "email": "tl1794145342976@crm.com",
+    "password": "$2b$10$VzkMigKUlIdm.7hFfYlDr.6M8SigJ521xJuZ1aJAEO4elt5ENVd5e",
+    "role": "Team Leader",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:42:24.090Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af07c4149563b5d6870e92e",
+    "name": "Employee One",
+    "email": "emp1794145342976@crm.com",
+    "password": "$2b$10$7iiEK3FqoflJ5wIsHXsia.2X7GIb7tvFIHmowUNZcuzBBELF.sNIG",
+    "role": "Employee",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:42:25.011Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af07c4249563b5d6870e934",
+    "name": "Managed User",
+    "email": "mu1794145342976@crm.com",
+    "password": "$2b$10$CVzkOeLHfh3yIOvC9uh1B.FsRdvGh.drrdTR70T3l9zZ8uUA0Ix9S",
+    "role": "Employee",
+    "status": "Active",
+    "createdAt": "2026-11-08T13:42:26.186Z",
+    "__v": 0,
+    "designation": "Recruiter"
+  },
+  {
+    "_id": "6af082a1d6976b5ed8cc7a4b",
+    "name": "HR User",
+    "email": "hr1794146977074@crm.com",
+    "password": "$2b$10$9TvMgeLpDIBCrKtoGsAqcuP5L56yhUyzPTA2Q632hDHyq6z1QX4mq",
+    "role": "HR",
+    "status": "Active",
+    "createdAt": "2026-11-08T14:09:37.122Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af082a2d6976b5ed8cc7a4e",
+    "name": "Team Lead",
+    "email": "tl1794146977074@crm.com",
+    "password": "$2b$10$6sK7DNVYge4327SSPQurte3gmkcoaNnlLwn8LE82pgbCt/WwOY1ge",
+    "role": "Team Leader",
+    "status": "Active",
+    "createdAt": "2026-11-08T14:09:38.263Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af082a3d6976b5ed8cc7a51",
+    "name": "Employee One",
+    "email": "emp1794146977074@crm.com",
+    "password": "$2b$10$77mVkA/.FZTYnU2/bp19LuCryuyTbCDWUi8ZysYQhS8QjiZbdyfxS",
+    "role": "Employee",
+    "status": "Active",
+    "createdAt": "2026-11-08T14:09:39.282Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af082a4d6976b5ed8cc7a57",
+    "name": "Managed User",
+    "email": "mu1794146977074@crm.com",
+    "password": "$2b$10$LF0a6eVpag9wXeTUQv2Ds.3mONM.FlQBJZxIj22IdbFaVrqzoQqP6",
+    "role": "Employee",
+    "status": "Active",
+    "createdAt": "2026-11-08T14:09:40.696Z",
+    "__v": 0,
+    "designation": "Recruiter"
+  },
+  {
+    "_id": "6af08530d6976b5ed8cc7c8f",
+    "name": "test",
+    "email": "test@gmail.com",
+    "password": "$2b$10$dI.80n.nyK8XNlZ6QPILbeFM6oEEpMLlwhwrzvgXuSSJY57qYCZRu",
+    "role": "HR",
+    "phone": ".",
+    "designation": ".`",
+    "department": ".",
+    "status": "Active",
+    "teamId": "6af0756c70c46c7dfc56c02e",
+    "createdAt": "2026-11-08T14:20:32.545Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af08593d6976b5ed8cc7cd2",
+    "name": "test2",
+    "email": "test2@gmail.com",
+    "password": "$2b$10$uGHt9wteRKigTuIi1I.3Bu.hS2GRign6HGjKA.9I86BzZkalMA/ji",
+    "role": "Employee",
+    "phone": ".",
+    "designation": ".",
+    "department": ".",
+    "status": "Active",
+    "createdAt": "2026-11-08T14:22:11.724Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af08aebd6976b5ed8cc7d8b",
+    "name": "HR User",
+    "email": "hr1794149099383@crm.com",
+    "password": "$2b$10$zDpF58C6uG5jdnzbW7ZDXu1FVaJjWe5sejvkUc5nqgNKhagr8TN2a",
+    "role": "HR",
+    "status": "Active",
+    "createdAt": "2026-11-08T14:44:59.397Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af08aebd6976b5ed8cc7d8e",
+    "name": "Team Lead",
+    "email": "tl1794149099383@crm.com",
+    "password": "$2b$10$UG7oodJJOAVzNmVNzVKxxOaXK1MaGc.9iwDB14BqUsmQ8J.mvWRWy",
+    "role": "Team Leader",
+    "status": "Active",
+    "createdAt": "2026-11-08T14:44:59.783Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af08aecd6976b5ed8cc7d91",
+    "name": "Employee One",
+    "email": "emp1794149099383@crm.com",
+    "password": "$2b$10$Rt1TokMKzIfwgh31fTCFcOivm50/U4ifXGcymx3CwNvTmxNdRLpyG",
+    "role": "Employee",
+    "status": "Active",
+    "createdAt": "2026-11-08T14:45:00.175Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af08aecd6976b5ed8cc7d98",
+    "name": "Managed User",
+    "email": "mu1794149099383@crm.com",
+    "password": "$2b$10$3IdqV7gqrgJM6//yqNU78eGFeU.JTY95P/K/6y0EnjZddzw8w1FTy",
+    "role": "Employee",
+    "status": "Active",
+    "createdAt": "2026-11-08T14:45:00.892Z",
+    "__v": 0,
+    "designation": "Recruiter"
+  },
+  {
+    "_id": "6af08cab10ac1b1b5780a794",
+    "name": "HR User",
+    "email": "hr1794149547855@crm.com",
+    "password": "$2b$10$q2OQoye7fNTTkFMRY/hUr.rHwAY6e9QmMi2RsmxhKNMSEdYv6mfdW",
+    "role": "HR",
+    "status": "Active",
+    "dataScopeOverride": null,
+    "createdAt": "2026-11-08T14:52:27.869Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af08cac10ac1b1b5780a797",
+    "name": "Team Lead",
+    "email": "tl1794149547855@crm.com",
+    "password": "$2b$10$r7xHKplAgQCyeV/OyalroezhPg3D8fOQpQ7EubQxHgZ.n2iZmY4h6",
+    "role": "Team Leader",
+    "status": "Active",
+    "dataScopeOverride": null,
+    "createdAt": "2026-11-08T14:52:28.295Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af08cac10ac1b1b5780a79a",
+    "name": "Employee One",
+    "email": "emp1794149547855@crm.com",
+    "password": "$2b$10$zVCNTTwe9tqNKFAi02lcu.bR1tOrJ9oWMnQwgUviPEtm8czmDyaLa",
+    "role": "Employee",
+    "status": "Active",
+    "dataScopeOverride": null,
+    "createdAt": "2026-11-08T14:52:28.680Z",
+    "__v": 0,
+    "permissionOverrides": {
+      "audit": {
+        "view": true
+      }
+    }
+  },
+  {
+    "_id": "6af08cad10ac1b1b5780a7a2",
+    "name": "Managed User",
+    "email": "mu1794149547855@crm.com",
+    "password": "$2b$10$kj.OlthysX.RosqSpNQbFeIfnxIlr8T2lUS917O7oIpxc63lzYUaG",
+    "role": "Employee",
+    "status": "Active",
+    "dataScopeOverride": null,
+    "createdAt": "2026-11-08T14:52:29.413Z",
+    "__v": 0,
+    "designation": "Recruiter"
+  },
+  {
+    "_id": "6af08cf43bbc2f639b610819",
+    "name": "HR User",
+    "email": "hr1794149620624@crm.com",
+    "password": "$2b$10$A5i4qsUDKY9kj4CnuiNO7.BPjkEpyw5eSTY7fQVCmGDHprGc/GqBi",
+    "role": "HR",
+    "status": "Active",
+    "dataScopeOverride": null,
+    "createdAt": "2026-11-08T14:53:40.637Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af08cf53bbc2f639b61081c",
+    "name": "Team Lead",
+    "email": "tl1794149620624@crm.com",
+    "password": "$2b$10$11jNnWQJhJdIO9A8QroDQuNCJCbkd8YE45waOnejk9j6AkRmfmS.u",
+    "role": "Team Leader",
+    "status": "Active",
+    "dataScopeOverride": null,
+    "createdAt": "2026-11-08T14:53:41.049Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af08cf53bbc2f639b61081f",
+    "name": "Employee One",
+    "email": "emp1794149620624@crm.com",
+    "password": "$2b$10$0KAP6E/OBzM8FT4s38noL.jNKC2nd56nUtPfNP55/N5bm.4/Uav9O",
+    "role": "Employee",
+    "status": "Active",
+    "dataScopeOverride": null,
+    "createdAt": "2026-11-08T14:53:41.449Z",
+    "__v": 0,
+    "permissionOverrides": {
+      "audit": {
+        "view": true
+      }
+    }
+  },
+  {
+    "_id": "6af08cf63bbc2f639b610827",
+    "name": "Managed User",
+    "email": "mu1794149620624@crm.com",
+    "password": "$2b$10$GK6oSCJJovIZpCBj5HzLK.4lO3RG398LDmm1UsK2Qu/EuGDEuv7iC",
+    "role": "Employee",
+    "status": "Active",
+    "dataScopeOverride": null,
+    "createdAt": "2026-11-08T14:53:42.102Z",
+    "__v": 0,
+    "designation": "Recruiter"
+  },
+  {
+    "_id": "6b1474a8d1b3f397ce0ef7f9",
+    "name": "System Administrator",
+    "email": "admin@staffingcrm.local",
+    "passwordHash": "$2a$12$u1HLzQhWhUa65n9WmXj4LuaxoHsyMsxXCLio4uLRYAkV0bqyfs7ii",
+    "role": "admin",
+    "team": null,
+    "designation": "System Administrator",
+    "employeeCode": "ADMIN-001",
+    "isActive": true,
+    "settings": {
+      "theme": "light",
+      "emailNotifications": true,
+      "dashboardDensity": "comfortable"
+    },
+    "joinedAt": "2026-12-05T20:31:36.309Z",
+    "permissionsUpdatedAt": "2026-12-05T20:31:36.309Z",
+    "createdAt": "2026-12-05T20:31:36.317Z",
+    "updatedAt": "2026-12-05T20:31:49.591Z",
+    "__v": 0,
+    "lastLoginAt": "2026-12-05T20:31:49.581Z"
+  }
+]

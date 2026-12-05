@@ -1,0 +1,202 @@
+<div class="page-head">
+  <div>
+    <h2>Work review</h2>
+    <p>Review submitted daily work, inspect evidence and approve or request corrections.</p>
+  </div>
+  <div class="page-actions">
+    <span class="badge badge-warning" ng-if="vm.statusCounts.submitted">Submitted · {{ vm.statusCounts.submitted }}</span>
+    <span class="badge badge-info" ng-if="vm.statusCounts.under_review">Under review · {{ vm.statusCounts.under_review }}</span>
+  </div>
+</div>
+
+<div class="perm-tabs">
+  <button class="perm-tab" ng-repeat="tab in vm.statusTabs"
+          ng-class="{ active: vm.filters.status === tab.value }"
+          ng-click="vm.setStatus(tab.value)">
+    {{ tab.label }}
+    <span class="badge badge-soft ms-1" ng-if="tab.value === 'submitted' && vm.statusCounts.submitted">{{ vm.statusCounts.submitted }}</span>
+    <span class="badge badge-soft ms-1" ng-if="tab.value === 'under_review' && vm.statusCounts.under_review">{{ vm.statusCounts.under_review }}</span>
+  </button>
+</div>
+
+<div class="filters-row">
+  <div class="search-box" style="flex:0 1 150px; min-width:130px;">
+    <i class="bi bi-calendar3"></i>
+    <input class="form-control" type="date" ng-model="vm.filters.from" aria-label="From date">
+  </div>
+  <div class="search-box" style="flex:0 1 150px; min-width:130px;">
+    <i class="bi bi-calendar3"></i>
+    <input class="form-control" type="date" ng-model="vm.filters.to" aria-label="To date">
+  </div>
+  <button class="btn btn-light btn-sm" ng-click="vm.applyFilters()"><i class="bi bi-funnel"></i> Apply</button>
+  <button class="btn btn-light btn-sm" ng-click="vm.clearFilters()" title="Clear filters"><i class="bi bi-x-circle"></i></button>
+  <span class="spacer"></span>
+  <span class="text-muted small">{{ vm.pagination.total | number }} entr{{ vm.pagination.total === 1 ? 'y' : 'ies' }} in queue</span>
+</div>
+
+<div ng-class="{ 'review-layout': !!vm.detail }">
+  <div class="card-surface">
+    <div class="table-wrap">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Employee</th>
+            <th>Work date</th>
+            <th class="text-end">Company</th>
+            <th class="text-end">Easy apply</th>
+            <th class="text-end">Total</th>
+            <th>Evidence</th>
+            <th>Status</th>
+            <th>Submitted</th>
+            <th class="text-end">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="item in vm.items" ng-class="{ 'hover-row': vm.detail && vm.detail._id === item._id }">
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <span class="avatar">{{ initials(item.employee ? item.employee.name : '') }}</span>
+                <div>
+                  <strong>{{ item.employee ? item.employee.name : '—' }}</strong>
+                  <small class="d-block text-muted">{{ item.team ? item.team.name : (item.employee ? item.employee.email : '') }}</small>
+                </div>
+              </div>
+            </td>
+            <td>{{ vm.dateLabel(item.workDate) }}</td>
+            <td class="text-end">{{ item.companyApplications | number }}</td>
+            <td class="text-end">{{ item.easyApplyApplications | number }}</td>
+            <td class="text-end"><strong>{{ item.totalApplications | number }}</strong></td>
+            <td>
+              <span class="badge badge-soft" ng-if="item.evidence.length"><i class="bi bi-paperclip"></i> {{ item.evidence.length }}</span>
+              <span class="text-muted" ng-if="!item.evidence.length">—</span>
+            </td>
+            <td><span class="badge" ng-class="'badge-' + item.status">{{ vm.statusLabel(item.status) }}</span></td>
+            <td class="small text-muted">{{ item.submittedAt ? vm.dateTimeLabel(item.submittedAt) : '—' }}</td>
+            <td class="text-end">
+              <button class="btn btn-light btn-sm" ng-click="vm.openDetail(item)">
+                <i class="bi bi-arrow-right-circle"></i> Review
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-empty" ng-if="vm.loading && !vm.items.length">
+      <div class="skeleton skeleton-row" ng-repeat="i in [1,2,3,4,5]"></div>
+    </div>
+
+    <div class="table-empty" ng-if="!vm.loading && vm.error">{{ vm.error }}</div>
+
+    <div class="empty-state" ng-if="!vm.loading && !vm.error && !vm.items.length">
+      <div class="empty-icon"><i class="bi bi-check2-all"></i></div>
+      <h3>Nothing waiting for review</h3>
+      <p>{{ vm.ownScope ? 'Your submitted daily work will show up here with its review status.' : 'Submitted daily work from your team will show up here.' }}</p>
+    </div>
+
+    <div class="table-foot" ng-if="vm.pagination.total > 0">
+      <span>Page {{ vm.pagination.page }} of {{ vm.pagination.pages }} · {{ vm.pagination.total | number }} entries</span>
+      <nav>
+        <ul class="pagination pagination-sm">
+          <li class="page-item" ng-class="{ disabled: vm.pagination.page <= 1 }">
+            <a class="page-link" href="" ng-click="vm.goPage(vm.pagination.page - 1)"><i class="bi bi-chevron-left"></i></a>
+          </li>
+          <li class="page-item" ng-repeat="page in vm.pages" ng-class="{ active: page === vm.pagination.page }">
+            <a class="page-link" href="" ng-click="vm.goPage(page)">{{ page }}</a>
+          </li>
+          <li class="page-item" ng-class="{ disabled: vm.pagination.page >= vm.pagination.pages }">
+            <a class="page-link" href="" ng-click="vm.goPage(vm.pagination.page + 1)"><i class="bi bi-chevron-right"></i></a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <aside class="card-surface pad review-panel" ng-if="vm.detail">
+    <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+      <div>
+        <h3 class="mb-1" style="font-size:16px;">{{ vm.dateLabel(vm.detail.workDate) }}</h3>
+        <span class="badge" ng-class="'badge-' + vm.detail.status">{{ vm.statusLabel(vm.detail.status) }}</span>
+        <span class="text-muted small ms-1" ng-if="vm.detail.team">{{ vm.detail.team.name }}</span>
+      </div>
+      <button class="icon-btn" ng-click="vm.closeDetail()" title="Close"><i class="bi bi-x-lg"></i></button>
+    </div>
+
+    <div class="skeleton skeleton-row" ng-if="vm.detailLoading"></div>
+    <div ng-if="!vm.detailLoading">
+      <div class="list-row" ng-if="vm.detail.employee">
+        <span class="avatar">{{ initials(vm.detail.employee.name) }}</span>
+        <div class="list-main">
+          <strong>{{ vm.detail.employee.name }}</strong>
+          <small>{{ vm.detail.employee.email }}<span ng-if="vm.detail.employee.employeeCode"> · {{ vm.detail.employee.employeeCode }}</span></small>
+        </div>
+      </div>
+
+      <div class="row g-2 my-2">
+        <div class="col-4"><div class="target-number"><span>Company</span><strong>{{ vm.detail.companyApplications | number }}</strong></div></div>
+        <div class="col-4"><div class="target-number"><span>Easy apply</span><strong>{{ vm.detail.easyApplyApplications | number }}</strong></div></div>
+        <div class="col-4"><div class="target-number"><span>Total</span><strong>{{ vm.detail.totalApplications | number }}</strong></div></div>
+      </div>
+
+      <p class="small text-soft" ng-if="vm.detail.notes"><i class="bi bi-journal-text"></i> {{ vm.detail.notes }}</p>
+
+      <div class="alert alert-warning" ng-if="vm.detail.correctionReason"><strong>Correction requested:</strong> {{ vm.detail.correctionReason }}</div>
+      <div class="alert alert-danger" ng-if="vm.detail.rejectionReason"><strong>Rejected:</strong> {{ vm.detail.rejectionReason }}</div>
+
+      <div class="alert alert-info" ng-if="vm.isOwnReview(vm.detail)">
+        <i class="bi bi-info-circle"></i> This is your own submission and cannot be reviewed by you.
+      </div>
+
+      <div class="d-flex flex-wrap gap-2 mb-3" ng-if="vm.canAct()">
+        <button class="btn btn-light btn-sm" ng-if="vm.detail.status === 'submitted'" ng-click="vm.startReview()" ng-disabled="vm.actionBusy">
+          <i class="bi bi-play-circle"></i> Start review
+        </button>
+        <button class="btn btn-primary btn-sm" ng-if="vm.canApprove && (vm.detail.status === 'submitted' || vm.detail.status === 'under_review')"
+                ng-click="vm.approve()" ng-disabled="vm.actionBusy">
+          <i class="bi bi-check2-circle"></i> Approve
+        </button>
+        <button class="btn btn-light btn-sm" ng-if="vm.canReject && (vm.detail.status === 'submitted' || vm.detail.status === 'under_review')"
+                ng-click="vm.requestCorrection()" ng-disabled="vm.actionBusy">
+          <i class="bi bi-arrow-counterclockwise"></i> Request correction
+        </button>
+        <button class="btn btn-light btn-sm danger-text" ng-if="vm.canReject && (vm.detail.status === 'submitted' || vm.detail.status === 'under_review')"
+                ng-click="vm.reject()" ng-disabled="vm.actionBusy">
+          <i class="bi bi-x-circle"></i> Reject
+        </button>
+      </div>
+
+      <p class="section-title mt-0">Evidence</p>
+      <div class="evidence-item" ng-repeat="evidence in vm.detail.evidence">
+        <span class="evidence-icon"><i class="bi" ng-class="vm.evidenceIcon(evidence)"></i></span>
+        <div class="evidence-body">
+          <strong class="truncate">{{ evidence.originalName || evidence.note || evidence.url || 'Note' }}</strong>
+          <small>
+            {{ evidence.kind | humanize }}
+            <span ng-if="evidence.uploadedAt"> · {{ vm.dateTimeLabel(evidence.uploadedAt) }}</span>
+            <span ng-if="evidence.size"> · {{ evidence.size | fileSize }}</span>
+          </small>
+          <small class="d-block truncate" ng-if="evidence.kind === 'url'">
+            <a ng-href="{{ evidence.url }}" target="_blank" rel="noopener noreferrer">{{ evidence.url }}</a>
+          </small>
+        </div>
+        <div class="table-actions">
+          <button class="btn btn-light btn-sm" ng-if="evidence.storedName && vm.canDownload"
+                  ng-click="vm.downloadEvidence(evidence)" title="Download evidence"><i class="bi bi-download"></i></button>
+        </div>
+      </div>
+      <p class="text-muted small" ng-if="!vm.detail.evidence.length">No evidence attached to this entry.</p>
+
+      <p class="section-title">Timeline</p>
+      <div class="timeline">
+        <div class="timeline-item" ng-repeat="entry in vm.detail.history | orderBy:'-at'">
+          <strong>{{ entry.action | humanize }}</strong>
+          <small>{{ entry.byName || (entry.by ? entry.by.name : 'System') }} · {{ vm.dateTimeLabel(entry.at) }}</small>
+          <p ng-if="entry.comment">{{ entry.comment }}</p>
+          <small ng-if="entry.fromStatus || entry.toStatus">
+            {{ entry.fromStatus ? (entry.fromStatus | humanize) + ' → ' : '' }}{{ entry.toStatus | humanize }}
+          </small>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>

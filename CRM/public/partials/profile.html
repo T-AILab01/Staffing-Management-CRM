@@ -1,0 +1,170 @@
+<div class="page-head">
+  <div>
+    <h2>My profile</h2>
+    <p>Account details, preferences and the permissions currently granted to you.</p>
+  </div>
+</div>
+
+<div class="skeleton skeleton-row" ng-if="vm.loading" style="height:120px;"></div>
+
+<div class="empty-state" ng-if="!vm.loading && vm.error">
+  <div class="empty-icon"><i class="bi bi-person-x"></i></div>
+  <h3>Profile unavailable</h3>
+  <p>{{ vm.error }}</p>
+  <button class="btn btn-primary btn-sm" ng-click="vm.load()"><i class="bi bi-arrow-clockwise"></i> Try again</button>
+</div>
+
+<div ng-if="!vm.loading && !vm.error && vm.profile">
+  <div class="card-surface pad mb-3">
+    <div class="d-flex flex-wrap align-items-center gap-3">
+      <span class="avatar lg">{{ initials(vm.profile.name) }}</span>
+      <div class="flex-grow-1">
+        <h3 class="mb-1" style="font-size:20px;">{{ vm.profile.name }}</h3>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <span class="badge" ng-class="'badge-role-' + vm.profile.role">{{ vm.profile.role | roleLabel }}</span>
+          <span class="text-muted small">{{ vm.profile.email }}</span>
+          <span class="text-muted small" ng-if="vm.profile.employeeCode">· {{ vm.profile.employeeCode }}</span>
+          <span class="text-muted small" ng-if="vm.teamDetails">· {{ vm.teamDetails.name }}</span>
+        </div>
+      </div>
+      <div class="text-md-end small text-muted">
+        <div ng-if="vm.profile.designation">{{ vm.profile.designation }}</div>
+        <div>Joined {{ vm.dateLabel(vm.profile.joinedAt || vm.profile.createdAt) }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="card-surface pad h-100">
+        <div class="card-heading">
+          <div><h3>Profile details</h3><p>Visible to your team and reviewers.</p></div>
+        </div>
+        <div class="row g-2">
+          <div class="col-md-6">
+            <label class="form-label">Full name *</label>
+            <input class="form-control" maxlength="120" ng-model="vm.form.name">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Phone</label>
+            <input class="form-control" maxlength="30" ng-model="vm.form.phone">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Designation</label>
+            <input class="form-control" maxlength="120" ng-model="vm.form.designation">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Email</label>
+            <input class="form-control" ng-value="vm.profile.email" disabled>
+            <p class="field-hint">Email changes require an Admin.</p>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Theme</label>
+            <select class="form-select" ng-model="vm.form.theme">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Dashboard density</label>
+            <select class="form-select" ng-model="vm.form.dashboardDensity">
+              <option value="comfortable">Comfortable</option>
+              <option value="compact">Compact</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-check">
+              <input class="form-check-input" type="checkbox" ng-model="vm.form.emailNotifications">
+              <span class="form-check-label">Send me email notifications for reviews and assignments</span>
+            </label>
+          </div>
+        </div>
+        <div class="d-flex justify-content-end mt-3">
+          <button class="btn btn-primary btn-sm" ng-click="vm.saveProfile()" ng-disabled="vm.saving">
+            <i class="bi bi-check2"></i> {{ vm.saving ? 'Saving…' : 'Save profile' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card-surface pad h-100">
+        <div class="card-heading">
+          <div><h3>Change password</h3><p>Use at least 8 characters. You will stay signed in.</p></div>
+        </div>
+        <div class="alert alert-danger" ng-if="vm.passwordError">{{ vm.passwordError }}</div>
+        <div class="row g-2">
+          <div class="col-12">
+            <label class="form-label">Current password *</label>
+            <input class="form-control" type="{{ vm.showPassword ? 'text' : 'password' }}" ng-model="vm.password.currentPassword" autocomplete="current-password">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">New password *</label>
+            <input class="form-control" type="{{ vm.showPassword ? 'text' : 'password' }}" ng-model="vm.password.newPassword" autocomplete="new-password">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Confirm new password *</label>
+            <input class="form-control" type="{{ vm.showPassword ? 'text' : 'password' }}" ng-model="vm.password.confirmPassword" autocomplete="new-password">
+          </div>
+          <div class="col-12">
+            <label class="form-check">
+              <input class="form-check-input" type="checkbox" ng-model="vm.showPassword">
+              <span class="form-check-label">Show passwords</span>
+            </label>
+          </div>
+        </div>
+        <div class="d-flex justify-content-end mt-3">
+          <button class="btn btn-primary btn-sm" ng-click="vm.savePassword()" ng-disabled="vm.passwordSaving">
+            <i class="bi bi-shield-lock"></i> {{ vm.passwordSaving ? 'Updating…' : 'Update password' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mt-1">
+    <div class="col-lg-7">
+      <div class="card-surface pad h-100">
+        <div class="card-heading">
+          <div>
+            <h3>My permissions</h3>
+            <p>Effective scopes after role defaults and individual overrides.</p>
+          </div>
+        </div>
+        <div ng-if="vm.profile.role === 'admin'" class="alert alert-info">
+          <i class="bi bi-shield-check"></i> Admin accounts always keep full access to every module.
+        </div>
+        <div class="list-row" ng-repeat="group in vm.permissionGroups">
+          <span class="list-icon"><i class="bi bi-shield-check"></i></span>
+          <div class="list-main">
+            <strong>{{ group.label }}</strong>
+            <div class="d-flex flex-wrap gap-1 mt-1">
+              <span class="chip" ng-repeat="grant in group.grants">
+                {{ grant.action | humanize }} · <strong>{{ vm.scopeLabel(grant.scope) }}</strong>
+              </span>
+            </div>
+          </div>
+        </div>
+        <p class="text-muted small mb-0" ng-if="!vm.permissionGroups.length">No permissions are currently granted.</p>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card-surface pad h-100">
+        <div class="card-heading">
+          <div><h3>Team directory</h3><p>Active colleagues you can see.</p></div>
+        </div>
+        <div class="list-row" ng-repeat="person in vm.directory">
+          <span class="avatar">{{ initials(person.name) }}</span>
+          <div class="list-main">
+            <strong>{{ person.name }}</strong>
+            <small>{{ person.designation || (person.role | roleLabel) }}<span ng-if="person.team"> · {{ person.team.name }}</span></small>
+          </div>
+          <div class="list-meta small text-muted">{{ person.email }}</div>
+        </div>
+        <p class="text-muted small mb-0" ng-if="vm.canViewDirectory && !vm.directory.length">No directory records available.</p>
+        <p class="text-muted small mb-0" ng-if="!vm.canViewDirectory">Your role does not include the employee directory.</p>
+      </div>
+    </div>
+  </div>
+</div>

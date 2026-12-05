@@ -1,0 +1,276 @@
+<div class="page-head">
+  <div>
+    <h2>Targets</h2>
+    <p>Set company and easy-apply goals, then track attainment against approved daily work.</p>
+  </div>
+  <div class="page-actions">
+    <button class="btn btn-primary btn-sm" ng-if="vm.canCreate" ng-click="vm.openCreate()">
+      <i class="bi bi-bullseye"></i> New target
+    </button>
+  </div>
+</div>
+
+<div class="card-surface pad mb-3">
+  <div class="card-heading">
+    <div>
+      <h3>Attainment</h3>
+      <p ng-if="vm.progress.range">{{ vm.dateLabel(vm.progress.range.from) }} — {{ vm.dateLabel(vm.progress.range.to) }}</p>
+      <p ng-if="!vm.progress.range">Approved applications compared with the active targets.</p>
+    </div>
+    <div class="pill-toggle">
+      <button ng-repeat="period in vm.periods"
+              ng-class="{ active: vm.progress.period === period.value }"
+              ng-click="vm.setPeriod(period.value)">{{ period.label }}</button>
+    </div>
+  </div>
+
+  <div class="filters-row mb-2">
+    <div class="search-box" style="flex:0 1 160px; min-width:140px;">
+      <i class="bi bi-calendar3"></i>
+      <input class="form-control" type="date" ng-model="vm.progress.date" ng-change="vm.applyProgress()" aria-label="Reference date">
+    </div>
+    <select class="form-select" ng-if="vm.showEmployeeFilter" ng-model="vm.progress.employee">
+      <option value="">Employee: all</option>
+      <option ng-repeat="user in vm.users" value="{{ user.value }}">{{ user.label }}</option>
+    </select>
+    <select class="form-select" ng-if="vm.showTeamFilter" ng-model="vm.progress.team">
+      <option value="">Team: all</option>
+      <option ng-repeat="team in vm.teams" value="{{ team.value }}">{{ team.label }}</option>
+    </select>
+    <button class="btn btn-light btn-sm" ng-click="vm.applyProgress()"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+    <button class="btn btn-light btn-sm" ng-click="vm.clearProgress()" title="Clear selection"><i class="bi bi-x-circle"></i></button>
+  </div>
+
+  <div class="skeleton skeleton-row" ng-if="vm.progress.loading"></div>
+  <div class="alert alert-danger" ng-if="!vm.progress.loading && vm.progress.error">{{ vm.progress.error }}</div>
+
+  <div ng-if="!vm.progress.loading && !vm.progress.error && vm.progress.rows.length">
+    <div class="chart-box sm mb-3" ng-if="vm.chartConfig">
+      <canvas crm-chart="vm.chartConfig"></canvas>
+    </div>
+    <div class="split-grid">
+      <div class="target-card" ng-repeat="row in vm.progress.rows">
+        <div class="target-title">
+          <div class="d-flex align-items-center gap-2">
+            <span class="avatar">{{ initials(row.employee.name) }}</span>
+            <div>
+              <strong>{{ row.employee.name }}</strong>
+              <small class="d-block text-muted">{{ row.target ? (row.target.period | humanize) + ' target' : 'No target set' }}</small>
+            </div>
+          </div>
+          <span class="percent-ring" ng-class="vm.percent(row.percent.total)">{{ row.percent.total }}%</span>
+        </div>
+        <div class="progress progress-thin">
+          <div class="progress-bar" ng-class="vm.percent(row.percent.total)"
+               ng-style="{ width: (row.percent.total > 100 ? 100 : row.percent.total) + '%' }"></div>
+        </div>
+        <div class="target-numbers">
+          <div class="target-number">
+            <span>Company</span>
+            <strong>{{ row.actual.company | number }}<small class="text-muted"> / {{ (row.target ? row.target.companyTarget : 0) | number }}</small></strong>
+          </div>
+          <div class="target-number">
+            <span>Easy apply</span>
+            <strong>{{ row.actual.easyApply | number }}<small class="text-muted"> / {{ (row.target ? row.target.easyApplyTarget : 0) | number }}</small></strong>
+          </div>
+          <div class="target-number">
+            <span>Remaining</span>
+            <strong>{{ row.remaining.total | number }}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" ng-if="!vm.progress.loading && !vm.progress.error && !vm.progress.rows.length">
+    <div class="empty-icon"><i class="bi bi-bullseye"></i></div>
+    <h3>No targets to compare</h3>
+    <p>{{ vm.canCreate ? 'Create employee or team targets to start tracking attainment.' : 'No active targets exist for this period yet.' }}</p>
+    <button class="btn btn-primary btn-sm" ng-if="vm.canCreate" ng-click="vm.openCreate()"><i class="bi bi-plus-lg"></i> New target</button>
+  </div>
+</div>
+
+<div class="card-surface pad mb-3" ng-if="vm.formOpen">
+  <div class="card-heading">
+    <div>
+      <h3>{{ vm.editing ? 'Edit target' : 'New target' }}</h3>
+      <p>Employee targets take precedence over team targets. Periods cannot overlap for the same subject.</p>
+    </div>
+    <button class="icon-btn" ng-click="vm.closeForm()" title="Close"><i class="bi bi-x-lg"></i></button>
+  </div>
+  <div class="alert alert-danger" ng-if="vm.formError"><i class="bi bi-exclamation-octagon"></i> {{ vm.formError }}</div>
+  <div class="row g-2">
+    <div class="col-md-2">
+      <label class="form-label">Scope</label>
+      <select class="form-select" ng-model="vm.form.scope" ng-disabled="!!vm.editing">
+        <option value="employee">Employee</option>
+        <option value="team">Team</option>
+      </select>
+    </div>
+    <div class="col-md-4" ng-if="vm.form.scope === 'employee'">
+      <label class="form-label">Employee *</label>
+      <select class="form-select" ng-model="vm.form.employee" ng-disabled="!!vm.editing">
+        <option value="">Select an employee…</option>
+        <option ng-repeat="user in vm.users" value="{{ user.value }}">{{ user.label }}</option>
+      </select>
+    </div>
+    <div class="col-md-4" ng-if="vm.form.scope === 'team'">
+      <label class="form-label">Team *</label>
+      <select class="form-select" ng-model="vm.form.team" ng-disabled="!!vm.editing">
+        <option value="">Select a team…</option>
+        <option ng-repeat="team in vm.teams" value="{{ team.value }}">{{ team.label }}</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Period</label>
+      <select class="form-select" ng-model="vm.form.period" ng-options="period.value as period.label for period in vm.periods"></select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Company target</label>
+      <input class="form-control" type="number" min="0" step="1" ng-model="vm.form.companyTarget">
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Easy-apply target</label>
+      <input class="form-control" type="number" min="0" step="1" ng-model="vm.form.easyApplyTarget">
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+      <div class="target-number w-100"><span>Total target</span><strong>{{ vm.formTotal() }}</strong></div>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Effective from *</label>
+      <input class="form-control" type="date" ng-model="vm.form.effectiveFrom">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Effective to</label>
+      <input class="form-control" type="date" ng-model="vm.form.effectiveTo">
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+      <label class="form-check m-0">
+        <input class="form-check-input" type="checkbox" ng-model="vm.form.isActive">
+        <span class="form-check-label">Active</span>
+      </label>
+    </div>
+    <div class="col-md-12">
+      <label class="form-label">Notes</label>
+      <input class="form-control" maxlength="1000" ng-model="vm.form.notes" placeholder="Reason for the target or review notes">
+    </div>
+  </div>
+  <div class="d-flex justify-content-end gap-2 mt-3">
+    <button class="btn btn-light btn-sm" ng-click="vm.closeForm()">Cancel</button>
+    <button class="btn btn-primary btn-sm" ng-click="vm.save()" ng-disabled="vm.saving">
+      <i class="bi bi-check2"></i> {{ vm.saving ? 'Saving…' : (vm.editing ? 'Save changes' : 'Create target') }}
+    </button>
+  </div>
+</div>
+
+<div class="filters-row">
+  <select class="form-select" ng-model="vm.filters.period" ng-change="vm.applyFilters()">
+    <option value="">Period: all</option>
+    <option ng-repeat="period in vm.periods" value="{{ period.value }}">{{ period.label }}</option>
+  </select>
+  <select class="form-select" ng-model="vm.filters.scope" ng-change="vm.applyFilters()">
+    <option value="">Scope: all</option>
+    <option value="employee">Employee</option>
+    <option value="team">Team</option>
+  </select>
+  <select class="form-select" ng-model="vm.filters.active" ng-change="vm.applyFilters()">
+    <option value="true">Active only</option>
+    <option value="false">Inactive only</option>
+    <option value="">All statuses</option>
+  </select>
+  <select class="form-select" ng-if="vm.showEmployeeFilter" ng-model="vm.filters.employee" ng-change="vm.applyFilters()">
+    <option value="">Employee: all</option>
+    <option ng-repeat="user in vm.users" value="{{ user.value }}">{{ user.label }}</option>
+  </select>
+  <select class="form-select" ng-if="vm.showTeamFilter" ng-model="vm.filters.team" ng-change="vm.applyFilters()">
+    <option value="">Team: all</option>
+    <option ng-repeat="team in vm.teams" value="{{ team.value }}">{{ team.label }}</option>
+  </select>
+  <button class="btn btn-light btn-sm" ng-click="vm.applyFilters()"><i class="bi bi-funnel"></i> Apply</button>
+  <button class="btn btn-light btn-sm" ng-click="vm.clearFilters()" title="Clear filters"><i class="bi bi-x-circle"></i></button>
+  <span class="spacer"></span>
+  <span class="text-muted small">{{ vm.pagination.total | number }} target{{ vm.pagination.total === 1 ? '' : 's' }}</span>
+</div>
+
+<div class="card-surface">
+  <div class="table-wrap">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Subject</th>
+          <th>Scope</th>
+          <th>Period</th>
+          <th class="text-end">Company</th>
+          <th class="text-end">Easy apply</th>
+          <th class="text-end">Total</th>
+          <th>Effective</th>
+          <th>Status</th>
+          <th class="text-end" ng-if="vm.canEdit || vm.canDelete">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="item in vm.items">
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              <span class="list-icon"><i class="bi" ng-class="item.scope === 'team' ? 'bi-people' : 'bi-person'"></i></span>
+              <div>
+                <strong>{{ vm.subjectLabel(item) }}</strong>
+                <small class="d-block text-muted">{{ item.notes || '—' }}</small>
+              </div>
+            </div>
+          </td>
+          <td><span class="badge badge-soft">{{ vm.scopeLabel(item.scope) }}</span></td>
+          <td>{{ vm.periodLabel(item.period) }}</td>
+          <td class="text-end">{{ item.companyTarget | number }}</td>
+          <td class="text-end">{{ item.easyApplyTarget | number }}</td>
+          <td class="text-end"><strong>{{ item.totalTarget | number }}</strong></td>
+          <td>
+            {{ vm.dateLabel(item.effectiveFrom) }}
+            <small class="d-block text-muted">to {{ item.effectiveTo ? vm.dateLabel(item.effectiveTo) : 'open-ended' }}</small>
+          </td>
+          <td>
+            <span class="badge" ng-class="vm.isExpired(item) ? 'badge-inactive' : (item.isActive ? 'badge-active' : 'badge-draft')">
+              {{ vm.isExpired(item) ? 'Expired' : (item.isActive ? 'Active' : 'Inactive') }}
+            </span>
+          </td>
+          <td ng-if="vm.canEdit || vm.canDelete">
+            <div class="table-actions justify-content-end">
+              <button class="btn btn-light btn-sm" ng-if="vm.canEdit" ng-click="vm.openEdit(item)" title="Edit"><i class="bi bi-pencil"></i></button>
+              <button class="btn btn-light btn-sm danger-text" ng-if="vm.canDelete" ng-click="vm.remove(item)" title="Delete"><i class="bi bi-trash3"></i></button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-empty" ng-if="vm.loading && !vm.items.length">
+    <div class="skeleton skeleton-row" ng-repeat="i in [1,2,3,4,5]"></div>
+  </div>
+
+  <div class="table-empty" ng-if="!vm.loading && vm.error">{{ vm.error }}</div>
+
+  <div class="empty-state" ng-if="!vm.loading && !vm.error && !vm.items.length">
+    <div class="empty-icon"><i class="bi bi-flag"></i></div>
+    <h3>No targets configured</h3>
+    <p>Create daily, weekly or monthly targets for employees or teams.</p>
+    <button class="btn btn-primary btn-sm" ng-if="vm.canCreate" ng-click="vm.openCreate()"><i class="bi bi-plus-lg"></i> New target</button>
+  </div>
+
+  <div class="table-foot" ng-if="vm.pagination.total > 0">
+    <span>Page {{ vm.pagination.page }} of {{ vm.pagination.pages }} · {{ vm.pagination.total | number }} targets</span>
+    <nav>
+      <ul class="pagination pagination-sm">
+        <li class="page-item" ng-class="{ disabled: vm.pagination.page <= 1 }">
+          <a class="page-link" href="" ng-click="vm.goPage(vm.pagination.page - 1)"><i class="bi bi-chevron-left"></i></a>
+        </li>
+        <li class="page-item" ng-repeat="page in vm.pages" ng-class="{ active: page === vm.pagination.page }">
+          <a class="page-link" href="" ng-click="vm.goPage(page)">{{ page }}</a>
+        </li>
+        <li class="page-item" ng-class="{ disabled: vm.pagination.page >= vm.pagination.pages }">
+          <a class="page-link" href="" ng-click="vm.goPage(vm.pagination.page + 1)"><i class="bi bi-chevron-right"></i></a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
