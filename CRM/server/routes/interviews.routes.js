@@ -78,6 +78,10 @@ router.post('/', requirePermission('interviews', 'create'), asyncHandler(async (
   if (!candidateId || !scheduledAt) throw badRequest('Candidate and scheduled date are required');
   const candidate = await Candidate.findById(candidateId).lean();
   if (!candidate) throw badRequest('Candidate not found');
+  const candidateAllowed = req.permScope === 'all'
+    || (req.permScope === 'team' && (req.teamIds || []).some((id) => String(id) === String(refId(candidate.team))))
+    || (req.permScope === 'own' && String(refId(candidate.owner)) === String(req.user._id));
+  if (!candidateAllowed) throw forbidden('This candidate is outside your scope');
   const job = jobId ? await Job.findById(jobId).lean() : null;
   if (jobId && !job) throw badRequest('Job not found');
 

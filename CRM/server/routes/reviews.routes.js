@@ -36,7 +36,7 @@ router.get('/queue', requirePermission('reviews', 'view'), asyncHandler(async (r
   const scope = scopeFilter(req, req.permScope, scopeOptions);
   if (scope.$or) filter.$or = scope.$or;
   else Object.assign(filter, scope);
-  filter.status = req.query.status || { $in: REVIEWABLE };
+  filter.status = req.query.status ? String(req.query.status) : { $in: REVIEWABLE };
   if (req.query.employee) filter.employee = String(req.query.employee);
   if (req.query.team) filter.team = String(req.query.team);
   if (req.query.from || req.query.to) {

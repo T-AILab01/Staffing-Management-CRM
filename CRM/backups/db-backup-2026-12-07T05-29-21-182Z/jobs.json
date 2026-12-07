@@ -1,0 +1,332 @@
+[
+  {
+    "_id": "6af075ad9b957757c97b68a5",
+    "title": "Backend Engineer 1794143655342",
+    "clientId": "6af075ac9b957757c97b689d",
+    "employmentType": "Full Time",
+    "experienceMin": 0,
+    "experienceMax": 0,
+    "salaryMin": 0,
+    "salaryMax": 0,
+    "openings": 2,
+    "skills": [
+      "Node.js",
+      "MongoDB"
+    ],
+    "status": "Open",
+    "postedBy": "6af06e94107b4057552b1ee3",
+    "createdAt": "2026-11-08T13:14:21.672Z",
+    "updatedAt": "2026-11-08T13:14:21.672Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af075f19b957757c97b69e5",
+    "title": "Backend Engineer 1794143726378",
+    "clientId": "6af075f19b957757c97b69dd",
+    "employmentType": "Full Time",
+    "experienceMin": 0,
+    "experienceMax": 0,
+    "salaryMin": 0,
+    "salaryMax": 0,
+    "openings": 2,
+    "skills": [
+      "Node.js",
+      "MongoDB"
+    ],
+    "status": "Open",
+    "postedBy": "6af06e94107b4057552b1ee3",
+    "createdAt": "2026-11-08T13:15:29.957Z",
+    "updatedAt": "2026-11-08T13:15:29.957Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af076229b957757c97b6b3a",
+    "title": "Backend Engineer 1794143772401",
+    "clientId": "6af076219b957757c97b6b32",
+    "employmentType": "Full Time",
+    "experienceMin": 0,
+    "experienceMax": 0,
+    "salaryMin": 0,
+    "salaryMax": 0,
+    "openings": 2,
+    "skills": [
+      "Node.js",
+      "MongoDB"
+    ],
+    "status": "Open",
+    "postedBy": "6af06e94107b4057552b1ee3",
+    "createdAt": "2026-11-08T13:16:18.399Z",
+    "updatedAt": "2026-11-08T13:16:18.399Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af076d6afe6fda8e5169fb5",
+    "title": "Backend Engineer 1794143952893",
+    "clientId": "6af076d6afe6fda8e5169fad",
+    "employmentType": "Full Time",
+    "experienceMin": 0,
+    "experienceMax": 0,
+    "salaryMin": 0,
+    "salaryMax": 0,
+    "openings": 2,
+    "skills": [
+      "Node.js",
+      "MongoDB"
+    ],
+    "status": "Open",
+    "postedBy": "6af06e94107b4057552b1ee3",
+    "createdAt": "2026-11-08T13:19:18.831Z",
+    "updatedAt": "2026-11-08T13:19:18.831Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af0773533a11be47a278c28",
+    "title": "Backend Engineer 1794144046997",
+    "clientId": "6af0773433a11be47a278c20",
+    "employmentType": "Full Time",
+    "experienceMin": 0,
+    "experienceMax": 0,
+    "salaryMin": 0,
+    "salaryMax": 0,
+    "openings": 2,
+    "skills": [
+      "Node.js",
+      "MongoDB"
+    ],
+    "status": "Open",
+    "postedBy": "6af06e94107b4057552b1ee3",
+    "createdAt": "2026-11-08T13:20:53.329Z",
+    "updatedAt": "2026-11-08T13:20:53.329Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af07baf33a11be47a278de4",
+    "title": "Backend Engineer 1794145195759",
+    "clientId": "6af07bae33a11be47a278ddc",
+    "employmentType": "Full Time",
+    "experienceMin": 0,
+    "experienceMax": 0,
+    "salaryMin": 0,
+    "salaryMax": 0,
+    "openings": 2,
+    "skills": [
+      "Node.js",
+      "MongoDB"
+    ],
+    "status": "Open",
+    "postedBy": "6af06e94107b4057552b1ee3",
+    "createdAt": "2026-11-08T13:39:59.265Z",
+    "updatedAt": "2026-11-08T13:39:59.265Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af07c4549563b5d6870e955",
+    "title": "Backend Engineer 1794145342976",
+    "clientId": "6af07c4449563b5d6870e94d",
+    "employmentType": "Full Time",
+    "experienceMin": 0,
+    "experienceMax": 0,
+    "salaryMin": 0,
+    "salaryMax": 0,
+    "openings": 2,
+    "skills": [
+      "Node.js",
+      "MongoDB"
+    ],
+    "status": "Open",
+    "postedBy": "6af06e94107b4057552b1ee3",
+    "createdAt": "2026-11-08T13:42:29.374Z",
+    "updatedAt": "2026-11-08T13:42:29.374Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af07c6549563b5d6870ea5d",
+    "title": "Import Job 1794145342976",
+    "clientId": "6af07c6449563b5d6870ea53",
+    "department": "Engineering",
+    "location": "Surat",
+    "employmentType": "Full Time",
+    "experienceMin": 0,
+    "experienceMax": 0,
+    "salaryMin": 0,
+    "salaryMax": 0,
+    "openings": 2,
+    "skills": [
+      "Node.js",
+      "MongoDB"
+    ],
+    "status": "Open",
+    "postedBy": "6af06e94107b4057552b1ee3",
+    "createdAt": "2026-11-08T13:43:01.307Z",
+    "updatedAt": "2026-11-08T13:43:01.307Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af082a7d6976b5ed8cc7a78",
+    "title": "Backend Engineer 1794146977074",
+    "clientId": "6af082a7d6976b5ed8cc7a70",
+    "employmentType": "Full Time",
+    "experienceMin": 0,
+    "experienceMax": 0,
+    "salaryMin": 0,
+    "salaryMax": 0,
+    "openings": 2,
+    "skills": [
+      "Node.js",
+      "MongoDB"
+    ],
+    "status": "Open",
+    "postedBy": "6af06e94107b4057552b1ee3",
+    "createdAt": "2026-11-08T14:09:43.779Z",
+    "updatedAt": "2026-11-08T14:09:43.779Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af082d1d6976b5ed8cc7b80",
+    "title": "Import Job 1794146977074",
+    "clientId": "6af082d1d6976b5ed8cc7b76",
+    "department": "Engineering",
+    "location": "Surat",
+    "employmentType": "Full Time",
+    "experienceMin": 0,
+    "experienceMax": 0,
+    "salaryMin": 0,
+    "salaryMax": 0,
+    "openings": 2,
+    "skills": [
+      "Node.js",
+      "MongoDB"
+    ],
+    "status": "Open",
+    "postedBy": "6af06e94107b4057552b1ee3",
+    "createdAt": "2026-11-08T14:10:25.925Z",
+    "updatedAt": "2026-11-08T14:10:25.925Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af08aeed6976b5ed8cc7db9",
+    "title": "Backend Engineer 1794149099383",
+    "clientId": "6af08aeed6976b5ed8cc7db1",
+    "employmentType": "Full Time",
+    "experienceMin": 0,
+    "experienceMax": 0,
+    "salaryMin": 0,
+    "salaryMax": 0,
+    "openings": 2,
+    "skills": [
+      "Node.js",
+      "MongoDB"
+    ],
+    "status": "Open",
+    "postedBy": "6af06e94107b4057552b1ee3",
+    "createdAt": "2026-11-08T14:45:02.704Z",
+    "updatedAt": "2026-11-08T14:45:02.704Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af08b02d6976b5ed8cc7ec2",
+    "title": "Import Job 1794149099383",
+    "clientId": "6af08b01d6976b5ed8cc7eb8",
+    "department": "Engineering",
+    "location": "Surat",
+    "employmentType": "Full Time",
+    "experienceMin": 0,
+    "experienceMax": 0,
+    "salaryMin": 0,
+    "salaryMax": 0,
+    "openings": 2,
+    "skills": [
+      "Node.js",
+      "MongoDB"
+    ],
+    "status": "Open",
+    "postedBy": "6af06e94107b4057552b1ee3",
+    "createdAt": "2026-11-08T14:45:22.493Z",
+    "updatedAt": "2026-11-08T14:45:22.493Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af08caf10ac1b1b5780a7c3",
+    "title": "Backend Engineer 1794149547855",
+    "clientId": "6af08cae10ac1b1b5780a7bb",
+    "employmentType": "Full Time",
+    "experienceMin": 0,
+    "experienceMax": 0,
+    "salaryMin": 0,
+    "salaryMax": 0,
+    "openings": 2,
+    "skills": [
+      "Node.js",
+      "MongoDB"
+    ],
+    "status": "Open",
+    "postedBy": "6af06e94107b4057552b1ee3",
+    "createdAt": "2026-11-08T14:52:31.183Z",
+    "updatedAt": "2026-11-08T14:52:31.183Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af08cc210ac1b1b5780a8cc",
+    "title": "Import Job 1794149547855",
+    "clientId": "6af08cc210ac1b1b5780a8c2",
+    "department": "Engineering",
+    "location": "Surat",
+    "employmentType": "Full Time",
+    "experienceMin": 0,
+    "experienceMax": 0,
+    "salaryMin": 0,
+    "salaryMax": 0,
+    "openings": 2,
+    "skills": [
+      "Node.js",
+      "MongoDB"
+    ],
+    "status": "Open",
+    "postedBy": "6af06e94107b4057552b1ee3",
+    "createdAt": "2026-11-08T14:52:50.639Z",
+    "updatedAt": "2026-11-08T14:52:50.639Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af08cf73bbc2f639b610848",
+    "title": "Backend Engineer 1794149620624",
+    "clientId": "6af08cf73bbc2f639b610840",
+    "employmentType": "Full Time",
+    "experienceMin": 0,
+    "experienceMax": 0,
+    "salaryMin": 0,
+    "salaryMax": 0,
+    "openings": 2,
+    "skills": [
+      "Node.js",
+      "MongoDB"
+    ],
+    "status": "Open",
+    "postedBy": "6af06e94107b4057552b1ee3",
+    "createdAt": "2026-11-08T14:53:43.919Z",
+    "updatedAt": "2026-11-08T14:53:43.919Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af08d0a3bbc2f639b610951",
+    "title": "Import Job 1794149620624",
+    "clientId": "6af08d0a3bbc2f639b610947",
+    "department": "Engineering",
+    "location": "Surat",
+    "employmentType": "Full Time",
+    "experienceMin": 0,
+    "experienceMax": 0,
+    "salaryMin": 0,
+    "salaryMax": 0,
+    "openings": 2,
+    "skills": [
+      "Node.js",
+      "MongoDB"
+    ],
+    "status": "Open",
+    "postedBy": "6af06e94107b4057552b1ee3",
+    "createdAt": "2026-11-08T14:54:02.967Z",
+    "updatedAt": "2026-11-08T14:54:02.967Z",
+    "__v": 0
+  }
+]

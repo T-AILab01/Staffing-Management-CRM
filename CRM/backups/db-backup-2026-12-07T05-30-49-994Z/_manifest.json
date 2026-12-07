@@ -1,0 +1,28 @@
+{
+  "database": "staffing_crm",
+  "createdAt": "2026-12-07T05:30:50.055Z",
+  "collections": {
+    "applications": 1,
+    "attendances": 0,
+    "auditlogs": 0,
+    "candidates": 5,
+    "clients": 5,
+    "dailyworks": 0,
+    "followups": 0,
+    "interviewfeedbacks": 0,
+    "interviews": 0,
+    "jobs": 5,
+    "leaves": 0,
+    "marketingactivities": 0,
+    "notifications": 0,
+    "permissionaudits": 0,
+    "rolepermissions": 3,
+    "settings": 0,
+    "supporttickets": 0,
+    "targets": 0,
+    "teams": 2,
+    "userpermissions": 0,
+    "users": 8,
+    "worktargets": 0
+  }
+}

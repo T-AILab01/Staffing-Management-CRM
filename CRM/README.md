@@ -138,7 +138,7 @@ Coverage includes:
 - Reports, Excel export permissions and import template permissions
 - CRUD regression for teams, clients, jobs, candidates, applications, interviews, feedback, attendance, leaves and audit logs
 
-Current result: 24 tests passing (4 suites: crud, rbac, dailyWork, targetsReports).
+Current result: 25 tests passing (4 suites: crud, rbac, dailyWork, targetsReports).
 
 Note: run the suite on Node.js 18.16+ or newer. The tests nest their hooks inside `describe` blocks so they run on both Node 18 and Node 20+.
 

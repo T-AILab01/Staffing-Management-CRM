@@ -1,0 +1,19 @@
+▶ account creation, login and edit safety
+  ✔ Admin can create an Employee and that new account can log in (885.3948ms)
+  ✔ Admin can create a Team Leader and that new account can log in with team scope (1263.3012ms)
+  ✔ Admin can create an HR account that can log in; HR can create an Employee (1795.4073ms)
+  ✔ HR cannot create Team Leader or Admin accounts (42.2025ms)
+  ✔ account creation rejects duplicates and weak passwords (42.0504ms)
+  ✔ editing an employee updates only that account and keeps login working (804.6095ms)
+  ✔ admin password reset on an employee takes effect for login (1702.6774ms)
+  ✔ deactivated accounts cannot log in (881.5358ms)
+  ✔ login is case-insensitive on email and trims whitespace (1090.2896ms)
+✔ account creation, login and edit safety (12600.8551ms)
+ℹ tests 9
+ℹ suites 1
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14320.5722

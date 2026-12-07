@@ -1,0 +1,34 @@
+[
+  {
+    "_id": "6b164439bc6750787e035b15",
+    "candidate": "6b164439bc6750787e035b0b",
+    "job": "6b164439bc6750787e035b01",
+    "stage": "interview",
+    "source": "company",
+    "appliedAt": "2026-11-19T00:00:00.000Z",
+    "assignedTo": "6b164439bc6750787e035ae9",
+    "recruiter": "6b164439bc6750787e035ae9",
+    "team": "6b164439bc6750787e035ae1",
+    "statusHistory": [
+      {
+        "at": "2026-11-19T00:00:00.000Z",
+        "by": "6b164439bc6750787e035ae9",
+        "to": "applied",
+        "note": "Application created",
+        "_id": "6b164439bc6750787e035b16"
+      },
+      {
+        "at": "2026-12-07T05:29:29.941Z",
+        "by": "6b164439bc6750787e035ae9",
+        "from": "applied",
+        "to": "interview",
+        "note": "Stage updated",
+        "_id": "6b164439bc6750787e035b17"
+      }
+    ],
+    "createdBy": "6b164439bc6750787e035ae9",
+    "createdAt": "2026-12-07T05:29:29.947Z",
+    "updatedAt": "2026-12-07T05:29:29.947Z",
+    "__v": 0
+  }
+]

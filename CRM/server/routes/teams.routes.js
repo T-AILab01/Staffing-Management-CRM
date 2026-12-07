@@ -123,6 +123,7 @@ router.put('/:id', requirePermission('teams', 'edit'), asyncHandler(async (req, 
 router.delete('/:id', requirePermission('teams', 'delete'), asyncHandler(async (req, res) => {
   const team = await Team.findById(req.params.id);
   if (!team) throw notFound('Team not found');
+  if (!canAccessTeam(req, team)) throw forbidden('This team is outside your scope');
   const members = await User.countDocuments({ team: team._id, isActive: true });
   if (members > 0) throw badRequest('Move active team members before deleting this team');
   await team.deleteOne();

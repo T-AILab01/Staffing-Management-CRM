@@ -1,0 +1,321 @@
+[
+  {
+    "_id": "6af075bc9b957757c97b691a",
+    "title": "Laptop issue 1794143655342",
+    "description": "Not booting",
+    "category": "Hardware",
+    "priority": "High",
+    "status": "In Progress",
+    "requestedBy": "6af075a89b957757c97b6886",
+    "history": [
+      {
+        "status": "Open",
+        "note": "Ticket created",
+        "by": "6af075a89b957757c97b6886",
+        "byName": "Employee One",
+        "at": "2026-11-08T13:14:36.295Z"
+      },
+      {
+        "status": "In Progress",
+        "note": "Status changed to In Progress",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:14:36.592Z"
+      }
+    ],
+    "createdAt": "2026-11-08T13:14:36.296Z",
+    "updatedAt": "2026-11-08T13:14:36.593Z",
+    "__v": 1,
+    "resolution": "Diagnosing"
+  },
+  {
+    "_id": "6af075fc9b957757c97b6a69",
+    "title": "Laptop issue 1794143726378",
+    "description": "Not booting",
+    "category": "Hardware",
+    "priority": "High",
+    "status": "In Progress",
+    "requestedBy": "6af075ef9b957757c97b69c0",
+    "history": [
+      {
+        "status": "Open",
+        "note": "Ticket created",
+        "by": "6af075ef9b957757c97b69c0",
+        "byName": "Employee One",
+        "at": "2026-11-08T13:15:40.160Z"
+      },
+      {
+        "status": "In Progress",
+        "note": "Status changed to In Progress",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:15:40.775Z"
+      }
+    ],
+    "createdAt": "2026-11-08T13:15:40.162Z",
+    "updatedAt": "2026-11-08T13:15:40.777Z",
+    "__v": 1,
+    "resolution": "Diagnosing"
+  },
+  {
+    "_id": "6af076379b957757c97b6bc7",
+    "title": "Laptop issue 1794143772401",
+    "description": "Not booting",
+    "category": "Hardware",
+    "priority": "High",
+    "status": "In Progress",
+    "requestedBy": "6af0761e9b957757c97b6b13",
+    "history": [
+      {
+        "status": "Open",
+        "note": "Ticket created",
+        "by": "6af0761e9b957757c97b6b13",
+        "byName": "Employee One",
+        "at": "2026-11-08T13:16:39.500Z"
+      },
+      {
+        "status": "In Progress",
+        "note": "Status changed to In Progress",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:16:39.931Z"
+      }
+    ],
+    "createdAt": "2026-11-08T13:16:39.502Z",
+    "updatedAt": "2026-11-08T13:16:39.932Z",
+    "__v": 1,
+    "resolution": "Diagnosing"
+  },
+  {
+    "_id": "6af076e7afe6fda8e516a042",
+    "title": "Laptop issue 1794143952893",
+    "description": "Not booting",
+    "category": "Hardware",
+    "priority": "High",
+    "status": "In Progress",
+    "requestedBy": "6af076d2afe6fda8e5169f8e",
+    "history": [
+      {
+        "status": "Open",
+        "note": "Ticket created",
+        "by": "6af076d2afe6fda8e5169f8e",
+        "byName": "Employee One",
+        "at": "2026-11-08T13:19:35.323Z"
+      },
+      {
+        "status": "In Progress",
+        "note": "Status changed to In Progress",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:19:35.897Z"
+      }
+    ],
+    "createdAt": "2026-11-08T13:19:35.325Z",
+    "updatedAt": "2026-11-08T13:19:35.898Z",
+    "__v": 1,
+    "resolution": "Diagnosing"
+  },
+  {
+    "_id": "6af0774533a11be47a278cb6",
+    "title": "Laptop issue 1794144046997",
+    "description": "Not booting",
+    "category": "Hardware",
+    "priority": "High",
+    "status": "In Progress",
+    "requestedBy": "6af0773033a11be47a278c01",
+    "history": [
+      {
+        "status": "Open",
+        "note": "Ticket created",
+        "by": "6af0773033a11be47a278c01",
+        "byName": "Employee One",
+        "at": "2026-11-08T13:21:09.079Z"
+      },
+      {
+        "status": "In Progress",
+        "note": "Status changed to In Progress",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:21:09.645Z"
+      }
+    ],
+    "createdAt": "2026-11-08T13:21:09.080Z",
+    "updatedAt": "2026-11-08T13:21:09.646Z",
+    "__v": 1,
+    "resolution": "Diagnosing"
+  },
+  {
+    "_id": "6af07bb933a11be47a278e72",
+    "title": "Laptop issue 1794145195759",
+    "description": "Not booting",
+    "category": "Hardware",
+    "priority": "High",
+    "status": "In Progress",
+    "requestedBy": "6af07bac33a11be47a278dbd",
+    "history": [
+      {
+        "status": "Open",
+        "note": "Ticket created",
+        "by": "6af07bac33a11be47a278dbd",
+        "byName": "Employee One",
+        "at": "2026-11-08T13:40:09.624Z"
+      },
+      {
+        "status": "In Progress",
+        "note": "Status changed to In Progress",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:40:09.950Z"
+      }
+    ],
+    "createdAt": "2026-11-08T13:40:09.629Z",
+    "updatedAt": "2026-11-08T13:40:09.952Z",
+    "__v": 1,
+    "resolution": "Diagnosing"
+  },
+  {
+    "_id": "6af07c5049563b5d6870e9e6",
+    "title": "Laptop issue 1794145342976",
+    "description": "Not booting",
+    "category": "Hardware",
+    "priority": "High",
+    "status": "In Progress",
+    "requestedBy": "6af07c4149563b5d6870e92e",
+    "history": [
+      {
+        "status": "Open",
+        "note": "Ticket created",
+        "by": "6af07c4149563b5d6870e92e",
+        "byName": "Employee One",
+        "at": "2026-11-08T13:42:40.246Z"
+      },
+      {
+        "status": "In Progress",
+        "note": "Status changed to In Progress",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:42:40.635Z"
+      }
+    ],
+    "createdAt": "2026-11-08T13:42:40.251Z",
+    "updatedAt": "2026-11-08T13:42:40.636Z",
+    "__v": 1,
+    "resolution": "Diagnosing"
+  },
+  {
+    "_id": "6af082b6d6976b5ed8cc7b09",
+    "title": "Laptop issue 1794146977074",
+    "description": "Not booting",
+    "category": "Hardware",
+    "priority": "High",
+    "status": "In Progress",
+    "requestedBy": "6af082a3d6976b5ed8cc7a51",
+    "history": [
+      {
+        "status": "Open",
+        "note": "Ticket created",
+        "by": "6af082a3d6976b5ed8cc7a51",
+        "byName": "Employee One",
+        "at": "2026-11-08T14:09:58.967Z"
+      },
+      {
+        "status": "In Progress",
+        "note": "Status changed to In Progress",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T14:09:59.682Z"
+      }
+    ],
+    "createdAt": "2026-11-08T14:09:58.971Z",
+    "updatedAt": "2026-11-08T14:09:59.685Z",
+    "__v": 1,
+    "resolution": "Diagnosing"
+  },
+  {
+    "_id": "6af08af6d6976b5ed8cc7e4a",
+    "title": "Laptop issue 1794149099383",
+    "description": "Not booting",
+    "category": "Hardware",
+    "priority": "High",
+    "status": "In Progress",
+    "requestedBy": "6af08aecd6976b5ed8cc7d91",
+    "history": [
+      {
+        "status": "Open",
+        "note": "Ticket created",
+        "by": "6af08aecd6976b5ed8cc7d91",
+        "byName": "Employee One",
+        "at": "2026-11-08T14:45:10.993Z"
+      },
+      {
+        "status": "In Progress",
+        "note": "Status changed to In Progress",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T14:45:11.310Z"
+      }
+    ],
+    "createdAt": "2026-11-08T14:45:10.995Z",
+    "updatedAt": "2026-11-08T14:45:11.311Z",
+    "__v": 1,
+    "resolution": "Diagnosing"
+  },
+  {
+    "_id": "6af08cb710ac1b1b5780a854",
+    "title": "Laptop issue 1794149547855",
+    "description": "Not booting",
+    "category": "Hardware",
+    "priority": "High",
+    "status": "In Progress",
+    "requestedBy": "6af08cac10ac1b1b5780a79a",
+    "history": [
+      {
+        "status": "Open",
+        "note": "Ticket created",
+        "by": "6af08cac10ac1b1b5780a79a",
+        "byName": "Employee One",
+        "at": "2026-11-08T14:52:39.531Z"
+      },
+      {
+        "status": "In Progress",
+        "note": "Status changed to In Progress",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T14:52:39.831Z"
+      }
+    ],
+    "createdAt": "2026-11-08T14:52:39.532Z",
+    "updatedAt": "2026-11-08T14:52:39.832Z",
+    "__v": 1,
+    "resolution": "Diagnosing"
+  },
+  {
+    "_id": "6af08d003bbc2f639b6108d9",
+    "title": "Laptop issue 1794149620624",
+    "description": "Not booting",
+    "category": "Hardware",
+    "priority": "High",
+    "status": "In Progress",
+    "requestedBy": "6af08cf53bbc2f639b61081f",
+    "history": [
+      {
+        "status": "Open",
+        "note": "Ticket created",
+        "by": "6af08cf53bbc2f639b61081f",
+        "byName": "Employee One",
+        "at": "2026-11-08T14:53:52.074Z"
+      },
+      {
+        "status": "In Progress",
+        "note": "Status changed to In Progress",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T14:53:52.370Z"
+      }
+    ],
+    "createdAt": "2026-11-08T14:53:52.075Z",
+    "updatedAt": "2026-11-08T14:53:52.371Z",
+    "__v": 1,
+    "resolution": "Diagnosing"
+  }
+]

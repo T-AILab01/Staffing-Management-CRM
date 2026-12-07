@@ -1,0 +1,116 @@
+[
+  {
+    "_id": "6af08cc910ac1b1b5780a994",
+    "userId": "6af08cac10ac1b1b5780a79a",
+    "date": "2026-11-08",
+    "companyApplications": 12,
+    "easyApplyApplications": 8,
+    "totalApplications": 20,
+    "notes": "Morning shift",
+    "status": "Approved",
+    "reviewHistory": [
+      {
+        "status": "Submitted",
+        "comment": "Submitted by employee",
+        "by": "6af08cac10ac1b1b5780a79a",
+        "byName": "Employee One",
+        "at": "2026-11-08T14:52:57.943Z"
+      },
+      {
+        "status": "Approved",
+        "comment": "Great work",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T14:52:59.485Z"
+      }
+    ],
+    "createdAt": "2026-11-08T14:52:57.945Z",
+    "updatedAt": "2026-11-08T14:52:59.486Z",
+    "__v": 1,
+    "reviewComment": "Great work",
+    "reviewedAt": "2026-11-08T14:52:59.485Z",
+    "reviewedBy": "6af06e94107b4057552b1ee3"
+  },
+  {
+    "_id": "6af08cca10ac1b1b5780a9a3",
+    "userId": "6af08cac10ac1b1b5780a79a",
+    "date": "2026-11-07",
+    "companyApplications": 7,
+    "easyApplyApplications": 3,
+    "totalApplications": 10,
+    "notes": "",
+    "status": "Submitted",
+    "reviewHistory": [
+      {
+        "status": "Submitted",
+        "comment": "Submitted by employee",
+        "by": "6af08cac10ac1b1b5780a79a",
+        "byName": "Employee One",
+        "at": "2026-11-08T14:52:58.863Z"
+      }
+    ],
+    "proofUrl": "/uploads/proofs/proof_1794149578860_480399343.png",
+    "proofPublicId": null,
+    "proofOriginalName": "proof.png",
+    "createdAt": "2026-11-08T14:52:58.865Z",
+    "updatedAt": "2026-11-08T14:52:58.865Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af08d123bbc2f639b610a1d",
+    "userId": "6af08cf53bbc2f639b61081f",
+    "date": "2026-11-08",
+    "companyApplications": 12,
+    "easyApplyApplications": 8,
+    "totalApplications": 20,
+    "notes": "Morning shift",
+    "status": "Approved",
+    "reviewHistory": [
+      {
+        "status": "Submitted",
+        "comment": "Submitted by employee",
+        "by": "6af08cf53bbc2f639b61081f",
+        "byName": "Employee One",
+        "at": "2026-11-08T14:54:10.159Z"
+      },
+      {
+        "status": "Approved",
+        "comment": "Great work",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T14:54:11.543Z"
+      }
+    ],
+    "createdAt": "2026-11-08T14:54:10.160Z",
+    "updatedAt": "2026-11-08T14:54:11.543Z",
+    "__v": 1,
+    "reviewComment": "Great work",
+    "reviewedAt": "2026-11-08T14:54:11.543Z",
+    "reviewedBy": "6af06e94107b4057552b1ee3"
+  },
+  {
+    "_id": "6af08d133bbc2f639b610a2d",
+    "userId": "6af08cf53bbc2f639b61081f",
+    "date": "2026-11-07",
+    "companyApplications": 7,
+    "easyApplyApplications": 3,
+    "totalApplications": 10,
+    "notes": "",
+    "status": "Submitted",
+    "reviewHistory": [
+      {
+        "status": "Submitted",
+        "comment": "Submitted by employee",
+        "by": "6af08cf53bbc2f639b61081f",
+        "byName": "Employee One",
+        "at": "2026-11-08T14:54:11.017Z"
+      }
+    ],
+    "proofUrl": "/uploads/proofs/proof_1794149651015_459671572.png",
+    "proofPublicId": null,
+    "proofOriginalName": "proof.png",
+    "createdAt": "2026-11-08T14:54:11.017Z",
+    "updatedAt": "2026-11-08T14:54:11.017Z",
+    "__v": 0
+  }
+]

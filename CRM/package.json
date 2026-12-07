@@ -9,7 +9,7 @@
     "dev": "nodemon server/server.js",
     "dev:memory": "node scripts/dev-memory.js",
     "seed": "node server/seed.js",
-    "test": "node --test tests/"
+    "test": "node --test --test-concurrency=1 tests/"
   },
   "engines": {
     "node": ">=18"
@@ -29,6 +29,7 @@
     "multer": "^2.5.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "mongodb-memory-server": "^10.0.0",
     "nodemon": "^3.1.4",
     "supertest": "^7.0.0"

@@ -149,9 +149,27 @@ angular.module('crmApp')
         return vm.cellValue(column, item);
       };
 
+      // Maps a lookup option source to the module whose view permission gates it.
+      // Prevents firing requests (e.g. /clients) for a user who cannot view that
+      // module — which would otherwise return 403 on pages like Jobs.
+      const OPTION_MODULE = {
+        users: 'employees',
+        teamLeaders: 'employees',
+        teams: 'teams',
+        clients: 'clients',
+        jobs: 'jobs',
+        candidates: 'candidates',
+        interviews: 'interviews',
+      };
+      const canLoadOption = (optionKey) => {
+        const moduleKeyForOption = OPTION_MODULE[optionKey];
+        return !moduleKeyForOption || auth.isAdmin() || auth.can(moduleKeyForOption, 'view');
+      };
+
       const loadOptions = () => {
         const pending = {};
         const ensure = (optionKey) => {
+          if (!canLoadOption(optionKey)) return Promise.resolve([]);
           if (!pending[optionKey]) {
             pending[optionKey] = lookup.options(optionKey).catch(() => []);
           }

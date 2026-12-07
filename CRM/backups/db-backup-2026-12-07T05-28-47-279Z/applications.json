@@ -1,0 +1,497 @@
+[
+  {
+    "_id": "6af075b49b957757c97b68c3",
+    "candidateId": "6af075b09b957757c97b68b2",
+    "jobId": "6af075ad9b957757c97b68a5",
+    "appliedBy": "6af06e94107b4057552b1ee3",
+    "stage": "Offered",
+    "history": [
+      {
+        "stage": "Applied",
+        "status": "Applied",
+        "note": "Application created",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:14:28.535Z"
+      },
+      {
+        "stage": "Screening",
+        "status": "Screening",
+        "note": "Shortlisted",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:14:30.220Z"
+      },
+      {
+        "stage": "Interview",
+        "status": "Interview Scheduled",
+        "note": "Round 1 (Technical) scheduled",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:14:32.220Z"
+      },
+      {
+        "stage": "Offered",
+        "status": "Offered",
+        "note": "Interview round 1 result: Pass",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:14:33.145Z"
+      }
+    ],
+    "createdAt": "2026-11-08T13:14:28.538Z",
+    "updatedAt": "2026-11-08T13:14:33.147Z",
+    "__v": 3,
+    "remarks": "Shortlisted"
+  },
+  {
+    "_id": "6af075f39b957757c97b6a03",
+    "candidateId": "6af075f29b957757c97b69f2",
+    "jobId": "6af075f19b957757c97b69e5",
+    "appliedBy": "6af06e94107b4057552b1ee3",
+    "stage": "Offered",
+    "history": [
+      {
+        "stage": "Applied",
+        "status": "Applied",
+        "note": "Application created",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:15:31.821Z"
+      },
+      {
+        "stage": "Screening",
+        "status": "Screening",
+        "note": "Shortlisted",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:15:32.166Z"
+      },
+      {
+        "stage": "Interview",
+        "status": "Interview Scheduled",
+        "note": "Round 1 (Technical) scheduled",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:15:33.425Z"
+      },
+      {
+        "stage": "Offered",
+        "status": "Offered",
+        "note": "Interview round 1 result: Pass",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:15:34.329Z"
+      }
+    ],
+    "createdAt": "2026-11-08T13:15:31.824Z",
+    "updatedAt": "2026-11-08T13:15:34.331Z",
+    "__v": 3,
+    "remarks": "Shortlisted"
+  },
+  {
+    "_id": "6af076269b957757c97b6b58",
+    "candidateId": "6af076239b957757c97b6b47",
+    "jobId": "6af076229b957757c97b6b3a",
+    "appliedBy": "6af06e94107b4057552b1ee3",
+    "stage": "Offered",
+    "history": [
+      {
+        "stage": "Applied",
+        "status": "Applied",
+        "note": "Application created",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:16:22.184Z"
+      },
+      {
+        "stage": "Screening",
+        "status": "Screening",
+        "note": "Shortlisted",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:16:22.990Z"
+      },
+      {
+        "stage": "Interview",
+        "status": "Interview Scheduled",
+        "note": "Round 1 (Technical) scheduled",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:16:25.362Z"
+      },
+      {
+        "stage": "Offered",
+        "status": "Offered",
+        "note": "Interview round 1 result: Pass",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:16:28.001Z"
+      }
+    ],
+    "createdAt": "2026-11-08T13:16:22.185Z",
+    "updatedAt": "2026-11-08T13:16:28.002Z",
+    "__v": 3,
+    "remarks": "Shortlisted"
+  },
+  {
+    "_id": "6af076daafe6fda8e5169fd3",
+    "candidateId": "6af076d8afe6fda8e5169fc2",
+    "jobId": "6af076d6afe6fda8e5169fb5",
+    "appliedBy": "6af06e94107b4057552b1ee3",
+    "stage": "Offered",
+    "history": [
+      {
+        "stage": "Applied",
+        "status": "Applied",
+        "note": "Application created",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:19:22.500Z"
+      },
+      {
+        "stage": "Screening",
+        "status": "Screening",
+        "note": "Shortlisted",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:19:22.942Z"
+      },
+      {
+        "stage": "Interview",
+        "status": "Interview Scheduled",
+        "note": "Round 1 (Technical) scheduled",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:19:25.995Z"
+      },
+      {
+        "stage": "Offered",
+        "status": "Offered",
+        "note": "Interview round 1 result: Pass",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:19:27.878Z"
+      }
+    ],
+    "createdAt": "2026-11-08T13:19:22.504Z",
+    "updatedAt": "2026-11-08T13:19:27.879Z",
+    "__v": 3,
+    "remarks": "Shortlisted"
+  },
+  {
+    "_id": "6af0773833a11be47a278c47",
+    "candidateId": "6af0773633a11be47a278c35",
+    "jobId": "6af0773533a11be47a278c28",
+    "appliedBy": "6af06e94107b4057552b1ee3",
+    "stage": "Offered",
+    "history": [
+      {
+        "stage": "Applied",
+        "status": "Applied",
+        "note": "Application created",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:20:56.689Z"
+      },
+      {
+        "stage": "Screening",
+        "status": "Screening",
+        "note": "Shortlisted",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:20:57.234Z"
+      },
+      {
+        "stage": "Interview",
+        "status": "Interview Scheduled",
+        "note": "Round 1 (Technical) scheduled",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:20:58.525Z"
+      },
+      {
+        "stage": "Offered",
+        "status": "Offered",
+        "note": "Interview round 1 result: Pass",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:21:00.240Z"
+      }
+    ],
+    "createdAt": "2026-11-08T13:20:56.691Z",
+    "updatedAt": "2026-11-08T13:21:00.241Z",
+    "__v": 3,
+    "remarks": "Shortlisted"
+  },
+  {
+    "_id": "6af07bb133a11be47a278e03",
+    "candidateId": "6af07bb033a11be47a278df1",
+    "jobId": "6af07baf33a11be47a278de4",
+    "appliedBy": "6af06e94107b4057552b1ee3",
+    "stage": "Offered",
+    "history": [
+      {
+        "stage": "Applied",
+        "status": "Applied",
+        "note": "Application created",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:40:01.149Z"
+      },
+      {
+        "stage": "Screening",
+        "status": "Screening",
+        "note": "Shortlisted",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:40:01.593Z"
+      },
+      {
+        "stage": "Interview",
+        "status": "Interview Scheduled",
+        "note": "Round 1 (Technical) scheduled",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:40:03.113Z"
+      },
+      {
+        "stage": "Offered",
+        "status": "Offered",
+        "note": "Interview round 1 result: Pass",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:40:03.912Z"
+      }
+    ],
+    "createdAt": "2026-11-08T13:40:01.152Z",
+    "updatedAt": "2026-11-08T13:40:03.914Z",
+    "__v": 3,
+    "remarks": "Shortlisted"
+  },
+  {
+    "_id": "6af07c4749563b5d6870e974",
+    "candidateId": "6af07c4649563b5d6870e962",
+    "jobId": "6af07c4549563b5d6870e955",
+    "appliedBy": "6af06e94107b4057552b1ee3",
+    "stage": "Offered",
+    "history": [
+      {
+        "stage": "Applied",
+        "status": "Applied",
+        "note": "Application created",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:42:31.898Z"
+      },
+      {
+        "stage": "Screening",
+        "status": "Screening",
+        "note": "Shortlisted",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:42:32.247Z"
+      },
+      {
+        "stage": "Interview",
+        "status": "Interview Scheduled",
+        "note": "Round 1 (Technical) scheduled",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:42:33.821Z"
+      },
+      {
+        "stage": "Offered",
+        "status": "Offered",
+        "note": "Interview round 1 result: Pass",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T13:42:34.871Z"
+      }
+    ],
+    "createdAt": "2026-11-08T13:42:31.907Z",
+    "updatedAt": "2026-11-08T13:42:34.876Z",
+    "__v": 3,
+    "remarks": "Shortlisted"
+  },
+  {
+    "_id": "6af082aad6976b5ed8cc7a97",
+    "candidateId": "6af082a8d6976b5ed8cc7a85",
+    "jobId": "6af082a7d6976b5ed8cc7a78",
+    "appliedBy": "6af06e94107b4057552b1ee3",
+    "stage": "Offered",
+    "history": [
+      {
+        "stage": "Applied",
+        "status": "Applied",
+        "note": "Application created",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T14:09:46.279Z"
+      },
+      {
+        "stage": "Screening",
+        "status": "Screening",
+        "note": "Shortlisted",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T14:09:46.742Z"
+      },
+      {
+        "stage": "Interview",
+        "status": "Interview Scheduled",
+        "note": "Round 1 (Technical) scheduled",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T14:09:48.276Z"
+      },
+      {
+        "stage": "Offered",
+        "status": "Offered",
+        "note": "Interview round 1 result: Pass",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T14:09:49.475Z"
+      }
+    ],
+    "createdAt": "2026-11-08T14:09:46.286Z",
+    "updatedAt": "2026-11-08T14:09:49.481Z",
+    "__v": 3,
+    "remarks": "Shortlisted"
+  },
+  {
+    "_id": "6af08af0d6976b5ed8cc7dd8",
+    "candidateId": "6af08aefd6976b5ed8cc7dc6",
+    "jobId": "6af08aeed6976b5ed8cc7db9",
+    "appliedBy": "6af06e94107b4057552b1ee3",
+    "stage": "Offered",
+    "history": [
+      {
+        "stage": "Applied",
+        "status": "Applied",
+        "note": "Application created",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T14:45:04.479Z"
+      },
+      {
+        "stage": "Screening",
+        "status": "Screening",
+        "note": "Shortlisted",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T14:45:04.790Z"
+      },
+      {
+        "stage": "Interview",
+        "status": "Interview Scheduled",
+        "note": "Round 1 (Technical) scheduled",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T14:45:05.982Z"
+      },
+      {
+        "stage": "Offered",
+        "status": "Offered",
+        "note": "Interview round 1 result: Pass",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T14:45:06.811Z"
+      }
+    ],
+    "createdAt": "2026-11-08T14:45:04.481Z",
+    "updatedAt": "2026-11-08T14:45:06.812Z",
+    "__v": 3,
+    "remarks": "Shortlisted"
+  },
+  {
+    "_id": "6af08cb010ac1b1b5780a7e2",
+    "candidateId": "6af08caf10ac1b1b5780a7d0",
+    "jobId": "6af08caf10ac1b1b5780a7c3",
+    "appliedBy": "6af06e94107b4057552b1ee3",
+    "stage": "Offered",
+    "history": [
+      {
+        "stage": "Applied",
+        "status": "Applied",
+        "note": "Application created",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T14:52:32.954Z"
+      },
+      {
+        "stage": "Screening",
+        "status": "Screening",
+        "note": "Shortlisted",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T14:52:33.271Z"
+      },
+      {
+        "stage": "Interview",
+        "status": "Interview Scheduled",
+        "note": "Round 1 (Technical) scheduled",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T14:52:34.465Z"
+      },
+      {
+        "stage": "Offered",
+        "status": "Offered",
+        "note": "Interview round 1 result: Pass",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T14:52:35.391Z"
+      }
+    ],
+    "createdAt": "2026-11-08T14:52:32.956Z",
+    "updatedAt": "2026-11-08T14:52:35.392Z",
+    "__v": 3,
+    "remarks": "Shortlisted"
+  },
+  {
+    "_id": "6af08cf93bbc2f639b610867",
+    "candidateId": "6af08cf83bbc2f639b610855",
+    "jobId": "6af08cf73bbc2f639b610848",
+    "appliedBy": "6af06e94107b4057552b1ee3",
+    "stage": "Offered",
+    "history": [
+      {
+        "stage": "Applied",
+        "status": "Applied",
+        "note": "Application created",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T14:53:45.663Z"
+      },
+      {
+        "stage": "Screening",
+        "status": "Screening",
+        "note": "Shortlisted",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T14:53:45.972Z"
+      },
+      {
+        "stage": "Interview",
+        "status": "Interview Scheduled",
+        "note": "Round 1 (Technical) scheduled",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T14:53:47.164Z"
+      },
+      {
+        "stage": "Offered",
+        "status": "Offered",
+        "note": "Interview round 1 result: Pass",
+        "by": "6af06e94107b4057552b1ee3",
+        "byName": "System Admin",
+        "at": "2026-11-08T14:53:48.059Z"
+      }
+    ],
+    "createdAt": "2026-11-08T14:53:45.665Z",
+    "updatedAt": "2026-11-08T14:53:48.060Z",
+    "__v": 3,
+    "remarks": "Shortlisted"
+  }
+]

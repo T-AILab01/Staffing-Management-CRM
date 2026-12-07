@@ -1,0 +1,45 @@
+
+> staffing-management-crm@2.0.0 test
+> node --test tests/
+
+▶ crud, workflow and scoping
+  ✔ admin can load every module landing endpoint (1265.9066ms)
+  ✔ dashboard and profile remain available to every role (391.1711ms)
+  ✔ staffing workflow creates team, client, job, candidate, application and interview (320.2098ms)
+  ✔ resume upload and download are protected (119.2434ms)
+  ✔ leave requests support approval and block overlapping dates (120.3249ms)
+  ✔ attendance supports creation, duplicate prevention and own-scope reads (97.7058ms)
+  ✔ audit log records changes across modules (15.7141ms)
+✔ crud, workflow and scoping (12809.9703ms)
+▶ daily work and review workflow
+  ✔ employee can draft, edit and submit daily work; duplicates are blocked (272.7596ms)
+  ✔ team leader can review and approve team submissions but not their own (274.2719ms)
+  ✔ correction requests allow resubmission and rejection requires a reason (238.5799ms)
+  ✔ evidence files are stored privately and downloads are scope protected (337.6142ms)
+  ✔ other teams cannot read or review this team work (94.4092ms)
+✔ daily work and review workflow (11897.126ms)
+▶ rbac, permissions and record scope
+  ✔ login returns tokens and effective permissions for all four roles (2880.818ms)
+  ✔ invalid credentials and missing fields are rejected (522.8692ms)
+  ✔ Admin always has full access and cannot be locked down (50.9062ms)
+  ✔ non-admin roles cannot configure permissions or read the matrix (60.7223ms)
+  ✔ individual overrides take priority and revocation applies immediately (203.0492ms)
+  ✔ permission changes are recorded in the audit history (17.1355ms)
+  ✔ team leaders are restricted to their own team records (68.5801ms)
+  ✔ employee scope is limited to own records (135.9368ms)
+  ✔ role permissions can be viewed by Admin and are not editable by HR (30.7255ms)
+✔ rbac, permissions and record scope (13428.7342ms)
+▶ targets, reports and excel
+  ✔ targets reject overlapping periods and allow scoped leaders (372.2009ms)
+  ✔ target detail and progress respect employee and team scope (245.6344ms)
+  ✔ productivity reports are scoped and exports are permission gated (606.7157ms)
+  ✔ Excel import templates and exports enforce module permissions (246.5308ms)
+✔ targets, reports and excel (11601.5597ms)
+ℹ tests 25
+ℹ suites 4
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15953.086

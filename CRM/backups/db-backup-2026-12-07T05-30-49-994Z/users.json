@@ -1,0 +1,178 @@
+[
+  {
+    "_id": "6b164439bc6750787e035aea",
+    "name": "Vikram Singh",
+    "email": "employee02@gamil.com",
+    "passwordHash": "$2a$12$AcGiWB5Ut/2nbu2OuI.ooOU7NFO85KI61ZhKKQVmf70Nj63w58MXG",
+    "role": "employee",
+    "team": "6b164439bc6750787e035ae1",
+    "designation": "Recruiter",
+    "phone": "+91 98250 10006",
+    "employeeCode": "EMP-006",
+    "joinedAt": "2026-05-21T00:00:00.000Z",
+    "isActive": true,
+    "settings": {
+      "theme": "light",
+      "emailNotifications": true,
+      "dashboardDensity": "comfortable"
+    },
+    "permissionsUpdatedAt": "2026-12-07T05:29:29.506Z",
+    "createdAt": "2026-12-07T05:29:29.508Z",
+    "updatedAt": "2026-12-07T05:29:29.508Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b164439bc6750787e035ae8",
+    "name": "Kavya Iyer",
+    "email": "teamleader02@gmail.com",
+    "passwordHash": "$2a$12$AcGiWB5Ut/2nbu2OuI.ooOU7NFO85KI61ZhKKQVmf70Nj63w58MXG",
+    "role": "team_leader",
+    "team": "6b164439bc6750787e035ae2",
+    "designation": "Team Leader",
+    "phone": "+91 98250 10004",
+    "employeeCode": "EMP-004",
+    "joinedAt": "2026-02-10T00:00:00.000Z",
+    "isActive": true,
+    "settings": {
+      "theme": "light",
+      "emailNotifications": true,
+      "dashboardDensity": "comfortable"
+    },
+    "permissionsUpdatedAt": "2026-12-07T05:29:29.505Z",
+    "createdAt": "2026-12-07T05:29:29.508Z",
+    "updatedAt": "2026-12-07T05:29:29.508Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b164439bc6750787e035aeb",
+    "name": "Sneha Patel",
+    "email": "employee03@gmail.com",
+    "passwordHash": "$2a$12$AcGiWB5Ut/2nbu2OuI.ooOU7NFO85KI61ZhKKQVmf70Nj63w58MXG",
+    "role": "employee",
+    "team": "6b164439bc6750787e035ae2",
+    "designation": "Sourcing Specialist",
+    "phone": "+91 98250 10007",
+    "employeeCode": "EMP-007",
+    "joinedAt": "2026-06-10T00:00:00.000Z",
+    "isActive": true,
+    "settings": {
+      "theme": "light",
+      "emailNotifications": true,
+      "dashboardDensity": "comfortable"
+    },
+    "permissionsUpdatedAt": "2026-12-07T05:29:29.506Z",
+    "createdAt": "2026-12-07T05:29:29.508Z",
+    "updatedAt": "2026-12-07T05:29:29.508Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b164439bc6750787e035aec",
+    "name": "Arjun Nair",
+    "email": "employee04@gamil.com",
+    "passwordHash": "$2a$12$AcGiWB5Ut/2nbu2OuI.ooOU7NFO85KI61ZhKKQVmf70Nj63w58MXG",
+    "role": "employee",
+    "team": "6b164439bc6750787e035ae2",
+    "designation": "Recruiter",
+    "phone": "+91 98250 10008",
+    "employeeCode": "EMP-008",
+    "joinedAt": "2026-06-30T00:00:00.000Z",
+    "isActive": true,
+    "settings": {
+      "theme": "light",
+      "emailNotifications": true,
+      "dashboardDensity": "comfortable"
+    },
+    "permissionsUpdatedAt": "2026-12-07T05:29:29.506Z",
+    "createdAt": "2026-12-07T05:29:29.508Z",
+    "updatedAt": "2026-12-07T05:29:29.508Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b164439bc6750787e035ae5",
+    "name": "Tirth Patel",
+    "email": "admin@gmail.com",
+    "passwordHash": "$2a$12$AcGiWB5Ut/2nbu2OuI.ooOU7NFO85KI61ZhKKQVmf70Nj63w58MXG",
+    "role": "admin",
+    "team": null,
+    "designation": "System Administrator",
+    "phone": "+91 98250 10001",
+    "employeeCode": "EMP-001",
+    "joinedAt": "2025-11-02T00:00:00.000Z",
+    "isActive": true,
+    "settings": {
+      "theme": "light",
+      "emailNotifications": true,
+      "dashboardDensity": "comfortable"
+    },
+    "permissionsUpdatedAt": "2026-12-07T05:29:29.504Z",
+    "createdAt": "2026-12-07T05:29:29.508Z",
+    "updatedAt": "2026-12-07T05:29:29.508Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b164439bc6750787e035ae9",
+    "name": "Ananya Rao",
+    "email": "employee01@gmail.com",
+    "passwordHash": "$2a$12$AcGiWB5Ut/2nbu2OuI.ooOU7NFO85KI61ZhKKQVmf70Nj63w58MXG",
+    "role": "employee",
+    "team": "6b164439bc6750787e035ae1",
+    "designation": "Senior Recruiter",
+    "phone": "+91 98250 10005",
+    "employeeCode": "EMP-005",
+    "joinedAt": "2026-05-01T00:00:00.000Z",
+    "isActive": true,
+    "settings": {
+      "theme": "light",
+      "emailNotifications": true,
+      "dashboardDensity": "comfortable"
+    },
+    "permissionsUpdatedAt": "2026-12-07T05:29:29.506Z",
+    "createdAt": "2026-12-07T05:29:29.508Z",
+    "updatedAt": "2026-12-07T05:29:29.508Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b164439bc6750787e035ae6",
+    "name": "Priya Sharma",
+    "email": "hr@gmail.com",
+    "passwordHash": "$2a$12$AcGiWB5Ut/2nbu2OuI.ooOU7NFO85KI61ZhKKQVmf70Nj63w58MXG",
+    "role": "hr",
+    "team": null,
+    "designation": "HR Manager",
+    "phone": "+91 98250 10002",
+    "employeeCode": "EMP-002",
+    "joinedAt": "2025-11-22T00:00:00.000Z",
+    "isActive": true,
+    "settings": {
+      "theme": "light",
+      "emailNotifications": true,
+      "dashboardDensity": "comfortable"
+    },
+    "permissionsUpdatedAt": "2026-12-07T05:29:29.505Z",
+    "createdAt": "2026-12-07T05:29:29.508Z",
+    "updatedAt": "2026-12-07T05:29:29.508Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b164439bc6750787e035ae7",
+    "name": "Rohan Verma",
+    "email": "teamleader01@gmail.com",
+    "passwordHash": "$2a$12$AcGiWB5Ut/2nbu2OuI.ooOU7NFO85KI61ZhKKQVmf70Nj63w58MXG",
+    "role": "team_leader",
+    "team": "6b164439bc6750787e035ae1",
+    "designation": "Team Leader",
+    "phone": "+91 98250 10003",
+    "employeeCode": "EMP-003",
+    "joinedAt": "2026-01-21T00:00:00.000Z",
+    "isActive": true,
+    "settings": {
+      "theme": "light",
+      "emailNotifications": true,
+      "dashboardDensity": "comfortable"
+    },
+    "permissionsUpdatedAt": "2026-12-07T05:29:29.505Z",
+    "createdAt": "2026-12-07T05:29:29.508Z",
+    "updatedAt": "2026-12-07T05:29:29.508Z",
+    "__v": 0
+  }
+]

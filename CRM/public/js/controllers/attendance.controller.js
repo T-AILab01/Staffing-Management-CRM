@@ -126,7 +126,12 @@ angular.module('crmApp')
 
       const combine = (date, time) => {
         if (!date || !time) return null;
-        const parsed = new Date(`${date}T${time}:00`);
+        // AngularJS binds <input type="time"> to a Date object, while the model
+        // is initialized with an 'HH:MM' string. Normalise both to 'HH:MM'.
+        const hhmm = time instanceof Date
+          ? `${String(time.getHours()).padStart(2, '0')}:${String(time.getMinutes()).padStart(2, '0')}`
+          : String(time);
+        const parsed = new Date(`${date}T${hhmm}:00`);
         return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
       };
 

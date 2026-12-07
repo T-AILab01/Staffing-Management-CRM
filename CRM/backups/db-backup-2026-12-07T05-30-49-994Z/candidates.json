@@ -1,0 +1,122 @@
+[
+  {
+    "_id": "6b164439bc6750787e035b0e",
+    "firstName": "Karan",
+    "lastName": "Malhotra",
+    "email": "karan.malhotra@example.com",
+    "phone": "+91 90000 20104",
+    "location": "Delhi",
+    "currentCompany": "StartupHub Technologies",
+    "experienceYears": 7,
+    "skills": [
+      "React",
+      "Node.js",
+      "MongoDB"
+    ],
+    "source": "agency",
+    "status": "active",
+    "notes": "Full stack developer, comfortable owning features end-to-end.",
+    "team": "6b164439bc6750787e035ae1",
+    "owner": "6b164439bc6750787e035ae9",
+    "createdBy": "6b164439bc6750787e035ae9",
+    "createdAt": "2026-12-07T05:29:29.871Z",
+    "updatedAt": "2026-12-07T05:29:29.871Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b164439bc6750787e035b0f",
+    "firstName": "Divya",
+    "lastName": "Menon",
+    "email": "divya.menon@example.com",
+    "phone": "+91 90000 20105",
+    "location": "Kochi",
+    "currentCompany": "QualityWorks",
+    "experienceYears": 3,
+    "skills": [
+      "Playwright",
+      "Cypress",
+      "JavaScript"
+    ],
+    "source": "linkedin",
+    "status": "active",
+    "notes": "QA engineer with automation focus.",
+    "team": "6b164439bc6750787e035ae2",
+    "owner": "6b164439bc6750787e035aec",
+    "createdBy": "6b164439bc6750787e035aec",
+    "createdAt": "2026-12-07T05:29:29.871Z",
+    "updatedAt": "2026-12-07T05:29:29.871Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b164439bc6750787e035b0d",
+    "firstName": "Meera",
+    "lastName": "Joshi",
+    "email": "meera.joshi@example.com",
+    "phone": "+91 90000 20103",
+    "location": "Mumbai",
+    "currentCompany": "Retail Corp",
+    "experienceYears": 4,
+    "skills": [
+      "SQL",
+      "Python",
+      "Tableau"
+    ],
+    "source": "job_board",
+    "status": "active",
+    "notes": "Retail domain analyst with strong SQL.",
+    "team": "6b164439bc6750787e035ae2",
+    "owner": "6b164439bc6750787e035aeb",
+    "createdBy": "6b164439bc6750787e035aeb",
+    "createdAt": "2026-12-07T05:29:29.871Z",
+    "updatedAt": "2026-12-07T05:29:29.871Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b164439bc6750787e035b0b",
+    "firstName": "Isha",
+    "lastName": "Kapoor",
+    "email": "isha.kapoor@example.com",
+    "phone": "+91 90000 20101",
+    "location": "Bengaluru",
+    "currentCompany": "Infosys",
+    "experienceYears": 6,
+    "skills": [
+      "React",
+      "TypeScript",
+      "Redux"
+    ],
+    "source": "linkedin",
+    "status": "active",
+    "notes": "Strong React developer with product company experience.",
+    "team": "6b164439bc6750787e035ae1",
+    "owner": "6b164439bc6750787e035ae9",
+    "createdBy": "6b164439bc6750787e035ae9",
+    "createdAt": "2026-12-07T05:29:29.871Z",
+    "updatedAt": "2026-12-07T05:29:29.871Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b164439bc6750787e035b0c",
+    "firstName": "Rahul",
+    "lastName": "Deshmukh",
+    "email": "rahul.deshmukh@example.com",
+    "phone": "+91 90000 20102",
+    "location": "Pune",
+    "currentCompany": "Tata Consultancy Services",
+    "experienceYears": 5,
+    "skills": [
+      "Java",
+      "Spring Boot",
+      "AWS"
+    ],
+    "source": "referral",
+    "status": "active",
+    "notes": "Backend engineer focused on fintech platforms.",
+    "team": "6b164439bc6750787e035ae1",
+    "owner": "6b164439bc6750787e035aea",
+    "createdBy": "6b164439bc6750787e035aea",
+    "createdAt": "2026-12-07T05:29:29.871Z",
+    "updatedAt": "2026-12-07T05:29:29.871Z",
+    "__v": 0
+  }
+]

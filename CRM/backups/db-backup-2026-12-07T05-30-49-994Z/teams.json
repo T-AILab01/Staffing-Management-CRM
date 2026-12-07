@@ -1,0 +1,26 @@
+[
+  {
+    "_id": "6b164439bc6750787e035ae1",
+    "name": "Alpha Recruitment",
+    "code": "ALPHA",
+    "leader": "6b164439bc6750787e035ae7",
+    "department": "Recruitment",
+    "description": "Core IT hiring delivery team",
+    "status": "active",
+    "createdAt": "2026-12-07T05:29:29.428Z",
+    "updatedAt": "2026-12-07T05:29:29.603Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b164439bc6750787e035ae2",
+    "name": "Beta Sourcing",
+    "code": "BETA",
+    "leader": "6b164439bc6750787e035ae8",
+    "department": "Sourcing",
+    "description": "Talent sourcing and outreach team",
+    "status": "active",
+    "createdAt": "2026-12-07T05:29:29.428Z",
+    "updatedAt": "2026-12-07T05:29:29.603Z",
+    "__v": 0
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "_id": "6af08ccc10ac1b1b5780a9b9",
+    "targetType": "user",
+    "period": "daily",
+    "companyTarget": 20,
+    "easyApplyTarget": 5,
+    "totalTarget": 25,
+    "key": "user:6af08cac10ac1b1b5780a79a|daily|2026-11-08",
+    "userId": "6af08cac10ac1b1b5780a79a",
+    "periodKey": "2026-11-08",
+    "startDate": "2026-11-07T18:30:00.000Z",
+    "endDate": "2026-11-08T18:29:59.999Z",
+    "notes": "",
+    "setBy": "6af06e94107b4057552b1ee3",
+    "createdAt": "2026-11-08T14:53:00.398Z",
+    "updatedAt": "2026-11-08T14:53:01.422Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af08d143bbc2f639b610a43",
+    "targetType": "user",
+    "period": "daily",
+    "companyTarget": 20,
+    "easyApplyTarget": 5,
+    "totalTarget": 25,
+    "key": "user:6af08cf53bbc2f639b61081f|daily|2026-11-08",
+    "userId": "6af08cf53bbc2f639b61081f",
+    "periodKey": "2026-11-08",
+    "startDate": "2026-11-07T18:30:00.000Z",
+    "endDate": "2026-11-08T18:29:59.999Z",
+    "notes": "",
+    "setBy": "6af06e94107b4057552b1ee3",
+    "createdAt": "2026-11-08T14:54:12.336Z",
+    "updatedAt": "2026-11-08T14:54:13.374Z",
+    "__v": 0
+  }
+]

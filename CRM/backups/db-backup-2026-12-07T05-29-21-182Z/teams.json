@@ -1,0 +1,28 @@
+[
+  {
+    "_id": "6b163040dbfa8b4e3144083e",
+    "name": "Team 1",
+    "code": "T-01",
+    "leader": "6af0756b70c46c7dfc56c024",
+    "department": "",
+    "description": "",
+    "status": "active",
+    "createdBy": "6b1474a8d1b3f397ce0ef7f9",
+    "createdAt": "2026-12-07T04:04:16.484Z",
+    "updatedAt": "2026-12-07T04:04:16.484Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b16305adbfa8b4e3144084c",
+    "name": "Team 2",
+    "code": "T-02",
+    "leader": "6af075a99b957757c97b688c",
+    "department": "",
+    "description": "",
+    "status": "active",
+    "createdBy": "6b1474a8d1b3f397ce0ef7f9",
+    "createdAt": "2026-12-07T04:04:42.761Z",
+    "updatedAt": "2026-12-07T04:04:42.761Z",
+    "__v": 0
+  }
+]
